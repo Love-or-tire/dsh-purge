@@ -62,7 +62,7 @@ export function HelpTip({ title, children, label }) {
       {
         type: "button",
         className: "dshpp-help-btn",
-        "aria-label": (label || title || "说明") + "（查看说明）",
+        "aria-label": (label || title || "Giải thích") + " (xem giải thích)",
         "aria-expanded": open ? "true" : "false",
         onMouseEnter: () => setOpen(true),
         onMouseLeave: () => setOpen(false),

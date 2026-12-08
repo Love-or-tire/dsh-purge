@@ -1,7 +1,7 @@
 {
   "name": "dsh-purge-community",
   "version": "1.7.26",
-  "description": "让 AI 更专注地辅助学习与动手实验：DSH 附加组件，提供状态自检、提示词与规则管理、本机备份与回滚。",
+  "description": "Giúp AI tập trung hỗ trợ học tập và thực hành: tiện ích bổ sung cho DSH với tự kiểm tra trạng thái, quản lý prompt & quy tắc, sao lưu và khôi phục cục bộ.",
   "type": "module",
   "main": "lib/index.js",
   "icon": "./icon.png",

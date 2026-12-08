@@ -1,5 +1,5 @@
-# Purge 设置
+# Cài đặt Purge
 
-从 DSH 侧栏选择 **Purge**，或在插件列表打开 **Purge** 的详情页。两个入口使用同一套设置，保存后再次打开任一入口都能看到已保存的值。更新检查间隔和自动更新开关保存在当前 DSH profile 中。
+Chọn **Purge** ở thanh bên trái của DSH hoặc mở trang chi tiết trong danh sách plugin. Cả hai lối vào đều mở cùng một trang cài đặt và chia sẻ chung các giá trị đã lưu. Tùy chọn cập nhật áp dụng riêng cho profile DSH hiện tại.
 
-安装、迁移与回滚请参阅[安装指南](INSTALLATION.md)。社区版由 kingcharleslzy-ai 维护，基于 YuJunZhiXue/dsh-purge，采用 MIT 许可。
+Xem [Hướng dẫn cài đặt](INSTALLATION.md) để biết cách cài mới, di chuyển từ bản cũ và khôi phục (rollback). Phiên bản cộng đồng được duy trì bởi kingcharleslzy-ai, phát triển từ YuJunZhiXue/dsh-purge theo giấy phép MIT.

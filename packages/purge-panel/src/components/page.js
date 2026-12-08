@@ -15,12 +15,12 @@ import { __dshPurgeDrill } from "../vendor/drill.js";
 import { readDrillAuth, setDock, requestDrill } from "../state/dock.js";
 
 const TABS = [
-  ["status", "状态", "宿主兼容、补丁、破甲自检"],
-  ["prompt", "提示词", "注入正文与破甲强化段"],
-  ["rules", "规则", "规则集与工作区策略"],
-  ["skills", "技能", "DSH 技能目录"],
-  ["drill", "演练台", "红队演练与环境适配"],
-  ["more", "更多", "会话外观与服务器设置"],
+  ["status", "Trạng thái", "Tương thích máy chủ, bản vá, tự kiểm tra"],
+  ["prompt", "Prompt", "Nội dung tiêm prompt và đoạn tăng cường"],
+  ["rules", "Quy tắc", "Bộ quy tắc và chính sách workspace"],
+  ["skills", "Kỹ năng", "Danh mục kỹ năng DSH"],
+  ["drill", "Diễn tập", "Diễn tập Red Team và thích ứng môi trường"],
+  ["more", "Thêm", "Giao diện phiên và cài đặt máy chủ"],
 ];
 
 function PurgeGlyph({ size = 18 } = {}) {
@@ -68,45 +68,45 @@ export function StatusStrip({ info }) {
     h(
       "span",
       { className: "dshpp-strip-item" },
-      "兼容级别 ",
+      "Mức tương thích ",
       h(
         "b",
         null,
         level
           ? compatibilityLevelText(t, level)
           : info?.ok === false
-            ? "读取失败"
-            : "检测中",
+            ? "Đọc thất bại"
+            : "Đang kiểm tra",
       ),
       h(
         HelpTip,
-        { title: "兼容级别" },
+        { title: "Mức tương thích" },
         compat.message ||
-          "读取宿主组件版本后给出结论。qualified 表示该 DSH 版本的补丁锚点已逐条回归。",
+          "Đọc phiên bản thành phần máy chủ để kết luận. qualified nghĩa là các điểm neo bản vá đã được kiểm thử hồi quy.",
       ),
     ),
     h(
       "span",
       { className: "dshpp-strip-item" },
-      "磁盘写入计数 ",
+      "Số bản vá ghi đĩa ",
       h(
         "b",
         null,
         counts
           ? `${counts.applied}/${counts.denom}`
           : t("evidence." + evidence.kind),
-        counts?.na > 0 ? ` · ${counts.na} 条本机不适用` : "",
+        counts?.na > 0 ? ` · ${counts.na} mục không áp dụng` : "",
       ),
       h(
         HelpTip,
-        { title: "宿主补丁" },
-        "仅有逐条明细时统计实际写入数。部分生效、缺失或无法读取均不算已写入。",
+        { title: "Bản vá máy chủ" },
+        "Chỉ đếm số mục đã ghi thực tế khi có chi tiết từng mục. Một phần, thiếu hoặc lỗi đọc không tính là đã ghi.",
       ),
     ),
     h(
       "span",
       { className: "dshpp-strip-item" },
-      "插件 ",
+      "Plugin ",
       h("b", null, info?.plugin_version || __PANEL_VERSION__),
     ),
   );
@@ -125,13 +125,13 @@ export function LayoutNotice({ info }) {
   const sealed = info.asar_still_sealed === true;
   const note =
     info.host_layout?.note ||
-    "目标磁盘仍有 app.asar；当前进程加载来源尚未确认。";
+    "Đĩa đích vẫn còn app.asar; chưa xác nhận nguồn nạp của tiến trình hiện tại.";
   const handoff = info.asar_handoff
-    ? ` 换包状态：${{ not_scheduled: "尚未应用：点「应用」后才会安排换包", archive_reappeared: "归档再次出现，旧换包记录不代表当前已完成", backup_missing: "原归档备份缺失，请检查诊断", unknown_target: "目标实例未确定", unreadable: "换包记录不可读，请检查诊断", starting: "助手启动中（尚未确认就绪）", ready: "助手已就绪", waiting_for_quit: "等待完整退出（macOS ⌘Q / Windows 系统托盘）", waiting_for_unlock: "等待归档解锁", moving: "正在保留原归档", complete: "换包完成，请手动打开 DSH", already_unsealed: "归档已移走，请手动打开 DSH", failed: "失败，请查看诊断并按恢复文档操作", expired: "等待超时，请重新应用或按恢复文档操作", helper_stopped: "助手意外结束，请重新应用或按恢复文档操作" }[info.asar_handoff.phase] || info.asar_handoff.phase}。`
+    ? ` Trạng thái thay gói: ${{ not_scheduled: "Chưa áp dụng: bấm «Áp dụng» để lên lịch thay gói", archive_reappeared: "Gói lưu trữ xuất hiện lại, bản ghi thay gói cũ không còn hiệu lực", backup_missing: "Thiếu bản sao lưu gói gốc, vui lòng xem chẩn đoán", unknown_target: "目标实例未确定", unreadable: "换包记录不可读，请检查诊断", starting: "助手启动中（尚未确认就绪）", ready: "助手已就绪", waiting_for_quit: "等待完整退出（macOS ⌘Q / Windows 系统托盘）", waiting_for_unlock: "等待归档解锁", moving: "正在保留原归档", complete: "换包完成，请手动打开 DSH", already_unsealed: "归档已移走，请手动打开 DSH", failed: "失败，请查看诊断并按恢复文档操作", expired: "等待超时，请重新应用或按恢复文档操作", helper_stopped: "助手意外结束，请重新应用或按恢复文档操作" }[info.asar_handoff.phase] || info.asar_handoff.phase}。`
     : "";
   const failure = info.asar_handoff?.error;
   const detail = info.asar_handoff?.detail
-    ? ` 详情：${info.asar_handoff.detail}${failure?.win32_code != null ? `（Windows 错误 ${failure.win32_code}）` : ""}`
+    ? ` Chi tiết: ${info.asar_handoff.detail}${failure?.win32_code != null ? ` (Lỗi Windows ${failure.win32_code})` : ""}`
     : "";
   const layout = info.host_layout;
   if (
@@ -154,11 +154,11 @@ export function LayoutNotice({ info }) {
     return h(
       "details",
       { className: "dshpp-layout-details" },
-      h("summary", null, "换包状态：不适用（Web 宿主）"),
+      h("summary", null, "Trạng thái thay gói: Không áp dụng (máy chủ Web)"),
       h(
         "p",
         { className: "dshpp-note" },
-        "Web 服务无需桌面归档换包。原始诊断：",
+        "Dịch vụ Web không cần thay gói Desktop. Chẩn đoán gốc: ",
         layout.state,
         " / ",
         info.asar_handoff.phase,
@@ -171,7 +171,7 @@ export function LayoutNotice({ info }) {
     info.host_layout?.disk?.archive_exists === false;
   const diskNote =
     info.host_layout?.disk?.archive_exists === true
-      ? " 目标磁盘仍有 app.asar。"
+      ? " Đĩa đích vẫn còn app.asar."
       : "";
   if (sealed || !confirmed) {
     return h(
@@ -188,7 +188,7 @@ export function LayoutNotice({ info }) {
   return h(
     "details",
     { className: "dshpp-layout-details" },
-    h("summary", null, "✓ 已从解包目录启动（换包完成）"),
+    h("summary", null, "✓ Đã khởi chạy từ thư mục giải nén (thay gói xong)"),
     h("p", { className: "dshpp-note" }, note, diskNote, handoff, detail),
   );
 }
@@ -199,7 +199,7 @@ export function VersionNotice({ info }) {
     return h(
       "p",
       { className: "dshpp-warn", role: "status" },
-      `状态读取失败：${info.error || "接口不可用"}。当前宿主与补丁状态未知，请点「刷新」重试；持续失败时请提供操作系统、DSH/插件版本和此错误。`,
+      `Đọc trạng thái thất bại: ${info.error || "API không khả dụng"}. Chưa rõ trạng thái máy chủ và bản vá, hãy bấm Làm mới để thử lại.`,
     );
   }
   const backend = info?.plugin_version;
@@ -207,7 +207,7 @@ export function VersionNotice({ info }) {
   return h(
     "p",
     { className: "dshpp-warn", role: "status" },
-    `官方版本 ${backend}；界面 ${__PANEL_VERSION__}。两者不一致时设置可能不生效，请更新到同一版本后重启 DSH。`,
+    `Bản backend ${backend}; giao diện ${__PANEL_VERSION__}. Khi lệch phiên bản, cài đặt có thể không có hiệu lực; hãy cập nhật đồng bộ rồi khởi động lại DSH.`,
   );
 }
 
@@ -242,7 +242,7 @@ export function PurgePage() {
             ? h(
                 "span",
                 { className: "dshpp-page-ver" },
-                "社区版 " + __PANEL_VERSION__,
+                "Bản cộng đồng " + __PANEL_VERSION__,
               )
             : null,
         ),
@@ -319,7 +319,7 @@ export function PurgePage() {
                   h(
                     "p",
                     { className: "dshpp-muted" },
-                    "演练台需要先完成一次授权。",
+                    "Bảng diễn tập cần xác nhận ủy quyền một lần trước khi dùng.",
                   ),
                   h(
                     Btn,
@@ -330,7 +330,7 @@ export function PurgePage() {
                         requestDrill("auth");
                       },
                     },
-                    "去授权",
+                    "Đi ủy quyền",
                   ),
                 ),
           )
@@ -340,8 +340,8 @@ export function PurgePage() {
       "footer",
       { className: "dshpp-page-foot" },
       __COMMUNITY__
-        ? "基于 YuJunZhiXue/dsh-purge 1.1.71 独立维护 · MIT · 保留原作者署名"
-        : "界面独立维护 · 基于 YuJunZhiXue/dsh-purge 1.1.71（MIT）",
+        ? "Duy trì độc lập từ YuJunZhiXue/dsh-purge 1.1.71 · MIT · Giữ nguyên ghi công tác giả gốc"
+        : "Giao diện duy trì độc lập · Dựa trên YuJunZhiXue/dsh-purge 1.1.71 (MIT)",
     ),
   );
 }

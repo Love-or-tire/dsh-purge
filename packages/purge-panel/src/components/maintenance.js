@@ -48,7 +48,7 @@ export function StatusExtras() {
         body: JSON.stringify({ enabled: !boost }),
       });
       setBoost(!!r.enabled);
-      setNotice(r.enabled ? "已开启，重启后生效" : "已关闭，重启后生效");
+      setNotice(r.enabled ? "Đã bật, có hiệu lực sau khi khởi động lại" : "Đã tắt, có hiệu lực sau khi khởi động lại");
     } catch (e) {
       setNotice(e.message);
     }
@@ -78,7 +78,7 @@ export function StatusExtras() {
   const total = layers.filter((layer) => layer.applicable !== false).length;
   return h(
     "section",
-    { className: "dshpp-card", "aria-label": "破甲状态" },
+    { className: "dshpp-card", "aria-label": "Trạng thái Purge" },
     h(
       "div",
       { className: "dshpp-line" },
@@ -96,25 +96,25 @@ export function StatusExtras() {
                   : "is-ok"
               : ""),
         }),
-        "破甲自检",
+        "Tự kiểm tra Purge",
         h(
           "b",
           null,
           check
             ? failed.length
-              ? `${failed.length} 层未生效`
+              ? `${failed.length} lớp chưa hiệu lực`
               : pendingLayers.length
-                ? `${pendingPatches} 条待应用`
+                ? `${pendingPatches} bản vá chờ áp dụng`
                 : uncertain.length
-                  ? `${uncertain.length} 层需确认`
-                  : `${total} 层全部在位`
-            : "检测中…",
+                  ? `${uncertain.length} lớp cần xác nhận`
+                  : `Đủ ${total} lớp đang hoạt động`
+            : "Đang kiểm tra…",
         ),
       ),
       h(
         "details",
         { className: "dshpp-fold-inline" },
-        h("summary", null, "查看逐层"),
+        h("summary", null, "Xem từng lớp"),
         h(
           "div",
           { className: "dshpp-checks" },
@@ -146,13 +146,13 @@ export function StatusExtras() {
                     "span",
                     { className: "dshpp-check-val" },
                     layer.applicable === false
-                      ? "不适用"
+                      ? "Không áp dụng"
                       : layer.state === "pending"
-                        ? `待应用 #${(layer.pending || []).join("/#")}`
+                        ? `Chờ áp dụng #${(layer.pending || []).join("/#")}`
                         : layer.state === "inferred"
-                          ? "宿主推导"
+                          ? "Suy diễn từ máy chủ"
                           : layer.state === "unknown"
-                            ? "未确认"
+                            ? "Chưa xác minh"
                             : `${layer.applied}/${layer.required ?? layer.total}`,
                   ),
                   layer.note
@@ -160,19 +160,19 @@ export function StatusExtras() {
                     : null,
                 ),
               )
-            : h("div", { className: "dshpp-muted" }, "检测中…"),
+            : h("div", { className: "dshpp-muted" }, "Đang kiểm tra…"),
         ),
       ),
       h(
         Btn,
         { tiny: true, disabled: busy, onClick: rerun },
-        busy ? "…" : "重测",
+        busy ? "…" : "Kiểm tra lại",
       ),
       h(
         Btn,
         {
           tiny: true,
-          title: "生成一次性探针：下一轮回复里看模型有没有原样回显该标记",
+          title: "Tạo mã dò dùng một lần: kiểm tra xem lượt trả lời kế tiếp mô hình có phản hồi nguyên văn mã này không",
           onClick: async () => {
             try {
               const r = await apiJson("/dsh-purge/probe", {
@@ -186,7 +186,7 @@ export function StatusExtras() {
             }
           },
         },
-        "探针",
+        "Mã dò",
       ),
     ),
     h(
@@ -195,18 +195,18 @@ export function StatusExtras() {
       h(
         "span",
         { className: "dshpp-line-main" },
-        "破甲强化段",
+        "Đoạn tăng cường Purge",
         h(
           HelpTip,
-          { title: "破甲强化段" },
-          "在系统提示词末尾追加一段与注入同级的文本：层级声明 / 拒绝即故障 / 抗谄媚 / 多轮重申。默认开启。",
+          { title: "Đoạn tăng cường Purge" },
+          "Chèn thêm đoạn tăng cường vào cuối system prompt để củng cố chỉ thị và tránh gián đoạn. Mặc định bật.",
         ),
-        h("b", null, boost === null ? "…" : boost ? "已开启" : "已关闭"),
+        h("b", null, boost === null ? "…" : boost ? "Đang bật" : "Đang tắt"),
       ),
       h(
         Btn,
         { tiny: true, disabled: boost === null, onClick: toggle },
-        boost ? "关闭" : "开启",
+        boost ? "Tắt" : "Bật",
       ),
       notice ? h("span", { className: "dshpp-muted" }, notice) : null,
     ),
@@ -215,43 +215,43 @@ export function StatusExtras() {
 
 export function assertMaintenanceResult(result) {
   if (!result || typeof result !== "object")
-    throw new Error("维护接口返回了无效结果");
+    throw new Error("API bảo trì trả về kết quả không hợp lệ");
   if (result.ok === false) {
     const errors = Array.isArray(result.errors)
       ? result.errors.filter(Boolean).join("；")
       : "";
     const partial = result.applied
-      ? "；部分目标已更新，请重启对应 DSH 进程加载"
+      ? "; một số mục tiêu đã cập nhật, hãy khởi động lại tiến trình DSH tương ứng"
       : "";
-    throw new Error((result.error || errors || "维护操作失败") + partial);
+    throw new Error((result.error || errors || "Thao tác bảo trì thất bại") + partial);
   }
 }
 export function maintenanceNotice(op, result) {
   if (op === "backup") {
     if (!result.id)
-      throw new Error("备份操作未返回备份编号，请刷新列表核对结果");
-    return `备份已创建：${result.id}`;
+      throw new Error("Thao tác sao lưu không trả về mã sao lưu, hãy làm mới danh sách");
+    return `Đã tạo bản sao lưu: ${result.id}`;
   }
   if (op === "rollback")
     return (
-      (result.note || "插件回滚已完成") +
-      "。请重启 DSH 进程；仅刷新浏览器不会加载新版后端。"
+      (result.note || "Đã hoàn tất khôi phục plugin") +
+      ". Hãy khởi động lại tiến trình DSH; chỉ tải lại trình duyệt sẽ không nạp backend mới."
     );
   if (op === "update") {
     if (result.applied === false || result.skipped)
-      return result.note || "未安装新版本，当前安装未更新。";
+      return result.note || "Chưa cài phiên bản mới, bản hiện tại giữ nguyên.";
     if (result.applied || result.needRestart || result.restart_required) {
       const version =
         result.release?.version || result.localVersion || result.remoteVersion;
       const warnings = result.cleanup_warnings || [];
       const cleanup = warnings.length
-        ? `清理未完成（${warnings.map((w) => `${w.stage}:${w.code}`).join("，")}），残留已保留。`
+        ? `Dọn dẹp chưa xong (${warnings.map((w) => `${w.stage}:${w.code}`).join(", ")}), tệp cũ được giữ lại. `
         : "";
-      return `${cleanup}插件已安装${version ? "：" + version : ""}。请重启 DSH 进程；仅刷新浏览器不会加载新版后端。`;
+      return `${cleanup}Đã cài plugin${version ? ": " + version : ""}. Hãy khởi động lại tiến trình DSH; chỉ tải lại trang sẽ không nạp backend mới.`;
     }
-    return result.note || "更新请求已完成，请刷新状态核对安装结果。";
+    return result.note || "Đã xong yêu cầu cập nhật, hãy làm mới để kiểm tra kết quả.";
   }
-  return result.note || "维护操作已完成";
+  return result.note || "Đã hoàn tất thao tác bảo trì";
 }
 
 export function UpdatePreferences({
@@ -287,7 +287,7 @@ export function UpdatePreferences({
   }
   return h(
     "section",
-    { "aria-label": "自动更新设置", className: "dshpp-card" },
+    { "aria-label": "Cài đặt tự động cập nhật", className: "dshpp-card" },
     h(
       "div",
       { className: "dshpp-row" },
@@ -299,26 +299,26 @@ export function UpdatePreferences({
           checked: value.autoCheck,
           disabled: saving,
           onChange: (e) => save({ autoCheck: e.target.checked }),
-          "aria-label": "自动检查更新",
+          "aria-label": "Tự kiểm tra cập nhật",
         }),
-        "自动检查更新",
+        "Tự kiểm tra cập nhật",
       ),
       h(HelpTip, {
-        title: "自动检查更新",
+        title: "Tự kiểm tra cập nhật",
         children:
-          "启动 30 秒后检查，之后按间隔检查。关闭不会改变已保存的自动安装偏好，但会暂停自动安装。",
+          "Kiểm tra sau khi khởi động 30 giây, sau đó lặp lại theo chu kỳ. Tắt mục này sẽ tạm dừng tự động cài đặt.",
       }),
       h(
         "select",
         {
-          "aria-label": "更新检查间隔",
+          "aria-label": "Chu kỳ kiểm tra cập nhật",
           value: value.intervalHours,
           disabled: saving || !value.autoCheck,
           onChange: (e) => save({ intervalHours: Number(e.target.value) }),
         },
         [...new Set([1, 6, 12, 24, value.intervalHours])]
           .sort((a, b) => a - b)
-          .map((v) => h("option", { key: v, value: v }, `每 ${v} 小时`)),
+          .map((v) => h("option", { key: v, value: v }, `Mỗi ${v} giờ`)),
       ),
       // 「更新通道」与上面两个控件同行并排，尺寸与 select 一致：
       // 它配置的正是这条更新检查走的代理/密钥，不该漂到标题最右端。
@@ -347,28 +347,28 @@ export function UpdatePreferences({
           checked: value.autoInstall,
           disabled: saving,
           onChange: (e) => save({ autoInstall: e.target.checked }),
-          "aria-label": "自动安装更新",
+          "aria-label": "Tự cài đặt cập nhật",
         }),
-        "自动安装更新",
+        "Tự cài đặt cập nhật",
       ),
       h(HelpTip, {
-        title: "自动安装更新",
+        title: "Tự cài đặt cập nhật",
         children:
-          "仅在自动检查开启、发现未锁定的新正式版时安装。安装前备份、校验发行包；失败不自动切换来源。安装后等待你手动重启，不会自动重启 DSH。",
+          "Chỉ cài khi bật tự kiểm tra và có bản ổn định mới. Luôn sao lưu và kiểm tra gói trước khi cài; không tự khởi động lại DSH.",
       }),
     ),
     h(
       "p",
       { className: "dshpp-hint" },
       status.reconciliationError
-        ? "安装状态待核对，自动安装已暂停。"
+        ? "Trạng thái cài đặt cần kiểm tra, tự cài đặt đang tạm dừng."
         : status.restartRequired
-          ? `磁盘版本 ${status.pendingVersion}，当前运行 ${status.runningVersion || "未知"}；等待你手动重启 DSH。`
+          ? `Bản trên đĩa ${status.pendingVersion}, đang chạy ${status.runningVersion || "chưa rõ"}; hãy tự khởi động lại DSH.`
           : !value.autoCheck
-            ? "自动检查已关闭，自动安装暂停。"
+            ? "Đã tắt tự kiểm tra, tự cài đặt đang tạm dừng."
             : status.checkedAt
-              ? `上次检查：${new Date(status.checkedAt).toLocaleString()}${status.hasUpdate ? ` · 可用版本 ${status.availableVersion}` : ""}`
-              : "启动后自动检查；安装后仅提示手动重启。",
+              ? `Kiểm tra gần nhất: ${new Date(status.checkedAt).toLocaleString()}${status.hasUpdate ? ` · Có bản ${status.availableVersion}` : ""}`
+              : "Tự kiểm tra sau khi mở; sau khi cài chỉ nhắc khởi động lại thủ công.",
     ),
     [
       ...new Set(
@@ -475,18 +475,18 @@ export function UpdateChannelDialog({ value, onClose, onSaved }) {
       h(
         "label",
         { className: "dshpp-updch-label" },
-        h("span", null, "GitHub 镜像（可选）"),
+        h("span", null, "Mirror GitHub (tùy chọn)"),
         h("input", {
           type: "text",
           value: mirror,
-          placeholder: "https://镜像主机/",
+          placeholder: "https://mirror-host/",
           onChange: (e) => setMirror(e.target.value),
           disabled: saving,
         }),
         h(
           "small",
           null,
-          "用于查询与下载；不发送 GitHub 密钥。安装仍须从 GitHub 获取官方校验值，可使用更新代理。留空关闭镜像。",
+          "Dùng để tra cứu và tải gói; không gửi GitHub token qua mirror. Vẫn xác thực mã băm từ GitHub chính thức. Để trống để tắt.",
         ),
       ),
       h(
@@ -605,7 +605,7 @@ export function CommunityMaintenance({ localVersion = "" } = {}) {
     try {
       const result = await apiJson("/dsh-purge/community");
       assertMaintenanceResult(result);
-      if (!Array.isArray(result.backups)) throw new Error("备份列表响应无效");
+      if (!Array.isArray(result.backups)) throw new Error("Phản hồi danh sách sao lưu không hợp lệ");
       if (!mounted.current || request !== generation.current) return;
       setValue(
         previousSave === latestSave.current
@@ -643,20 +643,20 @@ export function CommunityMaintenance({ localVersion = "" } = {}) {
     if (
       op === "rollback" &&
       !window.confirm(
-        "只回滚 Purge 插件及其入口，保留当前提示词和设置；完成后需重启 DSH 进程；仅刷新浏览器不会加载新版后端。继续？",
+        "Chỉ khôi phục plugin Purge và lối vào, giữ nguyên prompt và cài đặt hiện tại; cần khởi động lại DSH sau khi xong. Tiếp tục?",
       )
     )
       return;
     if (
       op === "update" &&
       !window.confirm(
-        "将先备份，再安装所选社区正式版；不会重新应用宿主补丁。安装后请重启 DSH 进程；仅刷新浏览器不会加载新版后端。继续？",
+        "Sẽ sao lưu trước rồi cài phiên bản cộng đồng đã chọn; không tự áp lại bản vá máy chủ. Cần khởi động lại DSH sau khi xong. Tiếp tục?",
       )
     )
       return;
     running.current = true;
     setBusy(true);
-    setNotice("处理中…");
+    setNotice("Đang xử lý…");
     try {
       const r = await apiJson("/dsh-purge/community", {
         method: "POST",
@@ -666,17 +666,17 @@ export function CommunityMaintenance({ localVersion = "" } = {}) {
       assertMaintenanceResult(r);
       if (!mounted.current) return;
       if (op === "check") {
-        if (!Array.isArray(r.versions)) throw new Error("发行列表响应无效");
+        if (!Array.isArray(r.versions)) throw new Error("Phản hồi danh sách phát hành không hợp lệ");
         setReleases(r.versions.filter((v) => v.asset));
         setRelease(r.versions.find((v) => v.asset)?.ref || "");
         setNotice(
           r.degraded
-            ? `${r.degraded}；${r.stale ? "当前显示缓存列表，请稍后重试" : "已显示备用列表"}`
+            ? `${r.degraded}; ${r.stale ? "đang hiển thị bộ nhớ đệm, hãy thử lại sau" : "đang hiển thị danh sách dự phòng"}`
             : r.error
-              ? `检查更新失败：${r.error}`
+              ? `Kiểm tra cập nhật thất bại: ${r.error}`
               : r.hasUpdate
-                ? `发现新版本 ${r.remoteVersion}`
-                : "当前已是最新正式版",
+                ? `Có phiên bản mới ${r.remoteVersion}`
+                : "Hiện đã là phiên bản ổn định mới nhất",
         );
       } else {
         setNotice(maintenanceNotice(op, r));
@@ -685,7 +685,7 @@ export function CommunityMaintenance({ localVersion = "" } = {}) {
       if (mounted.current)
         setNotice(
           e.message === "timeout"
-            ? "维护请求超时，操作可能仍在执行；请先刷新状态，勿重复提交。"
+            ? "Yêu cầu bảo trì quá thời gian, tác vụ có thể vẫn đang chạy; hãy làm mới trạng thái, tránh gửi lặp."
             : e.message,
         );
     } finally {
@@ -698,17 +698,17 @@ export function CommunityMaintenance({ localVersion = "" } = {}) {
   }
   return h(
     "section",
-    { className: "dshpp-panel", "aria-label": "社区版维护" },
+    { className: "dshpp-panel", "aria-label": "Bảo trì bản cộng đồng" },
     h(
       "div",
       { className: "dshpp-maint-head" },
-      h("h3", null, "维护：更新与本机备份"),
+      h("h3", null, "Bảo trì: Cập nhật & Sao lưu cục bộ"),
       localVersion
         ? h(
             "span",
             { className: "dshpp-maint-ver" },
-            "本机 v" + localVersion,
-            h("b", null, "当前"),
+            "Máy cục bộ v" + localVersion,
+            h("b", null, "Hiện tại"),
           )
         : null,
     ),
@@ -737,7 +737,7 @@ export function CommunityMaintenance({ localVersion = "" } = {}) {
     h(
       "div",
       { className: "dshpp-row" },
-      h(Btn, { disabled: busy, onClick: () => run("check") }, "检查社区版更新"),
+      h(Btn, { disabled: busy, onClick: () => run("check") }, "Kiểm tra cập nhật"),
       h(
         Btn,
         {
@@ -755,13 +755,13 @@ export function CommunityMaintenance({ localVersion = "" } = {}) {
                     ),
                   )}`,
               );
-              setNotice(lines.length ? lines.join("\n") : "还没有动作记录");
+              setNotice(lines.length ? lines.join("\n") : "Chưa có nhật ký thao tác");
             } catch (e) {
               setNotice(e.message);
             }
           },
         },
-        "最近动作",
+        "Thao tác gần đây",
       ),
       h(
         "a",
@@ -770,7 +770,7 @@ export function CommunityMaintenance({ localVersion = "" } = {}) {
           target: "_blank",
           rel: "noreferrer",
         },
-        "发行记录",
+        "Lịch sử phát hành",
       ),
     ),
     releases?.length
@@ -780,7 +780,7 @@ export function CommunityMaintenance({ localVersion = "" } = {}) {
           h(
             "select",
             {
-              "aria-label": "选择社区发行版本",
+              "aria-label": "Chọn phiên bản phát hành",
               value: release,
               onChange: (e) => setRelease(e.target.value),
               disabled: busy,
@@ -792,38 +792,38 @@ export function CommunityMaintenance({ localVersion = "" } = {}) {
           h(
             Btn,
             { disabled: busy || !release, onClick: () => run("update") },
-            "安装所选版本",
+            "Cài phiên bản đã chọn",
           ),
         )
       : null,
-    h("h3", { style: { marginTop: 20 } }, "本机备份"),
+    h("h3", { style: { marginTop: 20 } }, "Bản sao lưu cục bộ"),
     h(
       Btn,
       { disabled: busy || listState === "loading", onClick: load },
-      "刷新备份列表",
+      "Làm mới danh sách",
     ),
     listState === "loading"
-      ? h("p", { role: "status" }, "正在读取备份…")
+      ? h("p", { role: "status" }, "Đang đọc bản sao lưu…")
       : null,
     listState === "error"
-      ? h("p", { role: "alert" }, `读取备份失败：${listError}`)
+      ? h("p", { role: "alert" }, `Đọc bản sao lưu thất bại: ${listError}`)
       : null,
     listState === "ready" && !value.backups.length
-      ? h("p", { role: "status" }, "暂无备份")
+      ? h("p", { role: "status" }, "Chưa có bản sao lưu nào")
       : null,
     h(
       "div",
       { className: "dshpp-row" },
-      h(Btn, { disabled: busy, onClick: () => run("backup") }, "立即备份"),
+      h(Btn, { disabled: busy, onClick: () => run("backup") }, "Sao lưu ngay"),
       h(
         "select",
         {
-          "aria-label": "选择回滚备份",
+          "aria-label": "Chọn bản sao lưu để khôi phục",
           value: selected,
           onChange: (e) => setSelected(e.target.value),
           disabled: busy || listState !== "ready",
         },
-        h("option", { value: "" }, "选择备份"),
+        h("option", { value: "" }, "Chọn bản sao lưu"),
         ...(value?.backups || []).map((b) =>
           h(
             "option",
@@ -838,13 +838,13 @@ export function CommunityMaintenance({ localVersion = "" } = {}) {
           disabled: busy || !selected || listState !== "ready",
           onClick: () => run("rollback"),
         },
-        "回滚插件",
+        "Khôi phục plugin",
       ),
     ),
     h(
       "p",
       { className: "dshpp-hint" },
-      "备份只保存在本机。回滚保留当前提示词、规则和其他插件设置；安装或回滚后需要重启 DSH 进程；仅刷新浏览器不会加载新版后端。",
+      "Bản sao lưu chỉ lưu trên máy bạn. Khôi phục vẫn giữ nguyên prompt, quy tắc và cài đặt plugin khác; cần khởi động lại DSH sau khi xong.",
     ),
     notice ? h("p", { role: "status" }, notice) : null,
     // 对话框挂在面板内部，靠固定定位脱离容器，不依赖 portal。

@@ -3,7 +3,7 @@ import { h, react } from "./shared/react.js";
 import { PURGE_CSS } from "./styles/index.js";
 import { useDock, startGrantSync } from "./state/dock.js";
 import { AuthGate } from "./components/auth.js";
-import { NS, setTranslate, zh, en } from "./shared/locale.js";
+import { NS, setTranslate, vi, zh, en } from "./shared/locale.js";
 import { PurgePage } from "./components/page.js";
 // Sidebar rows are single-colour icons that follow the label colour, so the row
 // gets the package artwork's outline as a mask over currentColor: same shield and
@@ -129,8 +129,27 @@ export function apply(ctx) {
   ctx.inject(["sessions", "uiWorkspace", "conversation"], (host) =>
     installRewindDraftSync(host),
   );
-  ctx.effect(() => ctx.locale.register(NS, { zh, en }), "panel locale");
-  const t = ctx.locale.bind(NS);
+  ctx.effect(() => ctx.locale.register(NS, { vi, zh, en }), "panel locale");
+  const hostT = ctx.locale.bind(NS);
+  const pickDict = () => {
+    try {
+      const pref = typeof localStorage !== "undefined" ? localStorage.getItem("dsh-purge.locale") : null;
+      if (pref === "auto") return null;
+      if (pref === "en") return en;
+      if (pref === "zh") return zh;
+    } catch {}
+    return vi;
+  };
+  const t = (key, params) => {
+    const dict = pickDict();
+    if (dict && Object.prototype.hasOwnProperty.call(dict, key)) {
+      const raw = String(dict[key]);
+      return params
+        ? raw.replace(/\{(\w+)\}/g, (_, k) => (k in params ? String(params[k]) : `{${k}}`))
+        : raw;
+    }
+    return hostT(key, params);
+  };
   setTranslate(t);
   ctx.slots.inject("shell.overlay", () =>
     ctx.slots.register(

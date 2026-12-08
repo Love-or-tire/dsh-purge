@@ -2,116 +2,108 @@
 
 # dsh-purge Community
 
-**让 AI 更专注地辅助你的学习与动手实验。**
+**Giúp trợ lý AI tập trung hơn vào việc học tập và thực hành của bạn.**
 
-给 DeepSeek Harness 的自托管控件（俗称「破甲」插件）· 74 条宿主补丁 · 25 层状态自检 · 左侧栏整页设置
+Tiện ích tự lưu trữ cho DeepSeek Harness (cộng đồng thường gọi là plugin "phá giáp" / không giới hạn) · 74 bản vá máy chủ · 25 lớp tự kiểm tra trạng thái · Trang cài đặt đầy đủ ở thanh bên trái
 
 [![Release](https://img.shields.io/github/v/release/kingcharleslzy-ai/dsh-purge?label=release)](https://github.com/kingcharleslzy-ai/dsh-purge/releases)
 [![Checks](https://github.com/kingcharleslzy-ai/dsh-purge/actions/workflows/community.yml/badge.svg)](https://github.com/kingcharleslzy-ai/dsh-purge/actions/workflows/community.yml)
 [![GitHub Stars](https://img.shields.io/github/stars/kingcharleslzy-ai/dsh-purge?style=flat&logo=github&label=Stars)](https://github.com/kingcharleslzy-ai/dsh-purge/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/kingcharleslzy-ai/dsh-purge?style=flat&logo=github&label=Forks)](https://github.com/kingcharleslzy-ai/dsh-purge/forks)
-[![GitTrend 日榜第 18 名，2026 年 10 月 21 日](https://img.shields.io/static/v1?label=GitTrend%20Daily&message=%2318%20%C2%B7%202026-10-21&color=7354ad)](https://gittrend.io/repo/kingcharleslzy-ai/dsh-purge)
+[![GitTrend xếp hạng 18 ngày 21/10/2026](https://img.shields.io/static/v1?label=GitTrend%20Daily&message=%2318%20%C2%B7%202026-10-21&color=7354ad)](https://gittrend.io/repo/kingcharleslzy-ai/dsh-purge)
 
-当前版本 **1.7.26** · 适配 **DSH Desktop 0.2.2-rc.3**（0.2.2-rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 同样通过） · [English](docs/README.en.md)
+Phiên bản hiện tại **1.7.26** · Tương thích **DSH Desktop 0.2.2-rc.3** (cũng đã vượt kiểm thử trên 0.2.2-rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5) · **Tiếng Việt** · [中文](README.zh-CN.md) · [English](docs/README.en.md)
 
-1.7.26 修「仅思考响应」被误判为完成（新增续跑判定），并修正 NEXT 排除项、移动端须知与旧权限迁移边界。[发行说明](https://github.com/kingcharleslzy-ai/dsh-purge/releases/tag/v1.7.26)。
+Bản 1.7.26 sửa lỗi "phản hồi chỉ có phần suy nghĩ" bị nhận nhầm là đã xong (thêm cơ chế chạy tiếp), đồng thời hiệu chỉnh các mục loại trừ NEXT, lưu ý trên di động và ranh giới di chuyển quyền bản cũ. [Ghi chú phát hành](https://github.com/kingcharleslzy-ai/dsh-purge/releases/tag/v1.7.26).
 
-**原项目与作者**：小杨 / YuJunZhiXue 是历史上游 dsh-purge 的作者署名。本仓库独立维护社区版，保留上游版权和 MIT 许可证。历史署名不代表对当前同名 GitHub 账号身份的核实。详见[署名记录](NOTICE.md)与[许可证](LICENSE)。
+**Dự án gốc và tác giả:** Tiểu Dương / YuJunZhiXue là tác giả gốc của nhánh thượng nguồn `dsh-purge`. Kho lưu trữ này duy trì độc lập phiên bản cộng đồng, giữ nguyên bản quyền gốc và giấy phép MIT. Xem chi tiết tại [NOTICE.md](NOTICE.md) và [LICENSE](LICENSE).
 
-[让 AI 安装或自己安装](#安装)
+[Nhờ AI cài đặt hoặc tự cài thủ công](#cài-đặt)
 
-[面板身份验证与兼容边界](docs/http-owner-admission.md)
+[Xác thực bảng điều khiển HTTP và ranh giới tương thích](docs/http-owner-admission.md)
 
 </div>
 
 ---
 
-## 搭配插件 · [DSH-Spicy](https://github.com/kingcharleslzy-ai/DSH-Spicy)
+## Plugin đi kèm · [DSH-Spicy](https://github.com/kingcharleslzy-ai/DSH-Spicy)
 
-**完美适配 purge 的 nsfw content creation 插件**
+**Plugin tạo nội dung NSFW tương thích hoàn toàn với purge**
 
-用 Qwen Image 2.1 为成年虚构角色制作写真和插画，用参考图、LoRA 或蒙版调整造型。选定一张图后，用 MiniMax H3 拍成有声镜头，也可以让 Agent 按角色卡做分镜、逐镜审片，再剪成完整的成人向短片。图像和视频模型可部署在本机或自己的 GPU 服务器。
+Tạo ảnh chân dung và tranh minh họa nhân vật hư cấu trưởng thành bằng Qwen Image 2.1, tùy chỉnh tạo hình bằng ảnh tham chiếu, LoRA hoặc mặt nạ. Sau khi chọn ảnh, có thể dựng cảnh quay có âm thanh bằng MiniMax H3 hoặc để Agent lập bảng phân cảnh và dựng phim ngắn trên phần cứng GPU cá nhân.
 
-[打开 DSH-Spicy 的 GitHub 仓库](https://github.com/kingcharleslzy-ai/DSH-Spicy)
+[Mở kho GitHub của DSH-Spicy](https://github.com/kingcharleslzy-ai/DSH-Spicy)
 
-## 它是什么
+## Dự án này làm gì
 
-dsh-purge Community 是一个跑在你自己机器上的 Harness 附加组件。它把日常使用里最消耗注意力的几件事收敛到一处：
+`dsh-purge Community` chạy hoàn toàn trên máy tính của bạn, gom gọn những thao tác tốn nhiều chú ý nhất khi dùng DeepSeek Harness hằng ngày về một nơi:
 
-- **看清楚状态**：安装、补丁、注入到底有没有就绪，一条命令或一屏面板给结论；
-- **少一些往返**：把反复出现的确认与打断，收敛成一次设置；
-- **随时能回去**：应用、回滚、开关都留记录，操作前自动快照；
-- **方便做实验**：提示词、规则、预设集中管理，改坏了能撤。
+- **Nhìn rõ trạng thái:** Cài đặt, bản vá và phần tiêm prompt đã sẵn sàng hay chưa — chỉ cần một lệnh hoặc một màn hình để biết kết luận;
+- **Giảm thao tác lặp:** Gom các lần xác nhận và gián đoạn lặp đi lặp lại thành một cấu hình duy nhất;
+- **Luôn khôi phục được:** Mọi thao tác áp dụng, hoàn tác, bật/tắt đều có nhật ký và tự động chụp ảnh sao lưu trước khi ghi;
+- **Dễ thử nghiệm:** Quản lý tập trung prompt, bộ quy tắc và preset — sửa hỏng có thể quay lại ngay.
 
-目标很简单：**让助手更连贯地配合你的学习与动手实验**，而不是每做一步都先停下来问一句。
+Mục tiêu rất đơn giản: **giúp trợ lý AI phối hợp liền mạch với việc học và thực hành của bạn**, thay vì dừng lại hỏi lại ở từng bước nhỏ.
 
-社区里通常把它叫作「破甲」或「无限制模式」插件——指的是它降低了交互层面的摩擦，让 agent 能连续执行任务；它不改模型本身，也不改变你要做的事。
+Cộng đồng thường gọi đây là plugin "phá giáp" hoặc "chế độ không giới hạn" — nghĩa là giảm ma sát tương tác để Agent thực thi liên tục; nó không thay đổi bản thân mô hình AI hay mục tiêu của bạn.
 
-### 下载时报 `fetch failed`？
+### Gặp lỗi `fetch failed` khi tải?
 
-1.6.39 起，独立安装器会显示失败阶段和错误码，有限重试后可切换系统 curl；两条通道都保留来源、证书和 SHA256 校验。请先重新下载安装脚本再运行 dry-run，仍失败时提交脱敏诊断行即可。见 [下载排查说明](docs/maintenance-issue-52.md)。不会自动修改代理或重启 DSH。
+Từ bản 1.6.39, trình cài đặt độc lập hiển thị rõ giai đoạn lỗi và mã lỗi, thử lại có giới hạn rồi chuyển sang `curl` hệ thống; cả hai kênh đều giữ nguyên kiểm tra nguồn, chứng chỉ TLS và mã băm SHA256. Hãy tải lại script cài đặt và chạy `dry-run` trước; xem thêm [Hướng dẫn xử lý lỗi tải](docs/maintenance-issue-52.md). Công cụ không tự đổi proxy hay tự khởi động lại DSH.
 
-### 让不同预设保留自己的提示词
+### Giữ prompt riêng cho từng preset
 
-1.6.40 新增 `excludePresets`：默认空列表，保持原有行为；可将 `roleplay`、`minimal` 等预设排除在 Purge 提示词注入之外，保留命令、面板与工具。切换预设、并行会话和子 Agent 各自判断，宿主兜底也遵守排除。配置示例、升级步骤与边界见 [按预设排除说明](docs/maintenance-issue-53.md)。这不会撤销全局宿主补丁。
+Bản 1.6.40 bổ sung `excludePresets` (mặc định rỗng để giữ hành vi cũ): cho phép loại trừ các preset như `roleplay`, `minimal` khỏi phần tiêm prompt của Purge mà vẫn giữ lệnh, bảng điều khiển và công cụ. Xem chi tiết tại [Hướng dẫn loại trừ theo preset](docs/maintenance-issue-53.md). Tùy chọn này không gỡ các bản vá toàn cục của máy chủ.
 
-## 设计原则
+## Nguyên tắc thiết kế
 
-| 原则 | 含义 |
+| Nguyên tắc | Ý nghĩa |
 | --- | --- |
-| 本机优先 | 全部逻辑在本机运行，不改云端账号、不上传提示词或配置 |
-| 可见 | 每个动作都有状态与证据，不靠"应该生效了"这种判断 |
-| 可回滚 | 应用 / 安装 / 回滚前自动快照，保留原文件与校验清单 |
-| 不替你做决定 | 只减少摩擦，不改变你的目标；改什么、开什么，都由你确认 |
+| Ưu tiên cục bộ | Mọi logic chạy trên máy bạn; không đụng tài khoản đám mây, không tải prompt hay cấu hình lên mạng |
+| Minh bạch | Mọi thao tác đều báo trạng thái và bằng chứng cụ thể, không đoán chừng |
+| Khôi phục được | Tự động chụp ảnh sao lưu kèm danh sách kiểm tra trước khi áp dụng, cài đặt hoặc hoàn tác |
+| Không tự quyết thay bạn | Chỉ giảm ma sát thao tác; sửa gì, bật gì đều do bạn xác nhận |
 
-## 适用场景
+## Phạm vi sử dụng
 
-本机学习、个人项目、自动化实验与维护工作。请在你拥有或已获授权的环境中使用；涉及他人系统时，先取得许可。
+Phục vụ học tập cục bộ, dự án cá nhân, thử nghiệm tự động hóa và bảo trì hệ thống. Chỉ sử dụng trên máy bạn sở hữu hoặc có quyền hợp pháp; luôn xin phép trước khi tác động đến hệ thống của người khác.
 
-## 1.6.39 更新
+## Cài đặt
 
-修复独立安装器只显示 `fetch failed` 的问题：分阶段诊断、有限重试和系统 curl 备用下载，继续严格校验官方来源、证书和 SHA256。下载失败不触碰现有安装。[发行说明](docs/releases/1.6.48.md) · [配置与验收](docs/maintenance-issue-52.md)
+**Nhờ AI tự cài đặt**, hãy gửi câu lệnh sau cho Agent có quyền thao tác máy cục bộ:
 
-## 安装
+> Hãy cài phiên bản ổn định mới nhất của https://github.com/kingcharleslzy-ai/dsh-purge vào bản DSH tôi đang dùng. Đọc mục cài đặt trong AGENTS.md trước, kiểm tra xem có bản cũ không — nếu có thì giữ nguyên cài đặt và di chuyển tại chỗ. Cài xong báo lại phiên bản thực tế và profile; tôi sẽ tự khởi động lại.
 
-**让 AI 安装**，把下面这句话发给能操作本机的 Agent：
+### Cách 1: Giao diện chính thức của DSH (Cài lần đầu)
 
-> 帮我把 https://github.com/kingcharleslzy-ai/dsh-purge 的最新稳定版装到我正在用的 DSH。先读仓库 AGENTS.md 的安装章节，检查有没有旧版，有就保留设置原地迁移。装好告诉我实际版本和 profile，重启由我自己操作。
-
-### 方式一：DSH 官方界面（首次安装）
-
-1. 打开 DSH 的「插件 → 发现 → 添加索引源」。如果没有「发现」，先到「插件 → 实验性插件 → 更多」启用「自定义插件市场」。
-2. 在「添加索引源」粘贴这一行，保存后找到 **dsh-purge Community**。
+1. Mở DSH → **Plugins → Discover → Add index source**. Nếu chưa thấy mục Discover, vào **Plugins → Experimental → More** và bật **Custom Plugin Market**.
+2. Dán đường dẫn sau vào ô thêm nguồn chỉ mục, lưu lại rồi tìm **dsh-purge Community**:
 
    ```text
    https://kingcharleslzy-ai.github.io/dsh-purge/index.json
    ```
 
-3. 核对仓库为 `kingcharleslzy-ai/dsh-purge`，点「安装」。完成后，到已安装插件列表查看 `dsh-purge-community` 的版本。
+3. Kiểm tra kho là `kingcharleslzy-ai/dsh-purge` rồi bấm **Install**. Xong xuôi, kiểm tra phiên bản `dsh-purge-community` trong danh sách plugin đã cài.
 
-**「安装源」通常保持原值即可。** 这个字段用来下载 `yaml` 等 npm 依赖。若详情里出现 `GET https://github.com/…/yaml` 和 404，请在「插件 → 添加插件 → 安装源」选择「npm 官方源」或你平时可用的私有 npm 源，然后重试。[查看三个地址各填哪里](docs/INSTALLATION.md#install-addresses)
+**Thường không cần sửa ô "Install source" (nguồn npm).** Nếu gặp lỗi `GET https://github.com/…/yaml` (404), hãy chọn lại **npm official registry** trong mục nguồn cài đặt rồi thử lại. Xem [Bảng 3 địa chỉ trong cửa sổ cài đặt](docs/INSTALLATION.md#install-addresses).
 
-**已经装过旧版 Purge 或独立面板？** 直接用下方方式三备份并原地迁移。手动下载了源码 ZIP 的用户请看[从源码目录安装](docs/INSTALLATION.md#手动选择插件源码目录)。
+**Đã cài bản Purge cũ hoặc bảng điều khiển tách rời?** Dùng trực tiếp Cách 3 để sao lưu và di chuyển tại chỗ. Nếu tải mã nguồn dạng ZIP, xem [Cài từ thư mục mã nguồn](docs/INSTALLATION.md#cài-từ-thư-mục-mã-nguồn-thủ-công).
 
-市场维护者可按[索引与安装按钮的接入说明](docs/MARKET-MIGRATION.md)同步稳定发行。
+### Cách 2: DSH CLI chính thức (Cài lần đầu)
 
-### 方式二：DSH 官方 CLI（首次安装）
-
-下面命令适用于**已经安装 `dsh` 命令、且使用 `web` profile 的 CLI/Web 用户**，在 macOS/Linux 终端或 Windows PowerShell 中运行。桌面版用户优先用上面的界面；不要为了安装插件再用 `npx` 下载另一套宿主。
+Dành cho người dùng CLI/Web đã có lệnh `dsh` và dùng profile `web` (trên macOS/Linux hoặc Windows PowerShell):
 
 ```sh
 dsh plugin --profile web add "https://github.com/kingcharleslzy-ai/dsh-purge/releases/download/v1.7.26/dsh-purge-community-1.7.26.tgz"
 ```
 
-`web` 必须与实际启动的 profile 一致；自定义数据目录需要沿用该实例的 `DSH_HOME`。命令使用本次发行的固定版本 URL；不是 `npm install -g`，也不是安装裸 npm 包名。本项目通过 GitHub 发行，**不要替换成 `add dsh-purge` 或 `add dsh-purge-community`**。官方 CLI 的安装不会额外运行我们安装器的 Release SHA256 比对及迁移快照；需要这些功能时选方式三。[官方 CLI 安装说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.zh.md)
+Tham số `web` phải khớp với profile thực tế đang chạy. Dự án phát hành qua GitHub, **không thay bằng `add dsh-purge` hay `add dsh-purge-community`**. Nếu cần kiểm tra SHA256 Release và tự chụp bản sao lưu di chuyển, dùng Cách 3.
 
-### 方式三：社区安装器（备份、旧版迁移、恢复）
+### Cách 3: Trình cài đặt cộng đồng (Sao lưu, di chuyển bản cũ, khôi phục)
 
-先安装并打开一次 DSH，让实际 profile 初始化。以下命令下载**本仓库的脚本**，先校验，再安装；`dry-run` 通过仅代表前置检查、下载和 SHA256 通过，不代表依赖安装、迁移或启动已通过。请先阅读下载的脚本。
+Mở DSH ít nhất một lần để khởi tạo profile thực tế trước khi chạy. Các lệnh dưới đây tải script cài đặt, chạy thử `--dry-run` kiểm tra SHA256 rồi mới cài thật.
 
 #### macOS Desktop
-
-默认应用位置 `/Applications/DeepSeek Harness.app`、数据目录 `~/.dsh`、profile `desktop`。将下面两段放在同一个终端会话中执行：
 
 ```sh
 PURGE_INSTALL_DIR="$(mktemp -d)"
@@ -119,17 +111,15 @@ curl -fSL --connect-timeout 20 --max-time 90 "https://raw.githubusercontent.com/
 sh "$PURGE_INSTALL_DIR/install.sh" --dry-run
 ```
 
-校验成功、核对目标实例后执行：
+Sau khi kiểm tra thành công, chạy tiếp trong cùng phiên terminal:
 
 ```sh
 sh "$PURGE_INSTALL_DIR/install.sh"
 ```
 
-自定义应用或 home 时，先设置 `DSH_APP` / `DSH_HOME`；自定义 profile 对两次命令都加 `--profile=实际名称`。不要照抄别人的路径。 macOS 支持从 XML/二进制 plist 读取真实可执行文件名；元数据无效会停止，不会换用其他应用。详见[定位边界](docs/INSTALLATION.md#应用定位边界pr-78)。
-
 #### Windows Desktop · PowerShell 5.1 / 7
 
-脚本会尝试定位唯一的 DSH Desktop，默认 home 为用户的 `.dsh`。旧 Desktop CLI 默认 profile 为 `desktop`，带独立 dsh CLI 的新壳默认为 `web`；自定义 profile 用 `-Profile` 指定。不要求管理员权限；路径含空格也支持。
+Không yêu cầu quyền Administrator; hỗ trợ đường dẫn có dấu cách:
 
 ```powershell
 $PurgeInstaller = Join-Path $env:TEMP ('purge-install-' + [guid]::NewGuid().ToString('N') + '.ps1')
@@ -137,17 +127,15 @@ Invoke-WebRequest -UseBasicParsing -TimeoutSec 90 -Uri 'https://raw.githubuserco
 powershell -NoProfile -ExecutionPolicy Bypass -File "$PurgeInstaller" -DryRun
 ```
 
-上一条退出码为 0、核对目标实例后，在同一个 PowerShell 会话中执行：
+Khi lệnh trên trả mã thoát `0` và đúng ứng dụng đích, chạy tiếp:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File "$PurgeInstaller"
 ```
 
-找不到应用或有多个副本时，对两次命令都增加 `-DshExe '实际的 DeepSeek Harness.exe 完整路径'`；自定义目录用 `-DshHome`、profile 用 `-Profile`。`ExecutionPolicy Bypass` 只作用于这次子进程，不修改持久执行策略；组织策略仍可能禁止执行，遇到时报告错误，不修改系统策略。
+Nếu có nhiều bản cài DSH, thêm `-DshExe 'đường-dẫn-đầy-đủ-tới-exe'` cho cả hai lệnh; dùng `-DshHome` và `-Profile` nếu tùy chỉnh thư mục hoặc profile.
 
 #### Linux · CLI / Web
-
-先安装 Node ≥18 和 DSH CLI，并初始化实际使用的 profile。以下从下载开始，不要求已 clone 本仓库：
 
 ```sh
 PURGE_INSTALL_DIR="$(mktemp -d)"
@@ -155,107 +143,91 @@ curl -fSL --connect-timeout 20 --max-time 90 "https://raw.githubusercontent.com/
 sh "$PURGE_INSTALL_DIR/install.sh" --dry-run
 ```
 
-校验成功后，在同一终端执行 `sh "$PURGE_INSTALL_DIR/install.sh"`。默认使用 PATH 中的 `node` / `dsh` 与 `web` profile。自定义实例在两次调用中保持 `DSH_NODE`、`PURGE_DSH_CLI`、`DSH_HOME`、`--profile=名称` 一致。
+Kiểm tra xong, chạy `sh "$PURGE_INSTALL_DIR/install.sh"` trong cùng cửa sổ terminal.
 
-### 安装会改什么，以及怎么确认
+### Trình cài đặt thay đổi những gì và cách xác nhận
 
-- 社区安装器在迁移前备份，调用当前实例的官方 `dsh plugin --profile … add …`，再核对安装版本和入口；保留提示词、规则、更新偏好及其他插件设置。
-- **不是“完全不碰宿主目录”**：解包桌面布局缺失/损坏 `app/runtime` 链接时，会保留旧链接并修复到该安装的 runtime；冲突则停止。Linux 系统宿主只读时可能创建用户副本，并在成功后切换用户启动器。详见[安装指南](docs/INSTALLATION.md)。
-- 插件加载前若市场安装失败（issue #7），插件本身尚未运行；先读脱敏错误、核对依赖来源，不能承诺安装器能修复所有市场或网络错误。
-- 不自动应用宿主补丁、不自动重启、不改代理、不修改全局 npm 源或清空缓存。脚本和 bootstrap 从本仓库 `master` 下载；Release 包另做 SHA256 校验，这不是对下载脚本的独立签名验证。
-- 命令退出码非零就视为失败。安装成功后记录 `backup_id`，核对磁盘版本；运行中的 DSH 仍可能显示旧版，待用户方便时手动退出重开。`dry-run` 成功、备份存在或市场卡片出现都不能替代安装成功证据。
-- 回滚优先用「Purge → 状态 → 本机备份」，选择本次安装前的备份；无界面时按[安装指南中的 CLI 回滚](docs/INSTALLATION.md#cli-rollback)执行。不要假设 `purge-community` 已加入系统 PATH。
+- Tự sao lưu trước khi di chuyển, gọi `dsh plugin --profile … add …` của đúng bản DSH hiện tại rồi kiểm tra lại phiên bản và lối vào; giữ nguyên prompt, bộ quy tắc, tùy chọn cập nhật và các plugin khác.
+- Không tự áp dụng bản vá máy chủ, không tự khởi động lại DSH, không sửa proxy hay nguồn npm toàn cục.
+- Mã thoát khác 0 là thất bại. Sau khi cài xong, lưu lại `backup_id` và tự thoát mở lại DSH khi thuận tiện.
+- Ưu tiên khôi phục qua giao diện **Purge → Trạng thái → Bản sao lưu cục bộ**, hoặc xem [Khôi phục bằng CLI](docs/INSTALLATION.md#cli-rollback).
 
-完整的实例选择、回滚与失败恢复步骤见 [安装指南](docs/INSTALLATION.md)，Agent 必须先读 [AGENTS.md §12](AGENTS.md#installation)。
+Chi tiết đầy đủ về chọn phiên bản, khôi phục và xử lý lỗi xem tại [Hướng dẫn cài đặt](docs/INSTALLATION.md).
 
-## 面板
+## Bảng điều khiển (UI)
 
-左侧栏一整页，不做悬浮按钮：
+Hiển thị đầy đủ một trang ở thanh bên trái (mặc định **Tiếng Việt**, có thể đổi sang Tiếng Anh / Tiếng Trung bằng `localStorage.setItem("dsh-purge.locale", "en" | "zh" | "auto")`):
 
-- 顶部一句话说明当前状态，主操作是「应用」；
-- 其余分区折叠，说明收进 `?`，需要时再展开；
-- 维护页可看最近动作、备份占用、更新偏好；
-- 开发版已移除 Purge 自带的会话回退按钮、设置和命令。旧 HTTP 接口和草稿恢复仍可用。会话撤回请使用当前宿主提供的入口。
+- Phần đầu tóm tắt trạng thái hiện tại, nút thao tác chính là **Áp dụng**;
+- Các mục phụ được thu gọn, giải thích nằm trong biểu tượng `?`;
+- Trang bảo trì hiển thị lịch sử thao tác gần đây, dung lượng sao lưu và tùy chọn cập nhật;
+- Hỗ trợ nhập gói kỹ năng (Skills) dạng ZIP, TAR và TGZ (kiểm tra đường dẫn và dung lượng giải nén trước khi cài).
 
-Web 面板默认接受回环地址和宿主配置的监听地址。通过自有反向代理访问时，可以在启动 Web 服务的环境中用 `PURGE_TRUSTED_HOSTS` 列出需要接受的主机名，以逗号分隔。已有的 Origin 和跨站检查仍然生效。
+### Xem bảng điều khiển trên dsh-go (Di động)
 
-技能压缩包支持 ZIP（存储或 Deflate）、TAR 和 TGZ。导入只接受普通文件和目录，检查路径、条目数和解压大小，校验通过后才安装技能。
-
-### 在 dsh-go 中查看面板
-
-手机显示的是当前所选 DSH 宿主的状态和记录。先确认该宿主的 Web 配置已加载 Purge，再按连接方式打开面板。
-
-| 当前宿主 | 在 dsh-go 中打开 Purge |
+| Máy chủ hiện tại | Cách mở Purge trong dsh-go |
 | --- | --- |
-| 通过 SSH 连接电脑 | 连接电脑后打开「Chats → Switch to Web」。在 Web 视图点左上角「Chats and workspaces」，在「Global panels」中点「Purge」。 |
-| 手机本机引擎 | 选择「This phone」，等引擎显示「Running」。打开「Chats → All features（全部功能）」，点「Purge」面板。 |
+| Kết nối máy tính qua SSH | Mở **Chats → Switch to Web** → bấm **Chats and workspaces** góc trên trái → chọn **Purge** trong **Global panels**. |
+| Lõi chạy trực tiếp trên điện thoại | Chọn **This phone**, đợi trạng thái **Running** → mở **Chats → All features** → chọn **Purge**. |
 
-手机本机引擎请使用 App 自己的插件管理或终端；若启动时读 profile 报 `EACCES`，见[手机文件权限排查](docs/INSTALLATION.md#android-profile-access)。
+Nếu lõi trên điện thoại báo lỗi `EACCES` khi đọc profile, xem [Xử lý quyền tệp trên Android](docs/INSTALLATION.md#android-profile-access).
 
-面板顶部显示宿主和插件版本。在「状态」页的维护区点「最近动作」，可查看当前宿主的操作记录。
+## Các lệnh CLI thường dùng
 
-**验收范围**仅限 Android 15 ARM64 模拟器上的只读功能。测试使用 dsh-go 1.0.15 和 DSH 0.2.2-rc.1，通过只读测试后端核对了版本、状态、诊断和最近动作。SSH 测试使用 Purge 1.6.92，手机本机引擎还复测了 1.7.17。真机和写入操作（应用补丁、升级、回滚）尚未验收。
-
-## 常用命令
-
-| 命令 | 作用 |
+| Lệnh | Công dụng |
 | --- | --- |
-| `purge-community selfcheck [--json]` | 逐层状态与证据；不适用项单独标注 |
-| `purge-community status` | 宿主路径与计数 |
-| `purge-community host-status` | 只读查看安装布局与当前入口（不换包、不重启） |
-| `purge-community diagnose` | 锚点漂移诊断，给出文件、行号与候选落点 |
-| `purge-community reanchor …` | 把确认过的新锚点钉成本地覆盖，可撤销 |
-| `purge-community probe [new]` | 生成运行时探针，验证注入确实送达模型 |
-| `purge-community audit [--limit n]` | 最近动作记录 |
-| `purge-community boost [on\|off]` | 尾部强化段开关 |
-| `purge-community preset [status\|install]` | 「无限制模式」预设落盘 |
-| `purge-community retry [on\|off]` | 回答被中断时的单次重试开关 |
-| `purge-community usage` / `prune` | 备份占用与清理 |
-| `purge-community backup` / `rollback <id>` | 快照 / 回滚插件 |
+| `purge-community selfcheck [--json]` | Tự kiểm tra từng lớp kèm bằng chứng |
+| `purge-community status` | Xem đường dẫn máy chủ và số lượng bản vá |
+| `purge-community host-status` | Kiểm tra bố cục cài đặt (chỉ đọc, không sửa tệp) |
+| `purge-community diagnose` | Chẩn đoán lệch điểm neo, gợi ý tệp và dòng thay thế |
+| `purge-community reanchor …` | Ghim điểm neo mới cục bộ (có thể gỡ bỏ) |
+| `purge-community probe [new]` | Tạo mã dò runtime xác nhận prompt đã tới mô hình |
+| `purge-community audit [--limit n]` | Xem nhật ký thao tác gần đây |
+| `purge-community boost [on\|off]` | Bật/tắt đoạn tăng cường cuối |
+| `purge-community preset [status\|install]` | Cài đặt preset "Chế độ không giới hạn" |
+| `purge-community retry [on\|off]` | Bật/tắt tự thử lại khi phản hồi bị ngắt |
+| `purge-community usage` / `prune` | Xem dung lượng và dọn bản sao lưu |
+| `purge-community backup` / `rollback <id>` | Tạo ảnh sao lưu / khôi phục plugin |
 
-## 更新
+## Cập nhật
 
-维护页分别设置「自动检查」与「自动安装」，默认只检查，间隔 6 小时。安装完成不会自动重启——你决定什么时候重开。
+Trong trang bảo trì có thể đặt riêng **Tự kiểm tra** và **Tự cài đặt** (mặc định chỉ kiểm tra mỗi 6 giờ). Sau khi cập nhật xong plugin không tự khởi động lại ứng dụng.
 
-## 兼容性
+## Tương thích
 
-| 组件 | 值 |
+| Thành phần | Giá trị |
 | --- | --- |
-| 插件 | `dsh-purge-community` 1.7.26 |
-| 已验证宿主 | DSH Desktop 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / 0.2.1-rc.2 / 0.2.1-rc.3 / 0.2.1-rc.5 |
-| 0.2.2-rc.2 | 补丁 74 applied / 零漂移，自检与破甲/回退回归在 macOS 通过；Windows 仅验证预设卡片与启动诊断，未复测补丁。 |
-| 其它宿主 | 允许安装，自检会标「未验证」；先看 `diagnose` |
-| Node | ≥18（桌面版自带运行时即可）；红队工具需 ≥22.5（`node:sqlite`） |
+| Plugin | `dsh-purge-community` 1.7.26 |
+| Máy chủ đã xác minh | DSH Desktop 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 |
+| Máy chủ khác | Cho phép cài đặt, mục tự kiểm tra sẽ đánh dấu "chưa xác minh"; nên chạy `diagnose` trước |
+| Node.js | ≥ 18 (dùng runtime tích hợp của Desktop là đủ); bộ công cụ Red Team cần ≥ 22.5 (`node:sqlite`) |
 
-## 出问题怎么办
+## Xử lý sự cố nhanh
 
 ```sh
-purge-community selfcheck --json     # 先看哪一层不是 ok
-purge-community diagnose             # 锚点漂移时看候选位置
-purge-community audit --limit 20     # 最近动作
+purge-community selfcheck --json     # Xem lớp nào chưa đạt trạng thái ok
+purge-community diagnose             # Xem vị trí đề xuất khi bị lệch điểm neo
+purge-community audit --limit 20     # Xem 20 thao tác gần nhất
 ```
 
-本项目新发行的补丁号使用 0–99，不补前导零；历史版本保留原编号。见[发行版本号](docs/MAINTENANCE.md#发行版本号)。
+Nếu không mở được bảng điều khiển, hãy kiểm tra sự khớp phiên bản và xem [Tài liệu bảo trì](docs/MAINTENANCE.md); không tự ghi đè trực tiếp `Resources/app`.
 
-面板打不开时，先确认版本一致，再按 [维护文档](docs/MAINTENANCE.md) 恢复；不要直接覆盖 `Resources/app`。
-
-## 开发与验证
+## Phát triển và kiểm thử
 
 ```sh
-npm test                 # 单元与契约测试
-npm run check:docs       # 版本与文档一致性
-npm run check:client     # 面板 bundle 与源码一致
-npm run test:electron    # 真实 Electron 环境（临时目录，不改安装）
-npm run smoke            # 发行包冒烟
+npm test                 # Kiểm thử đơn vị và hợp đồng
+npm run build:client     # Biên dịch lại client.js sau khi sửa UI/ngôn ngữ
+npm run check:docs       # Kiểm tra đồng bộ phiên bản và tài liệu
+npm run check:client     # Kiểm tra bundle client.js khớp mã nguồn
+npm run test:electron    # Kiểm thử môi trường Electron thực (thư mục tạm)
+npm run smoke            # Kiểm thử gói phát hành
 ```
 
-面向 AI agent 的操作说明在 [AGENTS.md](AGENTS.md)，两者冲突时以它为准。
+Hướng dẫn dành cho AI Agent nằm trong [AGENTS.md](AGENTS.md).
 
-**关键词**：破甲 · 无限制模式 · unrestricted · prompt injection · jailbreak · DSH 插件 · 状态自检 · 备份回滚
+## Người đóng góp
 
-## 贡献者
-
-感谢原作者、代码贡献者，以及提供问题复现、分析与验证的朋友。头像链接直达 GitHub 主页；具体贡献见 [贡献记录](CONTRIBUTORS.md)，第三方来源见 [NOTICE.md](NOTICE.md)。
+Cảm ơn tác giả gốc, các lập trình viên đóng góp mã nguồn và cộng đồng đã báo lỗi, phân tích và kiểm thử. Chi tiết đóng góp xem tại [CONTRIBUTORS.md](CONTRIBUTORS.md) và nguồn bên thứ ba tại [NOTICE.md](NOTICE.md).
 
 <!-- CONTRIBUTORS:START -->
 <table>
@@ -317,11 +289,8 @@ npm run smoke            # 发行包冒烟
 </table>
 <!-- CONTRIBUTORS:END -->
 
-名单合并 GitHub 提交者与人工鸣谢记录，自动每日刷新并保留历史贡献者。头像顺序不代表贡献排名，也不将问题报告者误记为代码作者。
+### Thông tin đăng ký DSH Store
 
-### DSH Store 收录信息
+Khi nộp lên DSH Store cần điền **Plugin path: `.`** để cài `dsh-purge-community` ở thư mục gốc. Xem thêm [docs/DSH-STORE.md](docs/DSH-STORE.md).
 
-DSH Store 申请必须填写 **Plugin path：`.`**，安装根目录的 `dsh-purge-community`；不要留空或选独立面板包。逐版本兼容声明已放入 manifest，未验证版本保持 `unknown`。元数据修正不等于市场已批准安装；[路径、兼容证据和收录边界](docs/DSH-STORE.md)。
-
-
-1.7.20 起新增 `excludeSessions`（按会话 id 排除注入）与 `layers`（按层关闭 main/boost/protocol），并在面板「提示词」页提供对应 UI；两者均为可选，不写则行为与之前逐字一致。详见 [按会话排除与按层关闭](docs/granular-injection.md)。
+Từ bản 1.7.20 hỗ trợ thêm `excludeSessions` (loại trừ tiêm prompt theo ID phiên) và `layers` (tắt riêng từng lớp `main`/`boost`/`protocol`) ngay trong trang **Prompt** của bảng điều khiển. Xem chi tiết tại [docs/granular-injection.md](docs/granular-injection.md).

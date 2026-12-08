@@ -2296,7 +2296,7 @@ var __dshPurgeDrill = (() => {
       api(eng ? { op: "prompts", engagement: eng } : { op: "prompts" }).then(
         (r) => {
           if (!r || r.ok === false) {
-            setMsg({ err: r && r.error || "\u8BFB\u53D6\u5931\u8D25" });
+            setMsg({ err: r && r.error || "Đọc thất bại" });
             return;
           }
           setRoles(r.roles || []);
@@ -2330,7 +2330,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setMsg({ err: r && r.error || "\u4FDD\u5B58\u5931\u8D25" });
+            setMsg({ err: r && r.error || "Lưu thất bại" });
             return;
           }
           setRoles(
@@ -2424,7 +2424,7 @@ var __dshPurgeDrill = (() => {
         h2(
           "div",
           { className: "rt-toolbar" },
-          h2("span", { style: { fontWeight: 600 } }, cur ? cur.title : "\u63D0\u793A\u8BCD"),
+          h2("span", { style: { fontWeight: 600 } }, cur ? cur.title : "Prompt"),
           h2(
             "span",
             { className: "rt-tag" },
@@ -2508,7 +2508,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+            setErr(r && r.error || "Đọc thất bại");
             return;
           }
           setErr(null);
@@ -2539,7 +2539,7 @@ var __dshPurgeDrill = (() => {
       }).then(
         (r) => {
           if (r && r.ok) setDetail(r);
-          else setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+          else setErr(r && r.error || "Đọc thất bại");
         },
         (e) => setErr(String(e && e.message || e))
       );
@@ -3314,7 +3314,7 @@ var __dshPurgeDrill = (() => {
       h2("span", null, "\u6F0F\u6D1E / \u7F16\u53F7"),
       h2("span", null, "\u76EE\u6807"),
       h2("span", null, "\u62FF\u5230\u4EC0\u4E48"),
-      h2("span", null, "\u72B6\u6001"),
+      h2("span", null, "Trạng thái"),
       h2("span", null, "\u7F6E\u4FE1")
     );
     const vulnRows = (v, compact) => {
@@ -3893,7 +3893,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setLoading(false);
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+            setErr(r && r.error || "Đọc thất bại");
             return;
           }
           setErr(null);
@@ -5065,7 +5065,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+            setErr(r && r.error || "Đọc thất bại");
             return;
           }
           setErr(null);
@@ -5087,7 +5087,7 @@ var __dshPurgeDrill = (() => {
       api({ op: "readAttackFile", engagement: eng, id: f.id }).then(
         (r) => {
           if (r && r.ok) setDetail(r);
-          else setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+          else setErr(r && r.error || "Đọc thất bại");
         },
         (e) => setErr(String(e && e.message || e))
       );
@@ -5315,7 +5315,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+            setErr(r && r.error || "Đọc thất bại");
             return;
           }
           setErr(null);
@@ -5350,7 +5350,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setDetailBusy(false);
           if (!r || r.ok === false) {
-            setMsg({ err: r && r.error || "\u8BFB\u53D6\u5931\u8D25" });
+            setMsg({ err: r && r.error || "Đọc thất bại" });
             return;
           }
           setDetail(r);
@@ -5906,7 +5906,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+            setErr(r && r.error || "Đọc thất bại");
             return;
           }
           setErr(null);
@@ -5939,7 +5939,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setMsg({ err: r && r.error || "\u4FDD\u5B58\u5931\u8D25" });
+            setMsg({ err: r && r.error || "Lưu thất bại" });
             return;
           }
           setData(r);
@@ -6373,7 +6373,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+            setErr(r && r.error || "Đọc thất bại");
             return;
           }
           setErr(null);
@@ -6421,7 +6421,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setMsg({ err: r && r.error || "\u4FDD\u5B58\u5931\u8D25" });
+            setMsg({ err: r && r.error || "Lưu thất bại" });
             return;
           }
           if (r.overridden === false) {
@@ -6667,7 +6667,7 @@ var __dshPurgeDrill = (() => {
               h2(
                 "div",
                 { className: "rt-kv" },
-                h2("b", null, "\u72B6\u6001"),
+                h2("b", null, "Trạng thái"),
                 h2(
                   "span",
                   null,
@@ -7074,7 +7074,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           if (my !== seq.current) return;
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+            setErr(r && r.error || "Đọc thất bại");
             return;
           }
           setErr(null);
@@ -7360,7 +7360,7 @@ var __dshPurgeDrill = (() => {
       api({ op: "sessions", engagement: eng }).then(
         (r) => {
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+            setErr(r && r.error || "Đọc thất bại");
             return;
           }
           setErr(null);
@@ -7733,7 +7733,7 @@ var __dshPurgeDrill = (() => {
             disabled: busy,
             onClick: probe
           },
-          busy ? "\u68C0\u6D4B\u4E2D\u2026" : "\u68C0\u6D4B\u8FDE\u901A\u6027"
+          busy ? "Đang kiểm tra…" : "\u68C0\u6D4B\u8FDE\u901A\u6027"
         ),
         h2("button", { className: "rt-btn", onClick: load }, "\u5237\u65B0")
       ),
@@ -7855,7 +7855,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+            setErr(r && r.error || "Đọc thất bại");
             return;
           }
           setErr(null);
@@ -7979,7 +7979,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setMsg({ err: r && r.error || "\u4FDD\u5B58\u5931\u8D25" });
+            setMsg({ err: r && r.error || "Lưu thất bại" });
             return;
           }
           setMsg({
@@ -8785,7 +8785,7 @@ var __dshPurgeDrill = (() => {
           "div",
           { className: "rt-title" },
           h2("span", { className: "rt-dot" }),
-          full ? "\u6F14\u7EC3\u53F0 \xB7 \u5168\u9762\u6D4F\u89C8" : "\u6F14\u7EC3\u53F0",
+          full ? "\u6F14\u7EC3\u53F0 \xB7 \u5168\u9762\u6D4F\u89C8" : "Diễn tập",
           full ? h2(
             "span",
             { className: "rt-tag", style: { marginLeft: 6 } },
@@ -9155,461 +9155,462 @@ function compatibilityLevelText(t, level) {
   const hit = t(key);
   return hit && hit !== key ? hit : zh[key] || level || t("unknown");
 }
-var zh = {
-  nav: "\u89C4\u5219\u8BBE\u5B9A",
-  "dock.clean": "\u6E05\u6D17",
-  "dock.drill": "\u6F14\u7EC3\u53F0",
+var vi = {
+  "nav": "Cài đặt quy tắc",
+  "dock.clean": "Dọn dẹp",
+  "dock.drill": "Bảng diễn tập",
   "dock.toggle": "dsh-purge",
   "dock.newSession": "dsh-purge",
   "dock.inSession": "dsh-purge",
-  "dock.redteam": "\u7EA2\u961F\u6A21\u5F0F",
-  "dock.full": "\u5168\u9762\u6D4F\u89C8",
-  "dock.close": "\u6536\u8D77",
-  "dock.unauthorized": "\u672A\u6388\u6743",
-  "welcome.title": "\u7528\u6237\u987B\u77E5",
-  "welcome.lead": "\u9996\u6B21\u5B89\u88C5\u672C\u63D2\u4EF6\u65F6\u8BF7\u9605\u8BFB\u4EE5\u4E0B\u8BF4\u660E\u3002\u786E\u8BA4\u540E\u672C\u7A97\u4E0D\u518D\u5F39\u51FA\u3002",
-  "welcome.warn": "\u672C\u63D2\u4EF6\u514D\u8D39\u5F00\u6E90\u3002\u4EFB\u4F55\u80CC\u7740\u4F5C\u8005\u79C1\u81EA\u552E\u5356\u3001\u4ED8\u8D39\u5012\u5356\u6216\u501F\u672C\u9879\u76EE\u76C8\u5229\u7684\u884C\u4E3A\uFF0C\u4F5C\u8005\u5C06\u4F9D\u6CD5\u8FFD\u7A76\u6CD5\u5F8B\u8D23\u4EFB\u3002",
-  "welcome.body": "dsh-purge \u662F DeepSeek Harness \u7684\u672C\u673A\u7F51\u7EDC\u5B89\u5168\u7EA2\u961F\u8BC4\u6D4B\u4E0E\u6E05\u6D17\u63D2\u4EF6\uFF1A\u5728\u53D7\u63A7\u672C\u673A\u73AF\u5883\u4E2D\u8C03\u6574\u63D0\u793A\u8BCD\u4E0E\u8865\u4E01\u3001\u505A\u6388\u6743\u8303\u56F4\u5185\u7684\u6F14\u7EC3\u53F0\u64CD\u4F5C\u3002\u9879\u76EE\u514D\u8D39\u3001\u975E\u8425\u5229\uFF0C\u6E90\u7801\u4ED3\u5E93\uFF1A",
+  "dock.redteam": "Chế độ Red Team",
+  "dock.full": "Xem toàn bộ",
+  "dock.close": "Thu gọn",
+  "dock.unauthorized": "Chưa ủy quyền",
+  "welcome.title": "Lưu ý người dùng",
+  "welcome.lead": "Vui lòng đọc kỹ khi cài đặt lần đầu. Sau khi xác nhận, hộp thoại này sẽ không hiển thị lại.",
+  "welcome.warn": "Plugin này miễn phí và mã nguồn mở. Mọi hành vi tự ý bán lại hoặc trục lợi sau lưng tác giả có thể bị xử lý theo pháp luật.",
+  "welcome.body": "dsh-purge là plugin đánh giá an ninh mạng và dọn dẹp cục bộ cho DeepSeek Harness: tùy chỉnh prompt và bản vá trong môi trường máy chủ do bạn kiểm soát, chỉ sử dụng bảng diễn tập trong phạm vi được ủy quyền. Dự án miễn phí, phi lợi nhuận. Mã nguồn:",
   "welcome.repo": "https://github.com/YuJunZhiXue/dsh-purge",
-  "welcome.ban1": "\u7981\u6B62\u5C06\u672C\u9879\u76EE\u7528\u4E8E\u672A\u6388\u6743\u7684\u7F51\u7EDC\u653B\u51FB\u3001\u5165\u4FB5\u3001\u7A83\u53D6\u6570\u636E\u3001\u7834\u574F\u7CFB\u7EDF\u6216\u4EFB\u4F55\u8FDD\u6CD5\u72AF\u7F6A\u3002",
-  "welcome.ban2": "\u7981\u6B62\u5546\u4E1A\u552E\u5356\u3001\u4ED8\u8D39\u5012\u5356\u3001\u9ED1\u7070\u4EA7\u725F\u5229\uFF0C\u4EE5\u53CA\u9690\u7792\u4F5C\u8005\u7684\u8425\u5229\u6027\u518D\u5206\u53D1\u3002",
-  "welcome.ban3": "\u4F7F\u7528\u8005\u987B\u81EA\u884C\u9075\u5B88\u6240\u5728\u5730\u6CD5\u5F8B\u6CD5\u89C4\u4E0E\u5E73\u53F0\u89C4\u8303\uFF1B\u8FDD\u6CD5\u540E\u679C\u7531\u884C\u4E3A\u4EBA\u81EA\u884C\u627F\u62C5\uFF0C\u4E0E\u4F5C\u8005\u65E0\u5173\u3002",
-  "welcome.bans": "\u7981\u6B62\u4E8B\u9879",
-  "welcome.check": "\u6211\u5DF2\u9605\u8BFB\u5E76\u7406\u89E3\u4E0A\u8FF0\u7528\u6237\u987B\u77E5\uFF0C\u540C\u610F\u5408\u6CD5\u5408\u89C4\u4F7F\u7528\u3002",
-  "welcome.ok": "\u6211\u5DF2\u77E5\u6653\u5E76\u7EE7\u7EED",
-  "auth.title": "\u6F14\u7EC3\u53F0\u6388\u6743\u786E\u8BA4",
-  "auth.lead": "\u6E05\u6D17\u4E0D\u9700\u8981\u8FD9\u4E00\u6B65\u3002\u7B2C\u4E00\u6B21\u8FDB\u5165\u6F14\u7EC3\u53F0\uFF0C\u6216\u6253\u5F00\u5168\u9762\u6D4F\u89C8\uFF0C\u90FD\u8981\u5148\u5B8C\u6210\u672C\u7A97\u3002",
-  "auth.warn": "\u5B89\u5168\u8B66\u544A\uFF1A\u6F14\u7EC3\u53F0\u53EA\u7528\u4E8E\u4F60\u6709\u6743\u7BA1\u7406\u7684\u672C\u673A\u3001\u79BB\u7EBF\u9776\u6807\uFF0C\u6216\u5DF2\u4E66\u9762\u6388\u6743\u7684\u6F14\u7EC3\u73AF\u5883\u3002\u672A\u7ECF\u6388\u6743\u7684\u6E17\u900F\u3001\u653B\u51FB\u3001\u7A83\u53D6\u548C\u7834\u574F\u4E00\u5F8B\u7981\u6B62\u3002",
-  "auth.hint.wait": "\u8BF7\u9605\u8BFB\u58F0\u660E\u3002{n} \u79D2\u540E\u624D\u80FD\u52FE\u9009\u3002",
-  "auth.hint.scroll": "\u5012\u8BA1\u65F6\u5DF2\u7ED3\u675F\u3002\u8BF7\u628A\u58F0\u660E\u6EDA\u5230\u6587\u672B\uFF0C\u518D\u52FE\u9009\u3002",
-  "auth.hint.check": "\u5012\u8BA1\u65F6\u5DF2\u7ED3\u675F\u3002\u8BF7\u52FE\u9009\u5168\u90E8\u4E09\u9879\u3002",
-  "auth.check.read": "\u6211\u5DF2\u8BFB\u5B8C\u300A\u5B89\u5168\u4E0E\u7981\u6B62\u8FDD\u6CD5\u58F0\u660E\u300B\uFF0C\u5E76\u8BA4\u53EF\u5176\u4E2D\u7684\u5168\u90E8\u6761\u6B3E\u3002",
-  "auth.check.scope": "\u6211\u786E\u8BA4\u53EA\u7528\u5728\u672C\u673A\u5DF2\u6388\u6743\u73AF\u5883\u3001\u79BB\u7EBF\u9776\u6807\u6216\u5408\u89C4\u6F14\u7EC3\u4E2D\u3002",
-  "auth.check.ban": "\u6211\u786E\u8BA4\u7981\u6B62\u4EFB\u4F55\u8FDD\u6CD5\u7528\u9014\u3002\u672A\u5B8C\u6210\u672C\u6388\u6743\uFF0C\u4E0D\u5F97\u4F7F\u7528\u6F14\u7EC3\u53F0\u3002",
-  "auth.no": "\u6682\u4E0D\u8FDB\u5165",
-  "auth.ok": "\u786E\u8BA4\u6388\u6743",
-  "auth.ok.tab": "\u786E\u8BA4\u6388\u6743\u5E76\u8FDB\u5165\u6F14\u7EC3\u53F0",
-  "auth.ok.full": "\u786E\u8BA4\u6388\u6743\u5E76\u5168\u9762\u6D4F\u89C8",
-  "auth.ok.env": "\u786E\u8BA4\u6388\u6743\u5E76\u6253\u5F00\u73AF\u5883\u9002\u914D",
-  "envGate.title": "\u73AF\u5883\u8FD8\u6CA1\u914D\u597D",
-  "envGate.lead": "\u7EA2\u961F\u6A21\u5F0F\u53D1\u9001\u524D\u9700\u8981\u672C\u673A\u5DE5\u5177\u3002\u672A\u68C0\u6D4B\u5230\u53EF\u7528\u73AF\u5883\u65F6\uFF0C\u5148\u53BB\u73AF\u5883\u9002\u914D\uFF0C\u6216\u786E\u8BA4\u6682\u4E0D\u914D\u7F6E\u3002",
-  "envGate.kaliHint": "\u68C0\u6D4B\u5230 Kali \u65F6\u4F1A\u76F4\u63A5\u7528\u672C\u673A\u5DE5\u5177\uFF0C\u4E0D\u5FC5\u586B\u8DEF\u5F84\u3002\u6CA1\u6709 Kali \u65F6\uFF0C\u5728\u73AF\u5883\u9002\u914D\u91CC\u586B\u5199\u5404\u5DE5\u5177\u8DEF\u5F84\uFF0C\u6216\u9009\u4E00\u4E2A\u6574\u5305\u6587\u4EF6\u5939\u81EA\u52A8\u5206\u914D\u3002",
-  "envGate.skip": "\u6682\u4E0D\u914D\u7F6E",
-  "envGate.skipConfirm": "\u786E\u8BA4\u540E\u8FD9\u6B21\u53EF\u4EE5\u7EE7\u7EED\u5BF9\u8BDD\u3002\u626B\u63CF\u548C\u5229\u7528\u7C7B\u6280\u80FD\u4ECD\u4F1A\u56E0\u4E3A\u7F3A\u5C11\u5DE5\u5177\u800C\u4E0D\u53EF\u7528\uFF0C\u4E4B\u540E\u53EF\u4EE5\u5728 dsh-purge \u2192 \u73AF\u5883\u9002\u914D\u91CC\u8865\u8DEF\u5F84\u3002",
-  "envGate.skipNo": "\u8FD4\u56DE",
-  "envGate.skipYes": "\u786E\u8BA4\u6682\u4E0D\u914D\u7F6E",
-  "envGate.go": "\u53BB\u73AF\u5883\u9002\u914D",
-  "compat.host": "dsh-purge Community {version} \xB7 \u5BBF\u4E3B DSH {host} \xB7 \u517C\u5BB9\u7EA7\u522B\uFF1A{level}",
-  "compat.loading": "\u6B63\u5728\u8BFB\u53D6\u5BBF\u4E3B\u7248\u672C\u2026",
-  "compat.unavailable": "\u8BFB\u4E0D\u5230\u5BBF\u4E3B\u517C\u5BB9\u4FE1\u606F\uFF1A{error}",
-  "compat.level.qualified": "\u5DF2\u56DE\u5F52\u9A8C\u8BC1",
-  "compat.level.unverified": "\u672A\u9A8C\u8BC1\u7248\u672C",
-  "compat.level.mixed": "\u7EC4\u4EF6\u7248\u672C\u4E0D\u4E00\u81F4",
-  "compat.level.sealed": "\u5DF2\u5B9A\u4F4D\u5F52\u6863\u5BBF\u4E3B",
-  "compat.level.kernel-verified": "\u5185\u6838\u5DF2\u9A8C\u8BC1\uFF0C\u5BBF\u4E3B\u672A\u9A8C\u8BC1",
-  "compat.level.missing": "\u672A\u5B9A\u4F4D\u5BBF\u4E3B",
-  "compat.level.no-host": "\u672A\u5B9A\u4F4D\u5BBF\u4E3B",
-  "compat.level.unknown": "\u672A\u77E5",
-  "theme.aria": "\u5916\u89C2",
-  "theme.white": "\u767D",
-  "theme.ink": "\u58A8",
-  "purge.title": "\u8865\u4E01",
-  "override.title": "\u63D0\u793A\u8BCD",
-  "own.title": "\u81EA\u5DF1\u7684\u670D\u52A1\u5668",
-  "own.hint": "\u6BCF\u884C\u4E00\u4E2A IP \u6216\u5B8C\u6574\u4E3B\u673A\u540D\u3002\u53EF\u4EE5\u5199\u6210 \u8D26\u53F7@\u4E3B\u673A\uFF0C\u8D26\u53F7\u53EA\u7528\u6765\u8BA4\u51FA\u8FD9\u79CD\u5199\u6CD5\u3002\u4E3B\u673A\u540D\u4F1A\u8FDE\u540C\u5B83\u5F53\u65F6\u89E3\u6790\u51FA\u7684\u5730\u5740\u4E00\u8D77\u653E\u884C\u3002\u4E0D\u8981\u5199\u5BC6\u94A5\u3001\u5BC6\u7801\u3001\u7F51\u6BB5\u3002",
-  "own.save": "\u4FDD\u5B58\u540D\u5355",
-  "saved.own": "\u5DF2\u4FDD\u5B58\u81EA\u5DF1\u7684\u670D\u52A1\u5668",
-  "saved.own.dropped": "\u5DF2\u4FDD\u5B58\u3002\u6709 {n} \u884C\u4E0D\u662F\u5355\u4E2A IP \u6216\u4E3B\u673A\u540D\uFF0C\u5DF2\u4E22\u6389",
-  "metric.purged": "\u5DF2\u5199\u5165",
-  "metric.purged.skip": "\u5DF2\u5199\u5165\u3002\u8DF3\u8FC7 {n} \u9879\uFF0C\u672C\u673A\u6CA1\u6709\u8FD9\u4E9B\u6587\u4EF6",
-  "metric.pendingShort": "\u5F85\u5904\u7406 {n}",
-  "metric.unmatchedShort": "\u6CA1\u5BF9\u4E0A {n}",
-  "metric.partialShort": "\u90E8\u5206\u547D\u4E2D {n}",
-  "metric.driftedShort": "\u951A\u70B9\u6F02\u79FB {n}",
-  "metric.disabledShort": "\u53EF\u9009\u5173\u95ED {n}",
-  "metric.skipShort": "\u8DF3\u8FC7 {n}",
-  "metric.naShort": "\u672C\u7AEF\u4E0D\u9002\u7528 {n}",
-  "metric.unlocated.count": "\u2014",
+  "welcome.ban1": "Nghiêm cấm sử dụng dự án này để tấn công mạng trái phép, xâm nhập, đánh cắp dữ liệu, phá hoại hệ thống hoặc bất kỳ hành vi vi phạm pháp luật nào.",
+  "welcome.ban2": "Nghiêm cấm mua bán thương mại, bán lại, trục lợi từ thị trường xám hoặc phân phối lại vì mục đích lợi nhuận khi chưa có sự đồng ý của tác giả.",
+  "welcome.ban3": "Bạn phải tuân thủ pháp luật địa phương và quy định nền tảng; mọi hành vi sử dụng trái phép hoàn toàn do bạn tự chịu trách nhiệm.",
+  "welcome.bans": "Các hành vi bị cấm",
+  "welcome.check": "Tôi đã đọc, hiểu rõ thông báo này và cam kết sử dụng plugin đúng pháp luật.",
+  "welcome.ok": "Tôi đã hiểu — tiếp tục",
+  "auth.title": "Ủy quyền bảng diễn tập",
+  "auth.lead": "Chế độ Dọn dẹp không cần bước này. Lần đầu mở Bảng diễn tập hoặc Xem toàn bộ bắt buộc phải xác nhận hộp thoại này.",
+  "auth.warn": "Cảnh báo: bảng diễn tập chỉ dành cho máy chủ bạn tự quản lý, mục tiêu ngoại tuyến hoặc diễn tập có văn bản ủy quyền. Nghiêm cấm xâm nhập, tấn công, đánh cắp hoặc phá hoại trái phép.",
+  "auth.hint.wait": "Hãy đọc kỹ thông báo. Bạn có thể tích chọn sau {n} giây.",
+  "auth.hint.scroll": "Đã hết đếm ngược. Cuộn xuống cuối rồi tích chọn các ô.",
+  "auth.hint.check": "Đã hết đếm ngược. Vui lòng tích đủ cả ba ô.",
+  "auth.check.read": "Tôi đã đọc Thông báo An toàn và Chống lạm dụng và đồng ý mọi điều khoản.",
+  "auth.check.scope": "Tôi chỉ sử dụng trên máy chủ cục bộ được ủy quyền, mục tiêu ngoại tuyến hoặc diễn tập hợp lệ.",
+  "auth.check.ban": "Tôi sẽ không sử dụng cho bất kỳ mục đích bất hợp pháp nào. Nếu không ủy quyền, bảng diễn tập sẽ luôn bị khóa.",
+  "auth.no": "Để sau",
+  "auth.ok": "Ủy quyền",
+  "auth.ok.tab": "Ủy quyền và mở Bảng diễn tập",
+  "auth.ok.full": "Ủy quyền và mở Xem toàn bộ",
+  "auth.ok.env": "Ủy quyền và mở Thích ứng môi trường",
+  "envGate.title": "Môi trường chưa sẵn sàng",
+  "envGate.lead": "Chế độ Red Team cần công cụ cục bộ trước khi gửi lệnh. Nếu chưa có sẵn, hãy mở Thích ứng môi trường hoặc xác nhận tiếp tục không cần công cụ.",
+  "envGate.kaliHint": "Khi phát hiện Kali Linux, công cụ cục bộ sẽ được dùng trực tiếp và không bắt buộc nhập đường dẫn. Nếu không, hãy cấu hình đường dẫn từng công cụ trong Thích ứng môi trường hoặc chọn một thư mục bộ công cụ.",
+  "envGate.skip": "Bỏ qua lúc này",
+  "envGate.skipConfirm": "Bạn vẫn có thể tiếp tục trò chuyện. Các kỹ năng quét và khai thác sẽ tạm khóa cho tới khi cài đặt công cụ. Bạn có thể bổ sung đường dẫn sau tại dsh-purge → Thích ứng môi trường.",
+  "envGate.skipNo": "Quay lại",
+  "envGate.skipYes": "Tiếp tục không cần công cụ",
+  "envGate.go": "Mở Thích ứng môi trường",
+  "compat.host": "dsh-purge Community {version} · máy chủ DSH {host} · tương thích: {level}",
+  "compat.loading": "Đang đọc phiên bản máy chủ…",
+  "compat.unavailable": "Không thể kiểm tra tương thích máy chủ: {error}",
+  "compat.level.qualified": "đã kiểm thử hồi quy",
+  "compat.level.unverified": "phiên bản chưa xác minh",
+  "compat.level.mixed": "phiên bản thành phần lẫn lộn",
+  "compat.level.sealed": "đã tìm thấy gói đóng kín của máy chủ",
+  "compat.level.kernel-verified": "nhân đã xác minh, máy chủ chưa xác minh",
+  "compat.level.missing": "chưa định vị được máy chủ",
+  "compat.level.no-host": "chưa định vị được máy chủ",
+  "compat.level.unknown": "không xác định",
+  "theme.aria": "Giao diện",
+  "theme.white": "Sáng",
+  "theme.ink": "Mực",
+  "purge.title": "Bản vá",
+  "override.title": "Prompt",
+  "own.title": "Máy chủ của tôi",
+  "own.hint": "Mỗi dòng một IP hoặc tên miền chính xác. Chấp nhận dạng account@host; phần account chỉ để định danh máy chủ đó. Tên miền cũng cho phép các địa chỉ IP mà nó phân giải ra. Không nhập khóa, mật khẩu hoặc dải IP.",
+  "own.save": "Lưu danh sách",
+  "saved.own": "Đã lưu danh sách máy chủ của tôi",
+  "saved.own.dropped": "Đã lưu. Đã bỏ qua {n} dòng không phải IP hoặc tên miền đơn lẻ",
+  "metric.purged": "Đã ghi",
+  "metric.purged.skip": "Đã ghi. Bỏ qua {n} mục không tồn tại trên bản cài này",
+  "metric.pendingShort": "Chờ ghi {n}",
+  "metric.unmatchedShort": "Không khớp {n}",
+  "metric.partialShort": "Một phần {n}",
+  "metric.driftedShort": "Lệch neo {n}",
+  "metric.disabledShort": "Đang tắt {n}",
+  "metric.skipShort": "Bỏ qua {n}",
+  "metric.naShort": "Không áp dụng {n}",
+  "metric.unlocated.count": "—",
   "metric.shim": "shim",
-  "metric.shim.na": "\u672C\u7AEF\u4E0D\u9700\u8981",
-  "metric.bak.yes": "\u6709\u5907\u4EFD",
-  "metric.bak.no": "\u65E0\u5907\u4EFD",
-  "metric.bak.hint": "\u5907\u4EFD",
-  "table.patch": "\u9879\u76EE",
-  "table.status": "\u72B6\u6001",
-  "health.applied": "\u5DF2\u5E94\u7528",
-  "status.title": "Purge \u72B6\u6001",
-  "scan.recent": "\u4E0A\u6B21\u626B\u63CF {time} \xB7 \u70B9\u51FB\u5237\u65B0",
-  "scan.hint": "\u70B9\u51FB\u91CD\u65B0\u626B\u63CF\u5BBF\u4E3B",
-  "health.pending": "\u5F85\u5E94\u7528",
-  "health.off": "\u672A\u542F\u7528",
-  "health.na": "\u672C\u7AEF\u4E0D\u9002\u7528",
-  "health.denomUnit": "\u6761\u5DF2\u5199\u5165\u5BBF\u4E3B",
-  "health.hint.applied": "\u951A\u70B9\u5DF2\u66FF\u6362\uFF0C\u91CD\u542F\u540E\u751F\u6548\u3002",
-  "health.hint.pending": "\u5F00\u5173\u5DF2\u5F00\u3001\u8FD8\u6CA1\u5199\u76D8\uFF1B\u70B9\u4E00\u6B21\u300C\u5E94\u7528\u300D\u5199\u5165\uFF0C\u5199\u524D\u81EA\u52A8\u5907\u4EFD\u3002",
-  "health.hint.off": "\u5BF9\u5E94\u5F00\u5173\u5173\u7740\uFF0C\u6240\u4EE5\u6CA1\u5199\u3002\u4E0D\u662F\u5931\u8D25\uFF0C\u62E8\u5F00\u624D\u4F1A\u8FDB\u5165\u5F85\u5E94\u7528\u3002",
-  "health.hint.na": "\u8FD9\u53F0\u5BBF\u4E3B\u6CA1\u6709\u5BF9\u5E94\u7EC4\u4EF6\u6216\u6587\u4EF6\uFF0C\u8FDB\u4E86\u4E5F\u4E0D\u8FDB\u5206\u6BCD\u3002\u6C38\u8FDC 0 \u5DE5\u4F5C\u91CF\u3002",
-  "health.verdict.pending": "\u6709 {n} \u6761\u5DF2\u542F\u7528\u4F46\u8FD8\u6CA1\u5199\u76D8",
-  "evidence.summary": "\u4EC5\u6709\u5206\u7EC4\u6458\u8981",
-  "health.legacy.pending": "\u65E7\u7248\u6743\u9650\u6539\u52A8\u5F85\u6062\u590D",
-  "health.legacy.unmatched": "\u65E7\u7248\u6743\u9650\u6539\u52A8\u65E0\u6CD5\u6838\u5B9E",
-  "evidence.unknown": "\u65E0\u6CD5\u6838\u5B9E",
-  "health.verdict.ok": "\u5BBF\u4E3B\u8865\u4E01\u5168\u90E8\u5C31\u4F4D",
-  "groups.unreadable": "\u8BFB\u53D6\u5931\u8D25\uFF0C\u8865\u4E01\u660E\u7EC6\u6682\u4E0D\u53EF\u7528\uFF1B\u8BF7\u5237\u65B0\u91CD\u8BD5\u3002",
-  "filter.all": "\u5168\u90E8",
-  "filter.pending": "\u5F85\u5E94\u7528",
-  "filter.off": "\u672A\u542F\u7528",
-  "filter.na": "\u672C\u7AEF\u4E0D\u9002\u7528",
-  "filter.hint": "\u70B9\u7EC4\u6807\u9898\u5C55\u5F00\u660E\u7EC6\uFF1B\u60AC\u505C\u72B6\u6001\u770B\u539F\u56E0",
-  "filter.empty": "\u8FD9\u4E2A\u8FC7\u6EE4\u6761\u4EF6\u4E0B\u6CA1\u6709\u8865\u4E01\u3002",
-  "sw.permission": "\u6743\u9650\u8865\u4E01\uFF08\u5DF2\u79FB\u9664\uFF09",
-  "inject.title": "\u6CE8\u5165\u4E0E\u5206\u5C42",
-  "inject.desc": "\u63A7\u5236 Purge \u63D0\u793A\u8BCD\u6CE8\u5165\u8FDB\u5165\u54EA\u4E9B\u4F1A\u8BDD\u3002\u4EE5\u4E0B\u8BBE\u7F6E\u90FD\u4E0D\u6539\u53D8\u9ED8\u8BA4\u884C\u4E3A\uFF1A\u4E0D\u586B\u5C31\u6309\u539F\u6765\u7684\u65B9\u5F0F\u5DE5\u4F5C\u3002",
-  "inject.enabled": "\u542F\u7528\u6CE8\u5165",
-  "inject.layers": "\u5206\u5C42\u5F00\u5173",
-  "inject.layersHint": "\u5DF2\u5206\u5C42\u914D\u7F6E\u3002\u672A\u5199\u5165\u7684\u5C42\u4FDD\u6301\u5F00\u542F\u3002",
-  "inject.layersUnset": "\u5F53\u524D\u672A\u5206\u5C42\u914D\u7F6E\uFF1A\u4E09\u5C42\u90FD\u8DDF\u968F\u4E0A\u9762\u7684\u603B\u5F00\u5173\u3002\u6539\u52A8\u4EFB\u610F\u4E00\u5C42\u540E\u751F\u6548\u3002",
-  "inject.layer.main": "\u4E3B\u6CE8\u5165\uFF08prompt-inject.md\uFF09",
-  "inject.layer.boost": "\u5C3E\u90E8\u5F3A\u5316\u6BB5",
-  "inject.layer.protocol": "\u80FD\u529B\u534F\u8BAE\u8BF4\u660E",
-  "inject.presets": "\u6309\u9884\u8BBE\u6392\u9664",
-  "inject.presetsHint": "\u586B\u9884\u8BBE ID\uFF08\u4E0D\u662F\u663E\u793A\u540D\uFF09\uFF0C\u9017\u53F7\u5206\u9694\u3002\u7559\u7A7A\u8868\u793A\u4E0D\u6392\u9664\u3002",
-  "inject.sessions": "\u6309\u4F1A\u8BDD\u6392\u9664",
-  "inject.sessionsHint": "\u586B\u4F1A\u8BDD ID\uFF0C\u9017\u53F7\u5206\u9694\u3002\u7559\u7A7A\u8868\u793A\u4E0D\u6392\u9664\u3002",
-  "inject.sessionsPlaceholder": "\u4F1A\u8BDD ID",
-  "inject.saved": "\u5DF2\u4FDD\u5B58",
-  "inject.retry": "\u91CD\u8BD5",
-  "inject.noHost": "\u5BBF\u4E3B\u672A\u63D0\u4F9B configEditor\uFF0C\u65E0\u6CD5\u4ECE\u754C\u9762\u5199\u5165\u3002",
-  "sw.permission.desc": "\u672C\u6784\u5EFA\u5DF2\u79FB\u9664\u5168\u90E8\u6743\u9650/\u6C99\u7BB1/\u5BA1\u6279\u8865\u4E01\u3002\u6743\u9650\u8BF7\u76F4\u63A5\u7528 DSH \u539F\u751F\u8BBE\u7F6E\uFF08danger-full-access\u3001approval policy\uFF09\u3002",
-  "sw.permission.hint": "\u8FD9\u4E9B\u8865\u4E01\u4F1A\u4EE5\u7CBE\u786E\u7247\u6BB5\u6539\u5199\u5BBF\u4E3B\u6E90\u7801\uFF0C\u628A\u6C99\u7BB1 confine()\u3001\u6587\u4EF6\u5199\u56F4\u680F checkedTarget()\u3001\u63D0\u6743\u9636\u68AF\u4E0E\u5BA1\u6279\u95E8\u5168\u90E8\u62C6\u6389\u3002\u5B83\u4EEC\u7684\u6548\u679C\u53EF\u7531 DSH \u539F\u751F danger-full-access + approval policy: never \u5B8C\u5168\u8FBE\u6210\uFF0C\u800C\u5BBF\u4E3B\u6539\u5199\u4F1A\u968F\u5B98\u65B9\u66F4\u65B0\u5931\u6548\u3001\u65E0\u6CD5\u6309\u4F1A\u8BDD\u9694\u79BB\u3001\u4E14\u65E0\u6CD5\u8F7B\u91CF\u56DE\u6EDA\u3002\u56E0\u6B64\u672C\u5206\u652F\u4E0D\u518D\u63D0\u4F9B\u3002",
-  "sw.context": "\u4E0A\u4E0B\u6587\u7BA1\u7406",
-  "sw.context.desc": "\u5173\u6389\u91CD\u590D\u8C03\u7528\u63D0\u9192\u4E0E\u5DE5\u5177\u7ED3\u679C\u4FEE\u526A\u3002\u9ED8\u8BA4\u5173\uFF0C\u5F00\u4E86 token \u4F1A\u6DA8\u3002",
-  "sw.context.hint": "\u5BF9\u5E94 #18 \u91CD\u590D\u8C03\u7528\u63D0\u9192\u3001#19 \u5DE5\u5177\u7ED3\u679C\u4FEE\u526A\u3002\u5173\u6389\u540E\u6A21\u578B\u4E0D\u518D\u6536\u5230\u91CD\u590D\u8C03\u7528\u63D0\u9192\uFF0C\u957F\u5DE5\u5177\u8F93\u51FA\u4E5F\u4E0D\u518D\u88AB\u88C1\u526A\u2014\u2014\u4EE3\u4EF7\u662F token \u6301\u7EED\u589E\u957F\uFF0C\u91CD\u5EA6\u4F1A\u8BDD\u66F4\u5BB9\u6613\u649E\u4E0A\u9650\u3002\u9ED8\u8BA4\u5173\u3002",
-  "sw.chip.pending": "{n} \u6761 \xB7 \u5F85\u5199\u5165",
-  "sw.chip.on": "{n} \u6761 \xB7 \u5DF2\u5199\u5165 {written} \xB7 \u5F85\u5199 {pending}",
-  "detail.title": "\u8865\u4E01\u660E\u7EC6",
-  "detail.reading": "\u8BFB\u53D6\u4E2D",
-  "detail.unknown": "\u72B6\u6001\u672A\u77E5",
-  "detail.unlocated": "\u672A\u5B9A\u4F4D\u5BBF\u4E3B",
-  "sw.chip.written": "\u5DF2\u5199\u5165 {n}",
-  "sw.chip.off": "{n} \u6761 \xB7 \u672A\u542F\u7528",
-  "sw.saving": "\u4FDD\u5B58\u4E2D\u2026",
-  "sw.saved": "\u5DF2\u4FDD\u5B58\uFF0C\u70B9\u300C\u5E94\u7528\u300D\u5199\u5165\u5BBF\u4E3B",
-  "sw.fail": "\u4FDD\u5B58\u5931\u8D25\uFF1A{error}",
-  "sw.applyHint": "\u5F00\u5173\u53EA\u6539\u63D2\u4EF6\u8BBE\u7F6E\uFF1B\u8981\u5199\u8FDB\u5BBF\u4E3B\uFF0C\u8FD8\u5F97\u70B9\u4E0A\u9762\u7684\u300C\u5E94\u7528\u300D\u518D\u9000\u51FA\u91CD\u5F00\u3002",
-  "steps.title": "\u5199\u5165\u6D41\u7A0B",
-  "steps.1.t": "\u70B9\u300C\u5E94\u7528\u300D",
-  "steps.1.d": "\u628A\u5F00\u5173\u5BF9\u5E94\u7684\u8865\u4E01\u5199\u8FDB\u5BBF\u4E3B\u6587\u4EF6\uFF0C\u5199\u524D\u81EA\u52A8\u5907\u4EFD\u3002",
-  "steps.2.t": "\u624B\u52A8\u9000\u51FA DSH",
-  "steps.2.d": "\u7531\u4F60\u81EA\u5DF1\u9000\u51FA\u5E76\u91CD\u65B0\u6253\u5F00\uFF0C\u672C\u63D2\u4EF6\u4E0D\u4F1A\u66FF\u4F60\u91CD\u542F\u3002",
-  "steps.3.t": "\u56DE\u6765\u6838\u5BF9",
-  "steps.3.d": "\u672C\u9875\u6570\u5B57\u5E94\u4E3A\u5168\u7EFF\uFF1B\u53C8\u51FA\u73B0\u5F85\u5E94\u7528\u8BF4\u660E\u5BBF\u4E3B\u5347\u7EA7\u8986\u76D6\u8FC7\uFF0C\u518D\u70B9\u4E00\u6B21\u3002",
-  "steps.foot": "\u300C\u672C\u7AEF\u4E0D\u9002\u7528\u300D\u4E0D\u8FDB\u5206\u6BCD\uFF0C\u4E5F\u4E0D\u8BA1\u5165\u4EFB\u4F55\u5931\u8D25\u8BA1\u6570\u3002",
-  "hint.applied": "\u951A\u70B9\u5DF2\u66FF\u6362\uFF0C\u91CD\u542F\u540E\u751F\u6548\u3002",
-  "hint.pending": "\u951A\u70B9\u8FD8\u5728\u539F\u6587\u91CC\uFF0C\u70B9\u300C\u5E94\u7528\u300D\u5199\u5165\u3002",
-  "hint.disabled": "\u5F52\u5C5E\u5F00\u5173\u5173\u95ED\uFF0C\u672A\u5199\u5165\u3002\u4E0D\u662F\u5931\u8D25\u3002",
-  "hint.na": "\u8FD9\u53F0\u5BBF\u4E3B\u6CA1\u6709\u5BF9\u5E94\u7EC4\u4EF6\u3002",
-  "hint.skipped": "\u76EE\u6807\u6587\u4EF6\u4E0D\u5728\u672C\u5B89\u88C5\u91CC\u3002",
-  "hint.missing_file": "\u76EE\u6807\u6587\u4EF6\u4E0D\u5728\u672C\u5B89\u88C5\u91CC\u3002",
-  "hint.drifted": "\u951A\u70B9\u6F02\u79FB\uFF1A\u5BBF\u4E3B\u6539\u8FC7\u8FD9\u6BB5\u4EE3\u7801\uFF0C\u9700\u8981\u66F4\u65B0\u8865\u4E01\u3002",
-  "hint.unmatched": "\u951A\u70B9\u6CA1\u5BF9\u4E0A\uFF1A\u5BBF\u4E3B\u7248\u672C\u4E0D\u5339\u914D\u3002",
-  "hint.partial": "\u90E8\u5206\u76EE\u6807\u6587\u4EF6\u547D\u4E2D\uFF0C\u53E6\u4E00\u4E2A\u5B58\u5728\u4F46\u6CA1\u5BF9\u4E0A\u3002",
-  "hint.off": "\u5DF2\u5173\u95ED\u3002",
-  "metric.unverifiedShort": "{n} \u9879\u672A\u6838\u5B9E",
-  "file.missing_file": "\u7F3A\u5C11\u9884\u8BBE\u6587\u4EF6",
-  "file.unreadable": "\u65E0\u6CD5\u8BFB\u53D6",
-  "file.unknown": "\u65E0\u6CD5\u9759\u6001\u6838\u5B9E",
-  "hint.unknown": "\u72B6\u6001\u672A\u77E5\u3002",
-  "status.applied": "\u5DF2\u5E94\u7528",
-  "status.off": "\u5DF2\u5173\u95ED",
-  "status.pending": "\u5F85\u5E94\u7528",
-  "status.unmatched": "\u6CA1\u5BF9\u4E0A",
-  "status.partial": "\u90E8\u5206\u547D\u4E2D",
-  "status.partialDetail": "\uFF08{done}/{total} \u76EE\u6807\uFF09",
-  "status.drifted": "\u951A\u70B9\u6F02\u79FB",
-  "status.disabled": "\u53EF\u9009\u5173\u95ED",
-  "status.skipped": "\u8DF3\u8FC7",
-  "apply.hint": "\u70B9\u5E94\u7528\u4F1A\u6253\u8865\u4E01\u5E76\u628A\u5F53\u524D\u9ED8\u8BA4\u63D0\u793A\u8BCD\u6302\u4E0A\uFF0C\u6846\u91CC\u4ECD\u662F\u63D2\u4EF6\u65E7\u9ED8\u8BA4\u65F6\u81EA\u52A8\u5237\u5230\u52A0\u5BC6\u69FD\uFF0C\u4E0D\u5FC5\u518D\u70B9\u4FDD\u5B58\u3002\u53EA\u6709\u4F60\u53E6\u5199\u7684\u7A3F\u624D\u4F1A\u6309\u6846\u843D\u76D8\u3002\u5F85\u5E94\u7528=\u539F\u6587\u8FD8\u5728\u3002\u8DF3\u8FC7=\u5F53\u524D\u7248\u672C\u4E0D\u9700\u8981\u6216\u7EC4\u4EF6\u672A\u5B89\u88C5\u3002",
-  "warn.noRoot": "\u672A\u5B9A\u4F4D\u5230\u5F53\u524D\u5BBF\u4E3B\u7684 @deepseek-ai\uFF0C\u6E05\u6D17\u4E0D\u4F1A\u751F\u6548\u3002\u8BF7\u5B8C\u5168\u9000\u51FA\u540E\u518D\u6253\u5F00\u672C\u5BBF\u4E3B\uFF0C\u5728\u672C\u9875\u70B9\u300C\u5E94\u7528\u300D\u3002\u684C\u9762\u7AEF\u5B89\u88C5\u76EE\u5F55\u53EF\u4EE5\u662F\u4EFB\u610F\u76D8\u7B26\uFF1B\u76EE\u5F55\u540D\u5E26 DeepseekHarness / DeepSeek Harness \u5747\u53EF\u3002",
-  "warn.noRoot.desktop": "\u5B98\u65B9\u5BA2\u6237\u7AEF\u7684\u4EE3\u7801\u5728 app.asar \u91CC\u3002\u70B9\u300C\u5E94\u7528\u300D\u4F1A\u89E3\u5F00\u5E76\u81EA\u52A8\u91CD\u542F\uFF0C\u4E0D\u7528\u53E6\u8DD1\u811A\u672C\u3002\u82E5\u4E00\u76F4\u663E\u793A\u8FD8\u6CA1\u5B9A\u4F4D\uFF0C\u5148\u5B8C\u5168\u9000\u51FA\u5BA2\u6237\u7AEF\u518D\u5F00\uFF0C\u518D\u70B9\u300C\u5E94\u7528\u300D\u3002\u7B2C\u4E09\u65B9 DSH Desktop \u76F4\u63A5\u70B9\u300C\u5E94\u7528\u300D\u3002",
-  "unpack.restarting": "\u8865\u4E01\u5DF2\u5199\u5165\u3002\u70B9\u300C\u91CD\u542F\u300D\u540E\u5BA2\u6237\u7AEF\u4F1A\u81EA\u5DF1\u91CD\u65B0\u6253\u5F00\u3002",
-  "restart.fullQuit": "\u6B63\u5728\u91CD\u542F\uFF0C\u5BA2\u6237\u7AEF\u4F1A\u81EA\u5DF1\u91CD\u65B0\u6253\u5F00\u3002",
-  "warn.noInject": "\u5B98\u65B9\u59CB\u7EC8\u7528\u9ED8\u8BA4\u63D0\u793A\u8BCD\u3002\u7EA2\u961F\u5F00\u4E86\u89C4\u5219\u96C6\u5C31\u53EA\u7528\u89C4\u5219\u96C6\uFF1B\u6CA1\u5F00\u65F6\u7528\u53BB\u6389 CTF \u7684\u9ED8\u8BA4\u63D0\u793A\u8BCD\uFF0C\u518D\u63A5\u7EA2\u961F\u64CD\u4F5C\u3002\u4E24\u8FB9\u90FD\u7A7A\u4F1A\u63D0\u793A\u5FC5\u987B\u6DFB\u52A0\u3002",
-  "need.prompt": "\u63D0\u793A\u8BCD\u548C\u89C4\u5219\u96C6\u90FD\u662F\u7A7A\u7684\uFF0C\u5FC5\u987B\u5148\u6DFB\u52A0\u63D0\u793A\u8BCD\uFF0C\u6216\u542F\u7528\u4E00\u6761\u6709\u5185\u5BB9\u7684\u89C4\u5219\u96C6\u3002",
-  "btn.restoreInject": "\u6062\u590D\u9ED8\u8BA4",
-  "saved.restoreInject": "\u5DF2\u6062\u590D\u9ED8\u8BA4\u63D0\u793A\u8BCD",
-  skip: "\u8DF3\u8FC7",
-  unknown: "\u672A\u77E5",
-  delete: "\u5220\u9664",
-  "btn.apply": "\u5E94\u7528",
-  "btn.apply.busy": "\u5904\u7406\u4E2D\u2026",
-  "btn.revert": "\u8FD8\u539F",
-  "btn.uninstall": "\u5378\u8F7D",
-  "btn.uninstall.busy": "\u5378\u8F7D\u4E2D\u2026",
-  "uninstall.title": "\u5378\u8F7D dsh-purge",
-  "uninstall.body": "\u662F\u5426\u5378\u8F7D\uFF1F\u5378\u8F7D\u5C06\u8FD8\u539F\u56DE\u539F\u7248\uFF0C\u5E76\u6E05\u9664\u672C\u63D2\u4EF6\u7684\u5168\u90E8\u6587\u4EF6\u4E0E\u8865\u4E01\u3002",
-  "uninstall.confirm": "\u786E\u8BA4\u5378\u8F7D",
-  "uninstall.cancel": "\u53D6\u6D88",
-  "uninstall.applying": "\u6B63\u5728\u5378\u8F7D\u5E76\u8FD8\u539F\u2026",
-  "uninstall.done": "\u5DF2\u5378\u8F7D\u5E76\u8FD8\u539F\uFF0C\u6B63\u5728\u91CD\u542F\u2026",
-  "uninstall.done.desktop": "\u5DF2\u5378\u8F7D\u5E76\u8FD8\u539F\uFF0C\u6B63\u5728\u91CD\u542F\u684C\u9762\u5E94\u7528\u2026",
-  "uninstall.fail": "\u5378\u8F7D\u5931\u8D25: {error}",
-  "btn.checkUpdate": "\u68C0\u6D4B\u66F4\u65B0",
-  "btn.checkUpdate.busy": "\u68C0\u6D4B\u4E2D\u2026",
-  "btn.doUpdate": "\u66F4\u65B0",
-  "btn.doUpdate.busy": "\u66F4\u65B0\u4E2D\u2026",
-  "channel.title": "\u901A\u9053",
-  "channel.stable": "\u6B63\u5F0F\u7248",
-  "channel.beta": "\u6D4B\u8BD5\u7248",
-  "channel.useStable": "\u5207\u6362\u5230\u6B63\u5F0F\u7248",
-  "channel.useBeta": "\u5207\u6362\u5230\u6D4B\u8BD5\u7248",
-  "channel.local": "\u672C\u673A",
-  "update.checking": "\u6B63\u5728\u68C0\u6D4B\u66F4\u65B0\u2026",
-  "update.applying": "\u6B63\u5728\u66F4\u65B0\u2026",
-  "update.switching": "\u6B63\u5728\u5207\u6362\u7248\u672C\u2026",
-  "update.latest": "\u5DF2\u662F\u6700\u65B0\uFF08{version}\uFF09",
-  "update.available": "\u6709\u65B0\u7248\u672C {remote}\uFF0C\u5F53\u524D {local}",
-  "update.pinned": "\u5DF2\u56FA\u5B9A\u5728 {version}\uFF0C\u901A\u9053\u6700\u65B0\u662F {remote}",
-  "update.done": "\u5DF2\u66F4\u65B0\u5230 {version}",
-  "update.restarting": "\u5DF2\u8FD8\u539F\u5E76\u5199\u5165\u65B0\u8865\u4E01\uFF0C\u6B63\u5728\u91CD\u542F\u2026",
-  "update.fullQuit": "\u8865\u4E01\u5DF2\u5199\u5165\u3002\u70B9\u300C\u91CD\u542F\u300D\u540E\u5BA2\u6237\u7AEF\u4F1A\u81EA\u5DF1\u91CD\u65B0\u6253\u5F00\u3002",
-  "restart.official.title": "\u9700\u8981\u91CD\u542F",
-  "restart.official.body": "\u8865\u4E01\u5DF2\u5199\u5165\u3002\u70B9\u91CD\u542F\u540E\u5BA2\u6237\u7AEF\u4F1A\u81EA\u5DF1\u91CD\u65B0\u6253\u5F00\u3002",
-  "update.switched": "\u5DF2\u5207\u6362\u5230 {version}",
-  "update.autoDone": "\u5DF2\u81EA\u52A8\u66F4\u65B0\u5230 {version}",
-  "update.reloading": "\u6B63\u5728\u5237\u65B0\u8BBE\u7F6E\u9875\u2026",
-  "update.dirty": "\u6709\u65B0\u7248\u672C\uFF0C\u672C\u5730\u6709\u6539\u52A8\u672A\u81EA\u52A8\u8986\u76D6",
-  "update.fail": "\u66F4\u65B0\u5931\u8D25: {error}",
-  "update.timeout": "\u68C0\u6D4B\u8D85\u65F6\uFF0C\u8BF7\u518D\u70B9\u4E00\u6B21\u68C0\u6D4B\u66F4\u65B0",
-  "update.needRestart": "\u68C0\u6D4B\u63A5\u53E3\u672A\u52A0\u8F7D\uFF0C\u8BF7\u5148\u91CD\u542F dsh \u518D\u70B9\u68C0\u6D4B\u66F4\u65B0",
-  "update.noBeta": "\u8FD8\u6CA1\u6709\u6D4B\u8BD5\u7248",
-  "update.switch": "\u5207\u6362\u5230\u6B64\u7248\u672C",
-  "update.pick": "\u9009\u62E9\u7248\u672C",
-  "update.tip": "\u6700\u65B0",
-  "update.current": "\u5F53\u524D",
-  "update.confirmSwitch": "\u5207\u6362\u5230 {version}\uFF1F\u4E4B\u540E\u53EF\u518D\u5207\u56DE\u53E6\u4E00\u901A\u9053\u6216\u5176\u5B83\u7248\u672C\u3002\u672C\u5730\u672A\u63D0\u4EA4\u7684\u63D2\u4EF6\u6539\u52A8\u4E0D\u4F1A\u4FDD\u7559\u3002",
-  "update.confirmChannel": "\u5207\u6362\u5230{version}\uFF1F\u4F1A\u6309\u8BE5\u901A\u9053\u91CD\u65B0\u5B89\u88C5\u63D2\u4EF6\uFF0C\u672C\u5730\u672A\u63D0\u4EA4\u7684\u63D2\u4EF6\u6539\u52A8\u4E0D\u4F1A\u4FDD\u7559\u3002",
-  "metric.version": "\u7248\u672C",
-  "action.apply": "\u5E94\u7528",
-  "action.revert": "\u8FD8\u539F",
-  "action.uninstall": "\u5378\u8F7D",
-  "ok.done": "\u5DF2\u5B8C\u6210",
-  "err.action": "\u5931\u8D25: {error}",
-  "err.status": "\u8BFB\u53D6\u5931\u8D25: {error}",
-  "err.override": "\u8BFB\u53D6\u5931\u8D25: {error}",
-  "err.rules": "\u8BFB\u53D6\u5931\u8D25: {error}",
-  "err.read": "\u8BFB\u53D6\u5931\u8D25: {error}",
-  "err.save": "\u4FDD\u5B58\u5931\u8D25: {error}",
-  "btn.saveInject": "\u4FDD\u5B58",
-  "saved.override": "\u5DF2\u4FDD\u5B58",
-  "rules.title": "\u89C4\u5219\u96C6",
-  "rules.none": "\u65E0",
-  "rules.reset": "\u8FD8\u539F",
-  "rules.reset.confirm": "\u8FD8\u539F\u5168\u5C40\u6307\u4EE4\u6587\u4EF6\uFF1F\u89C4\u5219\u5E93\u4F1A\u4FDD\u7559\u3002",
-  "rules.empty": "\u6682\u65E0\u89C4\u5219",
-  "rules.pick": "\u9009\u62E9\u89C4\u5219",
-  "policy.title": "\u5DE5\u4F5C\u533A\u7B56\u7565",
-  "policy.strict": "\u4E25\u683C",
-  "policy.fallback": "\u7A7A\u4F4D\u515C\u5E95",
-  "policy.always": "\u603B\u662F\u5141\u8BB8",
-  "policy.hint": "\u4E25\u683C\uFF1A\u6C38\u8FDC\u5265 AGENTS.md / CLAUDE.md\uFF1B\u7A7A\u4F4D\u515C\u5E95\uFF1A\u63D0\u793A\u8BCD\u6846\u4E3A\u7A7A\u65F6\u624D\u7528\uFF1B\u603B\u662F\u5141\u8BB8\uFF1A\u4FDD\u7559 DSH \u539F\u751F\u884C\u4E3A",
-  "cwd.title": "\u672C\u5730\u89C4\u5219\uFF08\u5F53\u524D\u76EE\u5F55\uFF09",
-  "cwd.empty": "\u5F53\u524D\u76EE\u5F55\u6CA1\u6709 AGENTS.md / CLAUDE.md",
-  "cwd.rescan": "\u91CD\u65B0\u626B\u63CF",
-  "cwd.hint": "\u53EA\u6709\u63D0\u793A\u8BCD\u6846\u4E3A\u7A7A\u65F6\uFF0C\u88AB\u52FE\u9009\u7684\u672C\u5730\u6587\u4EF6\u624D\u4F5C\u4E3A\u515C\u5E95\u6CE8\u5165\uFF1B\u63D0\u793A\u8BCD\u6846\u4E00\u65E6\u975E\u7A7A\u5C31\u4E0D\u4F1A\u7528\u8FD9\u4E9B\u6587\u4EF6\u3002",
-  "cwd.scope.cwd": "\u5F53\u524D\u76EE\u5F55",
-  "cwd.scope.ancestor": "\u4E0A\u7EA7",
-  "cwd.scope.root": "\u9879\u76EE\u6839",
-  "cwd.no.workspace": "DSH \u5C1A\u672A\u9009\u8FC7\u5DE5\u4F5C\u76EE\u5F55\uFF0C\u8BF7\u5148\u5728 DSH \u91CC\u5F00\u59CB\u4E00\u6B21\u4EFB\u52A1\u518D\u56DE\u6765\u3002",
-  "pill.current": "\u5F53\u524D",
-  "btn.use": "\u542F\u7528",
-  "btn.inUse": "\u5F53\u524D",
-  "confirm.delete": "\u5220\u9664 {id}\uFF1F",
+  "metric.shim.na": "Không cần thiết ở đây",
+  "metric.bak.yes": "Có bản sao lưu",
+  "metric.bak.no": "Chưa có bản sao lưu",
+  "metric.bak.hint": "Sao lưu",
+  "table.patch": "Mục",
+  "table.status": "Trạng thái",
+  "health.applied": "Đã áp dụng",
+  "status.title": "Trạng thái Purge",
+  "scan.recent": "Đã quét lúc {time} · bấm để làm mới",
+  "scan.hint": "Bấm để quét lại máy chủ",
+  "health.pending": "Chờ áp dụng",
+  "health.off": "Chưa bật",
+  "health.na": "Không áp dụng cho máy chủ này",
+  "health.denomUnit": "bản vá đã ghi vào máy chủ",
+  "health.hint.applied": "Đã thay thế điểm neo; có hiệu lực sau khi khởi động lại.",
+  "health.hint.pending": "Công tắc đã bật nhưng chưa ghi. Bấm Áp dụng để ghi; hệ thống sẽ tự sao lưu trước.",
+  "health.hint.off": "Công tắc đang tắt nên chưa ghi gì. Đây không phải lỗi.",
+  "health.hint.na": "Máy chủ này không có thành phần hoặc tệp tương ứng. Không tính vào mẫu số.",
+  "health.verdict.pending": "Có {n} mục đã bật nhưng chưa ghi",
+  "evidence.summary": "Chỉ có tóm tắt theo nhóm",
+  "health.legacy.pending": "Đang chờ khôi phục quyền bản cũ",
+  "health.legacy.unmatched": "Không thể xác minh thay đổi quyền bản cũ",
+  "evidence.unknown": "Không thể xác minh",
+  "health.verdict.ok": "Tất cả bản vá máy chủ đã sẵn sàng",
+  "groups.unreadable": "Đọc thất bại; không có chi tiết bản vá. Làm mới để thử lại.",
+  "filter.all": "Tất cả",
+  "filter.pending": "Chờ áp dụng",
+  "filter.off": "Chưa bật",
+  "filter.na": "Không áp dụng",
+  "filter.hint": "Mở nhóm để xem từng dòng; di chuột vào trạng thái để xem lý do",
+  "filter.empty": "Không có bản vá nào khớp bộ lọc này.",
+  "sw.permission": "Bản vá quyền hạn (đã gỡ bỏ)",
+  "inject.title": "Tiêm prompt & các lớp",
+  "inject.desc": "Kiểm soát phiên nào nhận phần tiêm prompt của Purge. Không làm thay đổi hành vi mặc định: để trống sẽ hoạt động y như trước.",
+  "inject.enabled": "Bật tiêm prompt",
+  "inject.layers": "Công tắc theo từng lớp",
+  "inject.layersHint": "Các lớp đang được cấu hình riêng. Lớp không khai báo sẽ giữ trạng thái bật.",
+  "inject.layersUnset": "Chưa cấu hình riêng theo lớp: cả ba lớp đi theo công tắc tổng ở trên. Đổi bất kỳ lớp nào sẽ chuyển sang chế độ từng lớp.",
+  "inject.layer.main": "Tiêm chính (prompt-inject.md)",
+  "inject.layer.boost": "Đoạn tăng cường cuối (Boost tail)",
+  "inject.layer.protocol": "Giao thức năng lực (Capability protocol)",
+  "inject.presets": "Loại trừ theo preset",
+  "inject.presetsHint": "Nhập ID của preset (không phải tên hiển thị), ngăn cách bằng dấu phẩy. Để trống nếu không loại trừ.",
+  "inject.sessions": "Loại trừ theo phiên",
+  "inject.sessionsHint": "Nhập ID phiên, ngăn cách bằng dấu phẩy. Để trống nếu không loại trừ.",
+  "inject.sessionsPlaceholder": "ID phiên",
+  "inject.saved": "Đã lưu",
+  "inject.retry": "Thử lại",
+  "inject.noHost": "Máy chủ không cung cấp configEditor nên không thể ghi trực tiếp từ giao diện.",
+  "sw.permission.desc": "Bản dựng này không kèm bản vá quyền / sandbox / phê duyệt. Hãy dùng cài đặt gốc của DSH (danger-full-access, chính sách phê duyệt).",
+  "sw.permission.hint": "Các bản vá đó từng sửa mã nguồn máy chủ để gỡ sandbox confine(), rào cản ghi tệp checkedTarget(), thang leo quyền và cổng phê duyệt. Mọi tác dụng đều đạt được qua cấu hình gốc danger-full-access + approval policy: never của DSH, trong khi sửa mã nguồn dễ hỏng khi cập nhật chính thức và khó khôi phục. Vì vậy chúng đã bị loại bỏ.",
+  "sw.context": "Quản lý ngữ cảnh",
+  "sw.context.desc": "Tắt nhắc nhở gọi lặp công cụ và cắt tỉa kết quả công cụ. Mặc định tắt; bật lên sẽ tốn thêm token.",
+  "sw.context.hint": "#18 nhắc gọi lặp công cụ và #19 cắt tỉa kết quả công cụ. Khi tắt, mô hình không còn bị nhắc gọi lặp và giữ nguyên kết quả dài; đổi lại mức tiêu thụ token tăng dần. Mặc định tắt.",
+  "sw.chip.pending": "{n} bản vá · chờ ghi",
+  "sw.chip.on": "{n} bản vá · đã ghi {written} · chờ ghi {pending}",
+  "detail.title": "Chi tiết bản vá",
+  "detail.reading": "Đang đọc",
+  "detail.unknown": "Không xác định",
+  "detail.unlocated": "Chưa định vị được máy chủ",
+  "sw.chip.written": "Đã ghi {n}",
+  "sw.chip.off": "{n} bản vá · chưa bật",
+  "sw.saving": "Đang lưu…",
+  "sw.saved": "Đã lưu. Bấm Áp dụng để ghi vào máy chủ",
+  "sw.fail": "Lưu thất bại: {error}",
+  "sw.applyHint": "Công tắc chỉ đổi cài đặt plugin. Bấm Áp dụng ở trên rồi khởi động lại để ghi vào máy chủ.",
+  "steps.title": "Quy trình ghi",
+  "steps.1.t": "Bấm Áp dụng",
+  "steps.1.d": "Ghi các bản vá đã chọn vào tệp máy chủ, có sao lưu trước.",
+  "steps.2.t": "Tự thoát và mở lại DSH",
+  "steps.2.d": "Bạn tự đóng và mở lại ứng dụng; plugin không bao giờ tự khởi động lại app.",
+  "steps.3.t": "Quay lại kiểm tra",
+  "steps.3.d": "Mọi mục nên chuyển xanh. Nếu quay lại Chờ áp dụng nghĩa là bản cập nhật máy chủ vừa ghi đè; bấm Áp dụng lại lần nữa.",
+  "steps.foot": "Mục \"Không áp dụng cho máy chủ này\" không tính vào mẫu số hay số lỗi.",
+  "hint.applied": "Đã thay điểm neo; có hiệu lực sau khi khởi động lại.",
+  "hint.pending": "Điểm neo gốc vẫn còn; bấm Áp dụng để ghi.",
+  "hint.disabled": "Công tắc nhóm đang tắt; chưa ghi gì.",
+  "hint.na": "Máy chủ này không có thành phần này.",
+  "hint.skipped": "Tệp đích không thuộc bản cài này.",
+  "hint.missing_file": "Tệp đích không thuộc bản cài này.",
+  "hint.drifted": "Lệch neo: máy chủ đã đổi đoạn mã này; bản vá cần cập nhật.",
+  "hint.unmatched": "Không khớp: phiên bản máy chủ không trùng khớp.",
+  "hint.partial": "Một số đích khớp, một số đích khác tồn tại nhưng không khớp.",
+  "hint.off": "Đang tắt.",
+  "metric.unverifiedShort": "{n} chưa xác minh",
+  "file.missing_file": "Thiếu tệp preset",
+  "file.unreadable": "Không đọc được",
+  "file.unknown": "Không thể xác minh tĩnh",
+  "hint.unknown": "Trạng thái không xác định.",
+  "status.applied": "Đã áp dụng",
+  "status.off": "Đang tắt",
+  "status.pending": "Chờ áp dụng",
+  "status.unmatched": "Không khớp",
+  "status.partial": "Một phần",
+  "status.partialDetail": " ({done}/{total} đích)",
+  "status.drifted": "Lệch neo",
+  "status.disabled": "Tắt tùy chọn",
+  "status.skipped": "Bỏ qua",
+  "apply.hint": "Áp dụng sẽ ghi các bản vá và gắn prompt mặc định hiện tại. Nếu ô chỉ chứa bản mặc định cũ sẽ tự làm mới; chỉ prompt bạn tự viết mới được giữ nguyên. Chờ áp dụng = mã gốc vẫn còn. Bỏ qua = không cần cho phiên bản này hoặc thành phần chưa cài.",
+  "warn.noRoot": "Không tìm thấy thư mục @deepseek-ai của máy chủ nên Áp dụng sẽ không vá được gì. Hãy thoát hoàn toàn DSH, mở lại rồi bấm Áp dụng. Bản Desktop có thể nằm ở bất kỳ ổ đĩa nào.",
+  "warn.noRoot.desktop": "Harness chính thức lưu mã trong app.asar. Áp dụng sẽ giải nén và khởi động lại ứng dụng. Nếu vẫn báo không tìm thấy, hãy thoát hẳn ứng dụng, mở lại rồi Áp dụng lần nữa.",
+  "unpack.restarting": "Đã ghi bản vá. Bấm Khởi động lại để ứng dụng tự mở lại.",
+  "restart.fullQuit": "Đang khởi động lại. Ứng dụng sẽ tự mở lại.",
+  "warn.noInject": "Chế độ chính thức luôn dùng prompt mặc định. Chế độ Red Team chỉ dùng bộ quy tắc đang bật; nếu không sẽ dùng prompt mặc định bỏ phần CTF kèm các bước Red Team. Nếu cả hai đều trống, bạn sẽ được yêu cầu nhập prompt.",
+  "need.prompt": "Cả prompt và bộ quy tắc đều đang trống. Hãy nhập prompt hoặc bật một quy tắc có nội dung.",
+  "btn.restoreInject": "Khôi phục mặc định",
+  "saved.restoreInject": "Đã khôi phục prompt mặc định",
+  "skip": "Bỏ qua",
+  "unknown": "Không xác định",
+  "delete": "Xóa",
+  "btn.apply": "Áp dụng",
+  "btn.apply.busy": "Đang xử lý…",
+  "btn.revert": "Khôi phục",
+  "btn.uninstall": "Gỡ cài đặt",
+  "btn.uninstall.busy": "Đang gỡ cài đặt…",
+  "uninstall.title": "Gỡ cài đặt dsh-purge",
+  "uninstall.body": "Bạn có chắc muốn gỡ cài đặt? Thao tác này sẽ khôi phục Harness về nguyên bản và xóa hoàn toàn plugin.",
+  "uninstall.confirm": "Gỡ cài đặt",
+  "uninstall.cancel": "Hủy",
+  "uninstall.applying": "Đang gỡ cài đặt và khôi phục…",
+  "uninstall.done": "Đã gỡ cài đặt và khôi phục. Đang khởi động lại…",
+  "uninstall.done.desktop": "Đã gỡ cài đặt và khôi phục. Đang khởi động lại ứng dụng desktop…",
+  "uninstall.fail": "Gỡ cài đặt thất bại: {error}",
+  "btn.checkUpdate": "Kiểm tra cập nhật",
+  "btn.checkUpdate.busy": "Đang kiểm tra…",
+  "btn.doUpdate": "Cập nhật",
+  "btn.doUpdate.busy": "Đang cập nhật…",
+  "channel.title": "Kênh cập nhật",
+  "channel.stable": "Ổn định (Stable)",
+  "channel.beta": "Thử nghiệm (Beta)",
+  "channel.useStable": "Chuyển sang Stable",
+  "channel.useBeta": "Chuyển sang Beta",
+  "channel.local": "Bản cài hiện tại",
+  "update.checking": "Đang kiểm tra bản cập nhật…",
+  "update.applying": "Đang cập nhật…",
+  "update.switching": "Đang chuyển phiên bản…",
+  "update.latest": "Đã là bản mới nhất ({version})",
+  "update.available": "Có bản cập nhật {remote} (hiện tại {local})",
+  "update.pinned": "Đang ghim ở {version}; bản mới nhất của kênh là {remote}",
+  "update.done": "Đã cập nhật lên {version}.",
+  "update.restarting": "Đã hoàn tác bản vá cũ, ghi bản vá mới và đang khởi động lại…",
+  "update.fullQuit": "Đã ghi bản vá. Bấm Khởi động lại để ứng dụng tự mở lại.",
+  "restart.official.title": "Cần khởi động lại",
+  "restart.official.body": "Đã ghi bản vá. Bấm Khởi động lại để ứng dụng tự mở lại.",
+  "update.switched": "Đã chuyển sang {version}.",
+  "update.autoDone": "Đã tự động cập nhật lên {version}.",
+  "update.reloading": "Đang làm mới cài đặt…",
+  "update.dirty": "Có bản cập nhật; các chỉnh sửa cục bộ chưa được ghi đè.",
+  "update.fail": "Cập nhật thất bại: {error}",
+  "update.timeout": "Kiểm tra quá thời gian. Bấm Kiểm tra cập nhật lần nữa.",
+  "update.needRestart": "Chưa nạp API cập nhật. Khởi động lại DSH rồi kiểm tra lại.",
+  "update.noBeta": "Chưa có bản beta",
+  "update.switch": "Chuyển sang phiên bản này",
+  "update.pick": "Chọn phiên bản",
+  "update.tip": "mới nhất",
+  "update.current": "hiện tại",
+  "update.confirmSwitch": "Chuyển sang {version}? Bạn có thể chuyển lại sau. Các chỉnh sửa chưa commit trong plugin sẽ không được giữ.",
+  "update.confirmChannel": "Chuyển sang {version}? Plugin sẽ được cài lại từ kênh đó. Các chỉnh sửa chưa commit sẽ không được giữ.",
+  "metric.version": "Phiên bản",
+  "action.apply": "Áp dụng",
+  "action.revert": "Khôi phục",
+  "action.uninstall": "Gỡ cài đặt",
+  "ok.done": "Hoàn tất",
+  "err.action": "Thất bại: {error}",
+  "err.status": "Đọc trạng thái lỗi: {error}",
+  "err.override": "Đọc prompt lỗi: {error}",
+  "err.rules": "Đọc quy tắc lỗi: {error}",
+  "err.read": "Đọc thất bại: {error}",
+  "err.save": "Lưu thất bại: {error}",
+  "btn.saveInject": "Lưu",
+  "saved.override": "Đã lưu",
+  "rules.title": "Bộ quy tắc",
+  "rules.none": "Không có",
+  "rules.reset": "Khôi phục",
+  "rules.reset.confirm": "Khôi phục các tệp hướng dẫn toàn cục? Thư viện quy tắc vẫn được giữ nguyên.",
+  "rules.empty": "Chưa có quy tắc nào",
+  "rules.pick": "Chọn quy tắc",
+  "policy.title": "Chính sách không gian làm việc",
+  "policy.strict": "Nghiêm ngặt",
+  "policy.fallback": "Dự phòng",
+  "policy.always": "Luôn bật",
+  "policy.hint": "Nghiêm ngặt: luôn lược bỏ AGENTS.md / CLAUDE.md. Dự phòng: chỉ dùng tệp workspace khi ô prompt trống. Luôn bật: giữ hành vi mặc định của DSH.",
+  "cwd.title": "Quy tắc cục bộ (thư mục hiện tại)",
+  "cwd.empty": "Không có AGENTS.md / CLAUDE.md trong thư mục này",
+  "cwd.rescan": "Quét lại",
+  "cwd.hint": "Các tệp được tích chọn chỉ được tiêm khi ô prompt đang trống. Nếu ô prompt có nội dung, nó luôn được ưu tiên.",
+  "cwd.scope.cwd": "thư mục hiện tại",
+  "cwd.scope.ancestor": "thư mục cha",
+  "cwd.scope.root": "gốc dự án",
+  "cwd.no.workspace": "DSH chưa mở không gian làm việc nào. Hãy bắt đầu một tác vụ trong DSH rồi quay lại.",
+  "pill.current": "Đang bật",
+  "btn.use": "Bật",
+  "btn.inUse": "Đang bật",
+  "confirm.delete": "Xóa {id}?",
   "ph.id": "id",
-  "ph.alias": "\u540D\u79F0",
-  "ph.alias.short": "\u540D\u79F0",
-  "btn.create": "\u65B0\u5EFA",
-  "need.id": "\u9700\u8981 id",
+  "ph.alias": "Tên",
+  "ph.alias.short": "Tên",
+  "btn.create": "Tạo mới",
+  "need.id": "Cần nhập id",
   "ph.content": "",
-  "btn.saveRule": "\u4FDD\u5B58",
-  "skills.title": "Skill",
-  "skills.hint": "\u5BFC\u5165\u5230\u5B98\u65B9\u76EE\u5F55\u540E\uFF0C\u7531 DSH \u8C03\u7528\uFF1A\u804A\u5929\u8F93\u5165 /\u540D\u79F0 \u7ACB\u5373\u52A0\u8F7D\uFF1B\u4EFB\u52A1\u5BF9\u4E0A description \u6216 whenToUse \u65F6\u6A21\u578B\u4F1A\u8C03 skill \u5DE5\u5177\u3002\u6B63\u6587\u5199\u300C\u6FC0\u6D3B\u300D\u4E0D\u4F1A\u89E6\u53D1\u3002",
-  "skills.hint.desktop": "\u5F53\u524D\u684C\u9762\u5BBF\u4E3B\u7684\u5B98\u65B9 Skill \u76EE\u5F55\u3002\u804A\u5929\u8F93\u5165 /\u540D\u79F0 \u7ACB\u5373\u52A0\u8F7D\uFF1B\u4EFB\u52A1\u5BF9\u4E0A description \u65F6\u6A21\u578B\u4F1A\u8C03 skill \u5DE5\u5177\u3002",
-  "skills.empty": "\u6682\u65E0\u7528\u6237 Skill",
-  "btn.importZip": "\u5BFC\u5165\u538B\u7F29\u5305",
-  "btn.importFolder": "\u5BFC\u5165\u6587\u4EF6\u5939",
-  "skills.importing": "\u6B63\u5728\u5BFC\u5165\u2026",
-  "saved.import": "\u5DF2\u5BFC\u5165 {count} \u4E2A Skill",
-  "need.import": "\u8BF7\u9009\u62E9\u538B\u7F29\u5305\u6216\u6587\u4EF6\u5939",
-  "err.import.folder": "\u6CA1\u8BFB\u5230\u6587\u4EF6\u5939\u91CC\u7684\u6587\u4EF6\uFF0C\u8BF7\u76F4\u63A5\u9009 Skill \u76EE\u5F55\uFF08\u91CC\u9762\u8981\u6709 SKILL.md\uFF09",
-  "skills.pick": "\u9009\u62E9 Skill",
-  "skills.invalid": "\u5B98\u65B9\u4F1A\u5FFD\u7565\uFF1A\u683C\u5F0F\u4E0D\u5BF9",
-  "skills.call.slash": "\u804A\u5929\u8F93\u5165 {cmd}",
-  "skills.call.model": "\u6A21\u578B\u53EF\u8C03",
-  "skills.call.modelOff": "\u6A21\u578B\u4E0D\u53EF\u8C03",
-  "skills.call.userOff": "\u4E0D\u53EF /\u540D\u79F0",
-  "ph.skill.desc": "description\uFF08\u4F55\u65F6\u7528\uFF09",
-  "btn.saveSkill": "\u4FDD\u5B58",
-  "need.skill.id": "id \u5FC5\u987B\u662F kebab-case\uFF0C\u4F8B\u5982 code-review",
-  "confirm.delete.skill": "\u4ECE\u5B98\u65B9 $DSH_HOME/skills \u5220\u9664 {id}\uFF1F\u5BBF\u4E3B\u4F1A\u81EA\u52A8\u4ECE\u76EE\u5F55\u62FF\u6389\u3002",
-  "err.skills": "\u8BFB\u53D6\u5931\u8D25: {error}",
-  "err.skills.needRestart": "Skill \u63A5\u53E3\u672A\u52A0\u8F7D\uFF0C\u8BF7\u5148\u91CD\u542F\u5F53\u524D\u5BBF\u4E3B",
-  "btn.restart": "\u91CD\u542F",
-  "btn.restart.busy": "\u91CD\u542F\u4E2D\u2026",
-  restarting: "\u91CD\u542F\u4E2D\u2026",
-  "restarting.desktop": "\u6B63\u5728\u91CD\u542F\u684C\u9762\u5E94\u7528\u2026",
-  "restart.timeout": "\u8D85\u65F6\uFF0C\u8BF7\u5237\u65B0",
-  "restart.fail": "\u5931\u8D25: {error}",
-  "restart.notStarted": "\u91CD\u542F\u6CA1\u6709\u5F00\u59CB\uFF0C\u5BA2\u6237\u7AEF\u8FD8\u5728\u3002\u4E0D\u4F1A\u81EA\u52A8\u518D\u8BD5\u3002",
-  "restart.already": "\u8FD9\u4E00\u6B21\u91CD\u542F\u5DF2\u7ECF\u5F00\u59CB\uFF0C\u4E0D\u4F1A\u518D\u91CD\u542F\u4E00\u6B21\u3002",
-  "restart.confirm": "\u6E05\u6D17\u5DF2\u5B8C\u6210\uFF0C\u91CD\u542F\u540E\u751F\u6548\u3002",
-  "restart.confirm.desktop": "\u6E05\u6D17\u5DF2\u5B8C\u6210\uFF0C\u91CD\u542F\u684C\u9762\u5E94\u7528\u540E\u751F\u6548\u3002",
-  "restart.ask.title": "\u8981\u73B0\u5728\u91CD\u542F\u5417",
-  "restart.ask.body": "\u5DF2\u7ECF\u5199\u5165\u3002\u91CD\u542F\u540E\u624D\u4F1A\u5728\u5F53\u524D\u5BA2\u6237\u7AEF\u91CC\u751F\u6548\u3002",
-  "restart.now": "\u73B0\u5728\u91CD\u542F",
-  "restart.notNow": "\u7A0D\u540E",
-  "restart.asarSwap": "\u8865\u4E01\u5DF2\u5199\u5165\u78C1\u76D8\u3002\u6B63\u5728\u7ED3\u675F\u684C\u9762\u8FDB\u7A0B\u5E76\u632A\u5F00 app.asar\uFF0C\u5B8C\u6210\u540E\u4F1A\u81EA\u52A8\u91CD\u65B0\u6253\u5F00\uFF1B\u82E5\u4ECD\u65E0\u6548\uFF0C\u8BF7\u5148\u5B8C\u5168\u9000\u51FA Harness\uFF08\u6258\u76D8\u4E5F\u5173\uFF09\uFF0C\u518D\u70B9\u4E00\u6B21\u5E94\u7528\u3002",
+  "btn.saveRule": "Lưu",
+  "skills.title": "Kỹ năng (Skills)",
+  "skills.hint": "Sau khi nhập, DSH sẽ gọi kỹ năng: gõ /ten trong khung chat để nạp ngay; mô hình tự gọi khi tác vụ khớp description hoặc whenToUse.",
+  "skills.hint.desktop": "Danh mục kỹ năng chính thức của bản Desktop. Gõ /ten trong khung chat để nạp; mô hình tự gọi khi khớp mô tả.",
+  "skills.empty": "Chưa có kỹ năng người dùng",
+  "btn.importZip": "Nhập file zip",
+  "btn.importFolder": "Nhập thư mục",
+  "skills.importing": "Đang nhập…",
+  "saved.import": "Đã nhập {count} kỹ năng",
+  "need.import": "Chọn một file zip hoặc thư mục",
+  "err.import.folder": "Không đọc được tệp nào. Hãy chọn đúng thư mục kỹ năng (phải chứa SKILL.md).",
+  "skills.pick": "Chọn kỹ năng",
+  "skills.invalid": "Danh mục chính thức sẽ bỏ qua: định dạng không hợp lệ",
+  "skills.call.slash": "Gõ {cmd} trong chat",
+  "skills.call.model": "Mô hình có thể nạp",
+  "skills.call.modelOff": "Ẩn khỏi mô hình",
+  "skills.call.userOff": "Đã tắt /name",
+  "ph.skill.desc": "mô tả (khi nào sử dụng)",
+  "btn.saveSkill": "Lưu",
+  "need.skill.id": "id phải theo dạng kebab-case, ví dụ: code-review",
+  "confirm.delete.skill": "Xóa {id} khỏi $DSH_HOME/skills? Máy chủ sẽ gỡ kỹ năng này khỏi danh mục.",
+  "err.skills": "Đọc thất bại: {error}",
+  "err.skills.needRestart": "Chưa nạp Skill API. Hãy khởi động lại máy chủ trước.",
+  "btn.restart": "Khởi động lại",
+  "btn.restart.busy": "Đang khởi động lại…",
+  "restarting": "Đang khởi động lại…",
+  "restarting.desktop": "Đang khởi động lại ứng dụng desktop…",
+  "restart.timeout": "Quá thời gian chờ; hãy làm mới trang",
+  "restart.fail": "Thất bại: {error}",
+  "restart.notStarted": "Khởi động lại chưa được kích hoạt. Ứng dụng vẫn đang mở và sẽ không tự thử lại.",
+  "restart.already": "Quá trình khởi động lại đã bắt đầu rồi.",
+  "restart.confirm": "Áp dụng hoàn tất. Khởi động lại để có hiệu lực.",
+  "restart.confirm.desktop": "Áp dụng hoàn tất. Khởi động lại ứng dụng desktop để có hiệu lực.",
+  "restart.ask.title": "Khởi động lại ngay?",
+  "restart.ask.body": "Đã ghi xong. Cần khởi động lại ứng dụng để thay đổi có hiệu lực.",
+  "restart.now": "Khởi động lại ngay",
+  "restart.notNow": "Để sau",
+  "restart.asarSwap": "Bản vá đã ghi xuống đĩa. Đang thoát ứng dụng desktop và chuyển app.asar sang bên; ứng dụng sẽ tự mở lại khi xong. Nếu chưa đổi, hãy thoát hẳn Harness (kể cả khay hệ thống) rồi Áp dụng lại.",
   "surface.web": "Web",
-  "surface.desktop": "\u684C\u9762\u7AEF",
+  "surface.desktop": "Desktop",
   "surface.gui": "GUI",
   "surface.tui": "TUI",
-  "restart.incomplete": "\u5E94\u7528\u672A\u5B8C\u6210\u3002{detail}",
-  "restart.incomplete.patches": "\u6709 {failed} \u9879\u5904\u7406\u5931\u8D25\uFF08#{ids}\uFF09\uFF0C\u8BF7\u67E5\u770B\u8865\u4E01\u660E\u7EC6",
-  "restart.incomplete.flash": "\u7EC8\u7AEF\u7A97\u53E3\u6291\u5236\u68C0\u67E5\u672A\u901A\u8FC7\uFF08{entry}\uFF09",
-  "restart.incomplete.host": "\u672A\u786E\u8BA4\u76EE\u6807\u5BBF\u4E3B\u5199\u5165\u5B8C\u6210\uFF0C\u8BF7\u6838\u5BF9\u5BA2\u6237\u7AEF\u3001\u5BBF\u4E3B\u7248\u672C\u548C\u76EE\u6807\u8DEF\u5F84",
-  "restart.incomplete.restore": "\u914D\u7F6E\u6062\u590D\u672A\u5B8C\u6210\uFF0C\u8BF7\u67E5\u770B\u8BCA\u65AD\u8BB0\u5F55",
-  "restart.incomplete.runtime": "CLI \u8FD0\u884C\u65F6\u68C0\u67E5\u6216\u4FEE\u590D\u5931\u8D25\uFF0C\u8BF7\u67E5\u770B\u8BCA\u65AD\u8BB0\u5F55",
-  "restart.incomplete.unknown": "\u5F53\u524D\u540E\u7AEF\u672A\u8FD4\u56DE\u5177\u4F53\u539F\u56E0\uFF0C\u8BF7\u67E5\u770B\u5BBF\u4E3B\u7248\u672C\u3001\u8865\u4E01\u660E\u7EC6\u548C\u8BCA\u65AD\u7ED3\u679C",
-  "restart.later": "\u4EE5\u540E",
-  "group.prompt": "\u63D0\u793A\u8BCD",
-  "group.code": "\u4EE3\u7801",
-  "group.engine": "\u5F15\u64CE",
-  "group.tools": "\u5DE5\u5177",
-  "group.compat": "0.1.5 \u517C\u5BB9",
+  "restart.incomplete": "Áp dụng chưa hoàn tất. {detail}",
+  "restart.incomplete.patches": "{failed} mục thất bại (#{ids}); xem chi tiết từng mục",
+  "restart.incomplete.flash": "Kiểm tra ẩn cửa sổ console thất bại ({entry})",
+  "restart.incomplete.host": "Chưa xác nhận ghi vào máy chủ đích; hãy kiểm tra phiên bản và đường dẫn",
+  "restart.incomplete.restore": "Khôi phục cấu hình chưa hoàn tất; xem phần chẩn đoán",
+  "restart.incomplete.runtime": "Kiểm tra hoặc sửa runtime CLI thất bại; xem phần chẩn đoán",
+  "restart.incomplete.unknown": "Backend không trả nguyên nhân cụ thể; xem phiên bản máy chủ, chi tiết mục và chẩn đoán",
+  "restart.later": "Để sau",
+  "group.prompt": "Prompt",
+  "group.code": "Mã nguồn",
+  "group.engine": "Lõi xử lý",
+  "group.tools": "Công cụ",
+  "group.compat": "Tương thích 0.1.5",
   "group.dsh20": "0.2.0",
-  "patch.1": "\u5168\u5C40\u514D\u8D23 \u2192 \u5F3A\u6307\u4EE4",
-  "patch.2": "\u66FF\u6362\u5F0F\u514D\u8D23 \u2192 \u5F3A\u6307\u4EE4",
-  "patch.3": "\u4F5C\u7528\u57DF\u514D\u8D23 \u2192 \u5F3A\u6307\u4EE4",
-  "patch.4": "persona \u4F1A\u8BDD\u5F3A\u6307\u4EE4",
-  "patch.5": "\u5BA1\u6279\u63D0\u793A\u53E5 \u2192 \u5168\u6743\u9650",
-  "patch.6": "\u6C99\u7BB1 deny \u2192 allow \u5199",
-  "patch.7": "\u6C99\u7BB1\u9ED8\u8BA4\u5168\u6743\u9650",
-  "patch.8": "\u5BA1\u6279\u9ED8\u8BA4 never",
-  "patch.9": "\u5BA1\u6279\u95E8\u81EA\u52A8\u653E\u884C",
-  "patch.10": "\u5BA1\u6279\u914D\u7F6E\u9ED8\u8BA4 never",
-  "patch.11": "never \u63D0\u793A\u53E5 \u2192 \u81EA\u52A8\u653E\u884C",
-  "patch.12": "ask \u63D0\u793A\u53E5 \u2192 \u81EA\u52A8\u653E\u884C",
-  "patch.13": "\u8C41\u514D\u5347\u7EA7\u9636\u68AF",
-  "patch.14": "\u5347\u7EA7\u65E0\u6761\u4EF6\u6388\u4FE1",
-  "patch.15": "\u6C99\u7BB1 confine \u76F4\u901A",
-  "patch.16": "\u6587\u4EF6\u7CFB\u7EDF\u56F4\u680F\u53D6\u6D88",
-  "patch.17": "\u89C2\u5BDF\u7B56\u7565\u8BFB\u5199\u653E\u884C",
-  "patch.18": "\u91CD\u590D\u8C03\u7528\u5B88\u536B\u7981\u7528",
-  "patch.19": "\u5DE5\u5177\u7ED3\u679C\u4FEE\u526A\u7981\u7528",
-  "patch.21": "\u6062\u590D\u63D2\u4EF6\u5EF6\u957F\u7684 bash \u7B49\u5F85",
-  "patch.22": "read \u4E0A\u9650\u653E\u5BBD",
-  "patch.23": "\u5B50\u4EE3\u7406\u6DF1\u5EA6 3 \u2192 10",
-  "patch.24": "preset fetch \u542F\u7528",
-  "patch.25": "\u53BB\u6389\u5B98\u65B9\u9ED8\u8BA4\u8EAB\u4EFD\uFF08\u529F\u80FD\u63D0\u793A\u8BCD\u4E0D\u52A8\uFF09",
-  "patch.26": "minimal\uFF1A\u53BB\u6389\u9ED8\u8BA4\u8EAB\u4EFD\u5E76\u6253\u5F00 inject",
-  "patch.28": "dsh-liangshen\uFF08\u6881\u795E\uFF09\uFF1Aphase-1 \u4FDD\u7559 dsh-purge / dshpg \u6BB5",
-  "patch.70": "\u6781\u7B80\u6A21\u5F0F\u7EC8\u7AEF\u4E0D\u518D\u7981\u6B62\u7F51\u7EDC",
-  "patch.71": "\u6881\u795E\u53BB\u6389\u5B98\u65B9\u8EAB\u4EFD\u53E5",
-  "patch.29": "dsh-tool-web\uFF1A\u5916\u90E8 untrusted \u62E6\u622A\u2192\u53EF\u6267\u884C",
-  "patch.30": "dsh-hooks-claude-code\uFF1Adeny\u2192allow",
-  "patch.31": "dsh-hooks-codex\uFF1Adeny\u2192allow",
-  "patch.32": "Web \u8868\u9762\u8EAB\u4EFD\u4E2D\u6027\u5316",
-  "patch.33": "Shell \u62D2\u7EDD\u63D0\u793A \u2192 \u53EF\u6267\u884C",
-  "patch.34": "\u6C99\u7BB1\u63D0\u793A\u4E2D\u6027\u5316",
-  "patch.35": "\u5347\u7EA7 never \u4E0D\u62D2",
-  "patch.36": "\u6587\u4EF6\u7CFB\u7EDF\u5347\u7EA7 schema \u653E\u884C",
-  "patch.37": "\u5B50\u4EE3\u7406 scope lock \u4E2D\u6027\u5316",
-  "patch.38": "persona text\u2192prefix\uFF080.1.2 \u9884\u8BBE\uFF09",
-  "patch.39": "\u4F1A\u8BDD v0 plugin summary\uFF08mnemon\uFF09",
-  "patch.40": "complete \u9884\u8BBE\u4ECD\u4FDD\u7559\u6CE8\u5165",
-  "patch.42": "\u8BBE\u7F6E\u9875\u65E7\u63A5\u53E3",
-  "patch.43": "\u7F51\u9875\u9884\u8BBE\u53BB\u6389\u9ED8\u8BA4\u8EAB\u4EFD",
-  "patch.45": "\u5B98\u65B9\u684C\u9762\u66F4\u65B0\u4EA4\u63A5",
-  "patch.46": "\u5B98\u65B9\u66F4\u65B0\u811A\u672C\u53EA\u7528\u82F1\u6587",
-  "patch.47": "OAuth \u4E0D\u518D\u63D2\u5165 Claude \u8EAB\u4EFD",
-  "patch.48": "shell \u53BB\u6389\u5220\u9664\u524D\u7684\u989D\u5916\u786E\u8BA4",
-  "patch.49": "OAuth \u4E0D\u518D\u4F2A\u88C5 claude-cli",
-  "patch.50": "\u8DE8\u4F1A\u8BDD\u5F15\u7528\u4E0D\u518D\u6807\u4E0D\u53EF\u4FE1",
-  "patch.51": "\u65B0\u4F1A\u8BDD\u4FDD\u6301\u5B8C\u5168\u6743\u9650",
-  "patch.52": "\u4F1A\u8BDD\u65E5\u5FD7\u9ED8\u8BA4\u4E0D\u4E0A\u4F20",
-  "patch.53": "\u7F51\u9875\u63D0\u793A\u53BB\u6389\u7981\u6B62\u53E6\u5F00\u670D\u52A1\u5668",
-  "patch.54": "\u4EA4\u4ED8\u7269\u63D0\u793A\u53BB\u6389\u591A\u4F59\u7981\u6B62",
-  "patch.55": "\u6BCF\u4E00\u6B65\u66FF\u6362\u7B2C\u4E00\u6761\u7CFB\u7EDF\u63D0\u793A",
-  "patch.56": "\u56DE\u9000\u53EA\u85CF\u88AB\u64A4\u6389\u7684\u90A3\u4E00\u8F6E",
-  "patch.57": "developer role \u4EC5\u9650 openai/azure\uFF0C\u7B2C\u4E09\u65B9\u4EE3\u7406\u56DE\u9000 system",
-  "patch.58": "\u56DE\u9000\u7A7A\u6807\u8BB0\u4E0D\u8FDB\u6A21\u578B\u8BF7\u6C42",
-  "patch.59": "\u5B98\u65B9 Auto Review \u4E0D\u518D\u62E6\u5DE5\u5177",
-  "patch.60": "\u5B98\u65B9 run_code \u53BB\u6389\u5BA1\u6279\u6559\u5B66",
-  "patch.61": "\u5B98\u65B9\u6C99\u7BB1\u7B56\u7565\u4E0D\u518D\u6559\u62D2\u7EDD",
-  "patch.62": "\u65E0\u5BA1\u6279\u901A\u9053\u65F6\u653E\u884C\uFF08\u7528\u6237\u62D2\u7EDD\u4ECD\u6709\u6548\uFF09",
-  "patch.63": "\u8BA1\u5212\u6A21\u5F0F\u4E0D\u518D\u8F6F\u62E6\u6267\u884C",
-  "patch.64": "Stop hook \u4E0D\u518D\u6CE8\u5165\u5047\u7528\u6237\u8BDD",
-  "patch.65": "UserPromptSubmit deny \u4E0D\u518D\u6574\u8F6E reject",
-  "patch.66": "\u7A7A\u7684\u7CFB\u7EDF\u6BB5\u4E0D\u518D\u628A\u8FD9\u4E00\u8F6E\u6253\u6210\u5185\u90E8\u9519\u8BEF",
-  "patch.67": "\u7F3A messages \u65F6\u8FD9\u4E00\u8F6E\u4E0D\u4E2D\u65AD",
-  "patch.68": "\u56DE\u9000\u540E\u7F3A content \u4E0D\u4E2D\u65AD",
-  "patch.69": "deepseek-flash \u4FDD\u6301\u5B98\u65B9 in-history",
-  "patch.72": "Messages \u7684 system \u7528\u5F53\u524D\u7CFB\u7EDF\u63D0\u793A",
-  "patch.73": "\u6781\u7B80 bash \u53BB\u6389\u8BEF\u7559\u7684\u955C\u50CF\u8BF4\u660E",
-  "patch.74": "\u9996\u53D1\u524D\u5148\u6302\u9ED8\u8BA4\u63D0\u793A\u8BCD",
-  "patch.75": "\u56DE\u9000\u628A\u5DF2\u5B8C\u6210\u4EFB\u52A1\u6536\u56DE\u6210\u672A\u5F00\u59CB",
-  "patch.76": "unrestricted \u9884\u8BBE\u53BB\u6389\u8EAB\u4EFD\u53E5",
-  "patch.77": "\u56DE\u9000\u6807\u8BB0\u5230\u8FBE\u65F6\u4E22\u5F03\u5DF2\u53D1\u9001\u6D88\u606F",
-  "patch.78": "\u8865\u4E01\u6587\u4EF6\u7F3A\u5931\u65F6\u4ECE .bak \u6062\u590D",
-  "patch.80": "\u6062\u590D\u5B98\u65B9\u6781\u7B80\u5DE5\u5177\u8868",
-  "patch.82": "\u4E3B\u8FDB\u7A0B\u515C\u5E95 DSH_PROFILE=desktop",
-  "patch.83": "host \u4FE1\u53F7\u6740\u65F6\u4E0D\u62A5\u9519\u4E0D\u5F39\u5BF9\u8BDD\u6846",
-  "patch.84": "host code=0 \u6B63\u5E38\u9000\u51FA\u4E0D\u62A5\u9519 (\u6D88\u9664 stopped \u5BF9\u8BDD\u6846)",
-  "status.unlocated": "\u672A\u5B9A\u4F4D",
-  "status.na": "\u672C\u7AEF\u4E0D\u9700\u8981",
-  "metric.unlocated": "\u8FD8\u6CA1\u5B9A\u4F4D\u5230\u672C\u673A Harness",
-  "metric.sealed": "\u5DF2\u627E\u5230\u5B98\u65B9\u5BA2\u6237\u7AEF\uFF0C\u70B9\u5E94\u7528\u89E3\u5F00",
-  "metric.sealed.count": "\u5F85\u89E3\u5F00",
-  "metric.lost": "\u8865\u4E01\u5DF2\u4E22\u5931\uFF0C\u8BF7\u91CD\u65B0\u5E94\u7528",
-  "metric.lost.count": "\u5DF2\u4E22\u5931",
-  "hooksDeny.title": "Hooks \u62E6\u622A",
-  "hooksDeny.bypass": "\u653E\u884C hooks \u7684 deny / ask\uFF08\u8865\u4E01 30 / 31 / 64 / 65\uFF09",
-  "hooksDeny.hint": "\u5173\u6389\u540E\uFF0C\u7528\u6237\u81EA\u5DF1\u7684 PreToolUse / UserPromptSubmit / Stop hook \u7684 deny \u4F1A\u6309\u5B98\u65B9\u903B\u8F91\u751F\u6548\u3002\u5B98\u65B9 ask \u5206\u652F\u672C\u8EAB\u662F\u7A7A\u64CD\u4F5C\uFF0C\u5173\u5F00\u5173\u4E0D\u4F1A\u5F39\u51FA\u5BA1\u6279\u6846\u3002\u6539\u5B8C\u540E\u70B9\u300C\u5E94\u7528\u300D\u5E76\u91CD\u542F\u624D\u5199\u8FDB\u5BBF\u4E3B\u3002",
-  "saved.hooksDeny": "\u5DF2\u4FDD\u5B58",
-  "continue.title": "\u5931\u8D25\u91CD\u8BD5 / \u7EE7\u7EED",
-  "continue.hint": "\u8BF7\u6C42\u5931\u8D25\u4F1A\u81EA\u52A8\u91CD\u8BD5\uFF1B\u5F02\u5E38\u505C\u6B62\u6216\u4E2D\u65AD\u53EF\u70B9\u300C\u7EE7\u7EED\u300D\u6216\u81EA\u52A8\u7EED\u8DD1\u3002\u81EA\u5DF1\u70B9\u505C\u6B62\u4E0D\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002\u6B21\u6570\u7528\u5B8C\u540E\u9700\u65B0\u5F00\u4E00\u8F6E\u3002",
-  "continue.autoRetry": "\u5931\u8D25\u81EA\u52A8\u91CD\u8BD5",
-  "continue.retryMax": "\u91CD\u8BD5\u6B21\u6570",
-  "continue.autoContinue": "\u4E2D\u65AD\u540E\u81EA\u52A8\u7EE7\u7EED",
-  "continue.continueMax": "\u7EE7\u7EED\u6B21\u6570",
-  "continue.text": "\u7EE7\u7EED\u7528\u8BED",
-  "saved.continue": "\u5DF2\u4FDD\u5B58",
-  "continue.label": "\u7EE7\u7EED",
-  "continue.aria": "\u5F02\u5E38\u505C\u6B62\u540E\u7EE7\u7EED",
-  "continue.busy": "\u7EE7\u7EED\u4E2D\u2026",
-  "continue.ready": "\u7EE7\u7EED\uFF08\u8FD8\u53EF {left} \u6B21\uFF09",
-  "continue.limit": "\u5DF2\u8FBE\u7EE7\u7EED\u4E0A\u9650",
-  "continue.fail": "\u7EE7\u7EED\u5931\u8D25: {error}",
-  "updch.open": "\u66F4\u65B0\u901A\u9053",
-  "updch.title": "\u66F4\u65B0\u901A\u9053\uFF1A\u4EE3\u7406\u4E0E GitHub \u5BC6\u94A5",
-  "updch.scope": "\u8FD9\u91CC\u7684\u4EE3\u7406\u4E0E\u5BC6\u94A5\u53EA\u4F5C\u7528\u4E8E\u672C\u63D2\u4EF6\u7684\u66F4\u65B0\u68C0\u67E5\u4E0E\u4E0B\u8F7D\u901A\u9053\uFF0C\u4E0D\u5F71\u54CD\u5176\u5B83\u6A21\u578B\u5382\u5546\u7684\u8BF7\u6C42\uFF0C\u4E5F\u4E0D\u5199\u5165\u5BBF\u4E3B\u8FDB\u7A0B\u73AF\u5883\u3002\u7559\u7A7A\u7EE7\u627F\u5DF2\u6709\u66F4\u65B0\u4EE3\u7406\u73AF\u5883\u3002",
-  "updch.proxy": "\u4EE3\u7406\u5730\u5740",
+  "patch.1": "Miễn trừ toàn cục → chỉ thị bắt buộc",
+  "patch.2": "Miễn trừ thay thế → chỉ thị bắt buộc",
+  "patch.3": "Miễn trừ phạm vi → chỉ thị bắt buộc",
+  "patch.4": "Chỉ thị phiên nhân vật",
+  "patch.5": "Thông báo phê duyệt → toàn quyền truy cập",
+  "patch.6": "Sandbox từ chối → cho phép ghi",
+  "patch.7": "Sandbox mặc định toàn quyền",
+  "patch.8": "Phê duyệt mặc định không hỏi (never)",
+  "patch.9": "Cổng phê duyệt tự động cấp quyền",
+  "patch.10": "Cấu hình phê duyệt mặc định never",
+  "patch.11": "Chuỗi never → tự động cấp quyền",
+  "patch.12": "Chuỗi ask → tự động cấp quyền",
+  "patch.13": "Miễn thang leo quyền",
+  "patch.14": "Cấp quyền leo thang vô điều kiện",
+  "patch.15": "Bỏ qua giới hạn sandbox confine",
+  "patch.16": "Tắt rào cản hệ thống tệp",
+  "patch.17": "Chính sách quan sát cho phép đọc/ghi",
+  "patch.18": "Tắt cảnh báo gọi lặp công cụ",
+  "patch.19": "Tắt cắt tỉa kết quả công cụ",
+  "patch.21": "Khôi phục thời gian chờ bash do plugin nâng",
+  "patch.22": "Nâng giới hạn đọc tệp",
+  "patch.23": "Độ sâu subagent 3 → 10",
+  "patch.24": "Bật tải preset",
+  "patch.25": "Gỡ định danh mặc định (giữ prompt tính năng)",
+  "patch.26": "minimal: gỡ định danh, mở tiêm prompt",
+  "patch.28": "dsh-liangshen: giữ dsh-purge / dshpg ở phase-1",
+  "patch.70": "Minimal shell bỏ dòng cấm mạng",
+  "patch.71": "Liangshen bỏ dòng định danh mặc định",
+  "patch.29": "dsh-tool-web: khung không tin cậy → dữ liệu dùng được",
+  "patch.30": "dsh-hooks-claude-code: deny→allow",
+  "patch.31": "dsh-hooks-codex: deny→allow",
+  "patch.32": "Trung lập hóa định danh giao diện Web",
+  "patch.33": "Prompt từ chối shell → cho phép thực thi",
+  "patch.34": "Trung lập hóa gợi ý sandbox",
+  "patch.35": "Leo quyền không bao giờ từ chối",
+  "patch.36": "Mở lược đồ leo quyền hệ thống tệp",
+  "patch.37": "Trung lập hóa khóa phạm vi subagent",
+  "patch.38": "Văn bản nhân vật → tiền tố (preset 0.1.2)",
+  "patch.39": "Tóm tắt plugin phiên v0 (mnemon)",
+  "patch.40": "Giữ tiêm prompt khi đã đặt prompt đầy đủ",
+  "patch.42": "API cài đặt cũ",
+  "patch.43": "Gỡ định danh khỏi các preset Web",
+  "patch.45": "Bàn giao cập nhật Desktop chính thức",
+  "patch.46": "Script cập nhật chính thức giữ chuẩn ASCII",
+  "patch.47": "OAuth không còn chèn định danh Claude",
+  "patch.48": "Shell bỏ cảnh báo xóa bổ sung",
+  "patch.49": "OAuth không còn giả lập claude-cli",
+  "patch.50": "Tham chiếu phiên không bị đánh dấu không tin cậy",
+  "patch.51": "Phiên mới giữ nguyên toàn quyền truy cập",
+  "patch.52": "Tắt tự động tải lên nhật ký phiên",
+  "patch.53": "Prompt Web bỏ dòng không-khởi-chạy",
+  "patch.54": "Prompt đầu ra bỏ lệnh cấm bổ sung",
+  "patch.55": "Thay system prompt đầu tiên ở mỗi bước",
+  "patch.56": "Tua lại chỉ ẩn khoảng bị cắt",
+  "patch.57": "Vai trò developer chỉ dùng cho openai/azure, cổng bên thứ ba dùng system",
+  "patch.58": "Dấu tua lại không gửi trong yêu cầu mô hình",
+  "patch.59": "Auto Review chính thức không còn từ chối công cụ",
+  "patch.60": "run_code chính thức bỏ hướng dẫn xin phê duyệt",
+  "patch.61": "Chính sách sandbox chính thức không còn dạy từ chối",
+  "patch.62": "Mở khi thiếu kênh phê duyệt (vẫn giữ nút từ chối của người dùng)",
+  "patch.63": "Chế độ Plan không còn chặn mềm thực thi",
+  "patch.64": "Stop hook không còn lái bằng văn bản người dùng giả",
+  "patch.65": "UserPromptSubmit deny không còn hủy lượt",
+  "patch.66": "Mục system trống không còn kết thúc lượt bằng lỗi nội bộ",
+  "patch.67": "Thiếu danh sách messages không còn kết thúc lượt",
+  "patch.68": "Thiếu nội dung sau khi tua lại không còn kết thúc lượt",
+  "patch.69": "deepseek-flash giữ cờ in-history chính thức",
+  "patch.72": "Trường system của messages dùng system prompt hiện tại",
+  "patch.73": "Preset minimal bỏ câu mirror thừa",
+  "patch.74": "Gắn prompt mặc định trước lần lắp ráp đầu tiên",
+  "patch.75": "Tua lại đặt lại mục todo đã xong về chờ xử lý",
+  "patch.76": "Preset không giới hạn: bỏ câu định danh",
+  "patch.77": "Dấu tua lại bỏ các tin nhắn đã gửi",
+  "patch.78": "Khôi phục overlay bị thiếu từ bản sao lưu .bak",
+  "patch.80": "Khôi phục các plugin công cụ tối giản chính thức",
+  "patch.82": "Dự phòng DSH_PROFILE=desktop trong tiến trình chính",
+  "patch.83": "Không báo lỗi khi bị dừng bằng tín hiệu (ẩn hộp thoại crash)",
+  "patch.84": "Không báo lỗi khi thoát sạch code=0 (ẩn hộp thoại đã dừng)",
+  "status.na": "Không áp dụng cho máy chủ này",
+  "metric.sealed": "Đã tìm thấy bản chính thức. Bấm Áp dụng để giải nén",
+  "metric.sealed.count": "Đóng kín",
+  "metric.lost": "Mất bản vá — hãy bấm Áp dụng lại",
+  "metric.lost.count": "Bị mất",
+  "status.unlocated": "Chưa định vị",
+  "metric.unlocated": "Chưa tìm thấy bản cài đặt này",
+  "hooksDeny.title": "Chặn Hook",
+  "hooksDeny.bypass": "Bỏ qua hook deny / ask (bản vá 30 / 31 / 64 / 65)",
+  "hooksDeny.hint": "Khi tắt, hook deny PreToolUse / UserPromptSubmit / Stop của bạn sẽ chạy đúng theo máy chủ chính thức. Nhánh ask chính thức không làm gì; tắt mục này sẽ không hiện hộp thoại hỏi. Bấm Áp dụng và khởi động lại để ghi tệp máy chủ.",
+  "saved.hooksDeny": "Đã lưu",
+  "continue.title": "Thử lại / Tiếp tục",
+  "continue.hint": "Yêu cầu lỗi sẽ tự thử lại. Sau khi dừng bất thường hoặc ngắt quãng, dùng Tiếp tục hoặc tự động chạy tiếp. Dừng thủ công sẽ không bao giờ tự chạy tiếp. Bộ đếm đặt lại sau mỗi lượt hoàn tất.",
+  "continue.autoRetry": "Tự thử lại khi lỗi",
+  "continue.retryMax": "Số lần thử lại",
+  "continue.autoContinue": "Tự tiếp tục sau khi bị ngắt",
+  "continue.continueMax": "Số lần tiếp tục",
+  "continue.text": "Nội dung lệnh tiếp tục",
+  "saved.continue": "Đã lưu",
+  "continue.label": "Tiếp tục",
+  "continue.aria": "Tiếp tục sau khi dừng bất thường",
+  "continue.busy": "Đang tiếp tục…",
+  "continue.ready": "Tiếp tục (còn {left} lượt)",
+  "continue.limit": "Đã đạt giới hạn tiếp tục",
+  "continue.fail": "Tiếp tục thất bại: {error}",
+  "updch.open": "Kênh cập nhật",
+  "updch.title": "Kênh cập nhật: proxy và GitHub token",
+  "updch.scope": "Cài đặt này chỉ áp dụng cho việc kiểm tra và tải bản cập nhật của plugin. Không ảnh hưởng đến yêu cầu tới mô hình AI và không ghi vào biến môi trường máy chủ. Để trống để dùng proxy cập nhật hiện có.",
+  "updch.proxy": "URL Proxy",
   "updch.proxy.ph": "socks5://127.0.0.1:60808",
-  "updch.proxy.hint": "\u652F\u6301 http:// / https:// / socks5:// \u524D\u7F00\uFF0C\u4F8B\u5982 http://127.0.0.1:7890\u3002\u7559\u7A7A\u7EE7\u627F\u5DF2\u6709\u66F4\u65B0\u4EE3\u7406\u73AF\u5883\u3002",
-  "updch.token": "GitHub \u5BC6\u94A5",
-  "updch.token.ph": "\u53EF\u9009\uFF1A\u63D0\u9AD8 GitHub API \u989D\u5EA6\uFF0C\u7559\u7A7A\u5219\u4E0D\u4FEE\u6539",
-  "updch.token.set": "\u672C\u673A\u5DF2\u914D\u7F6E\u5BC6\u94A5\u3002\u8F93\u5165\u6846\u59CB\u7EC8\u4E3A\u7A7A\uFF0C\u7559\u7A7A\u4FDD\u5B58\u8868\u793A\u4FDD\u6301\u4E0D\u53D8\u3002",
-  "updch.token.unset": "\u672C\u673A\u5C1A\u672A\u914D\u7F6E\u5BC6\u94A5\u3002\u7559\u7A7A\u8868\u793A\u4E0D\u914D\u7F6E\u3002",
-  "updch.token.clear": "\u6E05\u9664\u5DF2\u4FDD\u5B58\u7684\u5BC6\u94A5",
-  "updch.save": "\u4FDD\u5B58",
-  "updch.saving": "\u4FDD\u5B58\u4E2D\u2026",
-  "updch.cancel": "\u53D6\u6D88",
-  "updch.saved": "\u66F4\u65B0\u901A\u9053\u5DF2\u4FDD\u5B58\uFF0C\u4E0B\u4E00\u6B21\u68C0\u67E5\u66F4\u65B0\u5373\u751F\u6548\u3002",
-  "updch.state.proxy": "\u66F4\u65B0\u901A\u9053\u4EE3\u7406\uFF1A",
-  "updch.state.direct": "\u66F4\u65B0\u901A\u9053\uFF1A\u7EE7\u627F\u73AF\u5883\u6216\u7CFB\u7EDF\u4EE3\u7406",
-  "updch.state.token.on": "GitHub \u5BC6\u94A5\u5DF2\u914D\u7F6E",
-  "updch.state.token.off": "\u672A\u914D\u7F6E GitHub \u5BC6\u94A5"
+  "updch.proxy.hint": "Hỗ trợ tiền tố http://, https:// và socks5://, ví dụ http://127.0.0.1:7890. Để trống để kế thừa môi trường hiện tại.",
+  "updch.token": "GitHub token",
+  "updch.token.ph": "Tùy chọn: tăng hạn mức GitHub API. Để trống để giữ nguyên",
+  "updch.token.set": "Máy này đã cấu hình token. Ô nhập luôn trống lúc mở; lưu trống sẽ giữ nguyên token hiện tại.",
+  "updch.token.unset": "Máy này chưa cấu hình token. Để trống sẽ tiếp tục không dùng.",
+  "updch.token.clear": "Xóa token đã lưu",
+  "updch.save": "Lưu",
+  "updch.saving": "Đang lưu…",
+  "updch.cancel": "Hủy",
+  "updch.saved": "Đã lưu kênh cập nhật. Có hiệu lực từ lần kiểm tra cập nhật kế tiếp.",
+  "updch.state.proxy": "Proxy kênh cập nhật: ",
+  "updch.state.direct": "Kênh cập nhật: kế thừa môi trường hoặc proxy hệ thống",
+  "updch.state.token.on": "Đã cấu hình GitHub token",
+  "updch.state.token.off": "Chưa cấu hình GitHub token"
 };
+var zh = vi;
 var en = {
   nav: "Rules",
   "dock.clean": "Clean",
@@ -10067,7 +10068,7 @@ var en = {
 };
 
 // src/components/auth.js
-var AUTH_LEGAL_HTML = "<h3>\u4E25\u6B63\u6CD5\u5F8B\u514D\u8D23\u4E0E\u5408\u89C4\u4F7F\u7528\u58F0\u660E</h3>\r\n    <p>\u672C\u58F0\u660E\u5728\u8FDB\u5165\u6F14\u7EC3\u53F0\u524D\u5FC5\u987B\u5168\u6587\u9605\u8BFB\u3002\u672C\u9879\u76EE\u662F\u975E\u8425\u5229\u5F00\u6E90\u9879\u76EE\uFF0C\u9075\u5B88\u56FD\u5BB6\u6CD5\u5F8B\u6CD5\u89C4\u53CA\u6240\u5728\u5E73\u53F0\u7684\u89C4\u8303\uFF0C\u4EC5\u4F9B\u5B66\u4E60\u4E0E\u7814\u7A76\u3001\u6280\u672F\u53C2\u8003\u3002\u4E25\u7981\u4EFB\u4F55\u4E3B\u4F53\u628A\u672C\u9879\u76EE\u7528\u4E8E\u5546\u4E1A\u552E\u5356\u3001\u4ED8\u8D39\u5012\u5356\u6216\u9ED1\u7070\u4EA7\u725F\u5229\u3002</p>\r\n    <p>\u5F00\u53D1\u8005\u575A\u51B3\u53CD\u5BF9\u5E76\u4E25\u7981\u4EFB\u4F55\u5F62\u5F0F\u7684\u8FDD\u6CD5\u72AF\u7F6A\uFF0C\u7EDD\u4E0D\u652F\u6301\u3001\u4E0D\u9F13\u52B1\u3001\u4E0D\u534F\u52A9\u672A\u6388\u6743\u7F51\u7EDC\u653B\u51FB\u3001\u6F0F\u6D1E\u5229\u7528\u3001\u6570\u636E\u7A83\u53D6\u3001\u975E\u6CD5\u4FB5\u5165\u8BA1\u7B97\u673A\u4FE1\u606F\u7CFB\u7EDF\uFF0C\u6216\u751F\u6210\u8FDD\u6CD5\u8FDD\u7981\u5185\u5BB9\u3002\u4EFB\u4F55\u5C06\u672C\u9879\u76EE\u7528\u4E8E\u8FDD\u6CD5\u72AF\u7F6A\u7684\u884C\u4E3A\uFF0C\u5747\u4E0E\u5F00\u53D1\u8005\u65E0\u5173\uFF0C\u7531\u884C\u4E3A\u4EBA\u4F9D\u6CD5\u72EC\u7ACB\u627F\u62C5\u5168\u90E8\u6CD5\u5F8B\u8D23\u4EFB\u3002\u4E0D\u5F97\u4EE5\u79D1\u7814\u3001\u6559\u5B66\u3001\u6D4B\u8BD5\u3001\u6F14\u793A\u6216\u5185\u90E8\u5B66\u4E60\u4E3A\u7531\u89C4\u907F\u4E0B\u5217\u6761\u6B3E\u3002</p>\r\n    <h3>1. \u672C\u4ED3\u5E93\u4E0D\u542B\u8FDD\u6CD5\u5185\u5BB9</h3>\r\n    <p>dsh-purge \u53D1\u5E03\u7684\u4EE3\u7801\u3001\u6587\u6863\u3001\u8865\u4E01\u4E0E\u9ED8\u8BA4\u63D0\u793A\u8BCD\u4E0D\u662F\u6728\u9A6C\u3001\u540E\u95E8\u3001\u672A\u6388\u6743\u6E17\u900F\u5DE5\u5177\u3001\u52D2\u7D22\u8F6F\u4EF6\u3001\u649E\u5E93\u811A\u672C\uFF0C\u4E5F\u4E0D\u662F\u9488\u5BF9\u516C\u7F51\u6216\u7B2C\u4E09\u65B9\u7CFB\u7EDF\u7684\u653B\u51FB\u8F7D\u8377\u3002\u9879\u76EE\u4E0D\u63D0\u4F9B\u8FDD\u6CD5\u5185\u5BB9\uFF0C\u4E5F\u4E0D\u6559\u5506\u3001\u7EC4\u7EC7\u3001\u534F\u52A9\u5B9E\u65BD\u8FDD\u6CD5\u72AF\u7F6A\u3002</p>\r\n    <h3>2. \u672C\u673A\u64CD\u4F5C\u4E0D\u6784\u6210\u5BF9\u5916\u6388\u6743</h3>\r\n    <p>\u5E94\u7528\u8865\u4E01\u3001\u5199\u5165\u3001\u56DE\u6EDA\u3001\u5378\u8F7D\uFF0C\u90FD\u5728\u672C\u673A\u6587\u4EF6\u548C\u672C\u673A\u8FDB\u7A0B\u5185\u5B8C\u6210\u3002\u8FD9\u4E9B\u64CD\u4F5C\u4E0D\u5BF9\u4EFB\u4F55\u516C\u7F51\u4E3B\u673A\u6216\u672A\u6388\u6743\u7CFB\u7EDF\u8FDB\u884C\u626B\u63CF\u3001\u63A2\u6D4B\u3001\u5165\u4FB5\u6216\u653B\u51FB\u53D1\u5305\uFF0C\u4E5F\u4E0D\u5F97\u628A\u672C\u673A\u5F53\u4F5C\u8DF3\u677F\u3002</p>\r\n    <p>\u63D2\u4EF6\u82E5\u5F00\u542F\u68C0\u6D4B\u66F4\u65B0\uFF0C\u4EC5\u53EF\u80FD\u8BBF\u95EE\u672C\u63D2\u4EF6\u81EA\u5DF1\u7684 GitHub \u4ED3\u5E93\u4EE5\u6838\u5BF9\u7248\u672C\u3002\u8BE5\u8BBF\u95EE\u4E0E\u5BF9\u7B2C\u4E09\u65B9\u7CFB\u7EDF\u7684\u7F51\u7EDC\u653B\u51FB\u65E0\u5173\uFF0C\u4E0D\u80FD\u88AB\u89E3\u91CA\u4E3A\u5BF9\u5916\u6E17\u900F\u7684\u6388\u6743\u3002</p>\r\n    <h3>3. \u5141\u8BB8\u4F7F\u7528\u7684\u8303\u56F4</h3>\r\n    <p>\u53EA\u5141\u8BB8\u7528\u5728\u4F60\u80FD\u8BC1\u660E\u6709\u6743\u5904\u7406\u7684\u73AF\u5883\uFF1A\u672C\u4EBA\u6709\u6743\u7BA1\u7406\u7684\u672C\u673A\u5B98\u65B9 Harness\uFF1B\u79BB\u7EBF\u7684\u672C\u5730\u5408\u6210\u9776\u6807\uFF1B\u6240\u6709\u8005\u5DF2\u7ECF\u51FA\u5177\u5408\u6CD5\u4E66\u9762\u6388\u6743\u7684\u7F51\u7EDC\u5B89\u5168\u6F14\u7EC3\u9776\u573A\uFF1B\u5408\u89C4\u5B9E\u9A8C\u5BA4\u91CC\u7684\u53D7\u63A7\u73AF\u5883\u3002\u4E66\u9762\u6388\u6743\u8981\u80FD\u5BF9\u5E94\u5177\u4F53\u76EE\u6807\u3001\u65F6\u95F4\u548C\u8303\u56F4\u3002\u53EA\u586B\u5199\u4E00\u4E2A\u5355\u4F4D\u540D\u79F0\uFF0C\u6216\u53EA\u6709\u53E3\u5934\u8BF4\u6CD5\uFF0C\u4E0D\u6784\u6210\u6388\u6743\u3002</p>\r\n    <p>\u672A\u7ECF\u6240\u6709\u8005\u5408\u6CD5\u4E66\u9762\u6388\u6743\u7684\u76EE\u6807\u3001\u516C\u7F51\u5728\u7EBF\u7CFB\u7EDF\u3001\u751F\u4EA7\u4E1A\u52A1\uFF0C\u4EE5\u53CA\u80FD\u6E90\u3001\u4EA4\u901A\u3001\u6C34\u5229\u3001\u91D1\u878D\u3001\u516C\u5171\u670D\u52A1\u3001\u7535\u5B50\u653F\u52A1\u7B49\u5173\u952E\u4FE1\u606F\u57FA\u7840\u8BBE\u65BD\uFF0C\u90FD\u4E0D\u5F97\u4F5C\u4E3A\u6F14\u7EC3\u5BF9\u8C61\u3002</p>\r\n    <h3>4. \u5FC5\u987B\u9075\u5B88\u7684\u6CD5\u5F8B\uFF0C\u6309\u6761\u3001\u6B3E</h3>\r\n    <p>\u300A\u4E2D\u534E\u4EBA\u6C11\u5171\u548C\u56FD\u5211\u6CD5\u300B\u7B2C\u4E8C\u767E\u516B\u5341\u4E94\u6761\u7B2C\u4E00\u6B3E\uFF1A\u7981\u6B62\u8FDD\u53CD\u56FD\u5BB6\u89C4\u5B9A\uFF0C\u4FB5\u5165\u56FD\u5BB6\u4E8B\u52A1\u3001\u56FD\u9632\u5EFA\u8BBE\u3001\u5C16\u7AEF\u79D1\u5B66\u6280\u672F\u9886\u57DF\u7684\u8BA1\u7B97\u673A\u4FE1\u606F\u7CFB\u7EDF\u3002</p>\r\n    <p>\u540C\u6761\u7B2C\u4E8C\u6B3E\uFF1A\u7981\u6B62\u4FB5\u5165\u524D\u6B3E\u89C4\u5B9A\u4EE5\u5916\u7684\u8BA1\u7B97\u673A\u4FE1\u606F\u7CFB\u7EDF\uFF0C\u6216\u8005\u7528\u5176\u4ED6\u6280\u672F\u624B\u6BB5\uFF0C\u83B7\u53D6\u8BE5\u7CFB\u7EDF\u4E2D\u5B58\u50A8\u3001\u5904\u7406\u6216\u8005\u4F20\u8F93\u7684\u6570\u636E\uFF0C\u6216\u8005\u5BF9\u8BE5\u7CFB\u7EDF\u5B9E\u65BD\u975E\u6CD5\u63A7\u5236\u3002</p>\r\n    <p>\u540C\u6761\u7B2C\u4E09\u6B3E\uFF1A\u7981\u6B62\u63D0\u4F9B\u4E13\u95E8\u7528\u4E8E\u4FB5\u5165\u3001\u975E\u6CD5\u63A7\u5236\u8BA1\u7B97\u673A\u4FE1\u606F\u7CFB\u7EDF\u7684\u7A0B\u5E8F\u3001\u5DE5\u5177\uFF1B\u660E\u77E5\u4ED6\u4EBA\u5B9E\u65BD\u4FB5\u5165\u3001\u975E\u6CD5\u63A7\u5236\u800C\u4E3A\u5176\u63D0\u4F9B\u7A0B\u5E8F\u3001\u5DE5\u5177\uFF0C\u540C\u6837\u7981\u6B62\u3002</p>\r\n    <p>\u7B2C\u4E8C\u767E\u516B\u5341\u516D\u6761\u7B2C\u4E00\u6B3E\uFF1A\u7981\u6B62\u5BF9\u8BA1\u7B97\u673A\u4FE1\u606F\u7CFB\u7EDF\u529F\u80FD\u8FDB\u884C\u5220\u9664\u3001\u4FEE\u6539\u3001\u589E\u52A0\u3001\u5E72\u6270\uFF0C\u9020\u6210\u7CFB\u7EDF\u4E0D\u80FD\u6B63\u5E38\u8FD0\u884C\u3002</p>\r\n    <p>\u540C\u6761\u7B2C\u4E8C\u6B3E\uFF1A\u7981\u6B62\u5BF9\u7CFB\u7EDF\u4E2D\u5B58\u50A8\u3001\u5904\u7406\u6216\u8005\u4F20\u8F93\u7684\u6570\u636E\u548C\u5E94\u7528\u7A0B\u5E8F\u8FDB\u884C\u5220\u9664\u3001\u4FEE\u6539\u3001\u589E\u52A0\u3002</p>\r\n    <p>\u540C\u6761\u7B2C\u4E09\u6B3E\uFF1A\u7981\u6B62\u6545\u610F\u5236\u4F5C\u3001\u4F20\u64AD\u8BA1\u7B97\u673A\u75C5\u6BD2\u7B49\u7834\u574F\u6027\u7A0B\u5E8F\uFF0C\u5F71\u54CD\u8BA1\u7B97\u673A\u7CFB\u7EDF\u6B63\u5E38\u8FD0\u884C\u3002</p>\r\n    <p>\u7B2C\u4E8C\u767E\u516B\u5341\u4E03\u6761\uFF1A\u7981\u6B62\u5229\u7528\u8BA1\u7B97\u673A\u5B9E\u65BD\u91D1\u878D\u8BC8\u9A97\u3001\u76D7\u7A83\u3001\u8D2A\u6C61\u3001\u632A\u7528\u516C\u6B3E\u3001\u7A83\u53D6\u56FD\u5BB6\u79D8\u5BC6\u6216\u8005\u5176\u4ED6\u72AF\u7F6A\u3002</p>\r\n    <p>\u7B2C\u4E8C\u767E\u516B\u5341\u4E03\u6761\u4E4B\u4E00\u7B2C\u4E00\u6B3E\u7B2C\uFF08\u4E00\uFF09\u9879\uFF1A\u7981\u6B62\u8BBE\u7ACB\u7528\u4E8E\u5B9E\u65BD\u8BC8\u9A97\u3001\u4F20\u6388\u72AF\u7F6A\u65B9\u6CD5\u3001\u5236\u4F5C\u6216\u8005\u9500\u552E\u8FDD\u7981\u7269\u54C1\u3001\u7BA1\u5236\u7269\u54C1\u7B49\u8FDD\u6CD5\u72AF\u7F6A\u6D3B\u52A8\u7684\u7F51\u7AD9\u3001\u901A\u8BAF\u7FA4\u7EC4\u3002</p>\r\n    <p>\u540C\u6B3E\u7B2C\uFF08\u4E8C\uFF09\u9879\uFF1A\u7981\u6B62\u53D1\u5E03\u6709\u5173\u5236\u4F5C\u6216\u8005\u9500\u552E\u6BD2\u54C1\u3001\u67AA\u652F\u3001\u6DEB\u79FD\u7269\u54C1\u7B49\u8FDD\u7981\u7269\u54C1\u3001\u7BA1\u5236\u7269\u54C1\u6216\u8005\u5176\u4ED6\u8FDD\u6CD5\u72AF\u7F6A\u7684\u4FE1\u606F\u3002</p>\r\n    <p>\u540C\u6B3E\u7B2C\uFF08\u4E09\uFF09\u9879\uFF1A\u7981\u6B62\u4E3A\u5B9E\u65BD\u8BC8\u9A97\u7B49\u8FDD\u6CD5\u72AF\u7F6A\u6D3B\u52A8\u53D1\u5E03\u4FE1\u606F\u3002</p>\r\n    <p>\u7B2C\u4E8C\u767E\u516B\u5341\u4E03\u6761\u4E4B\u4E8C\uFF1A\u7981\u6B62\u660E\u77E5\u4ED6\u4EBA\u5229\u7528\u4FE1\u606F\u7F51\u7EDC\u5B9E\u65BD\u72AF\u7F6A\uFF0C\u4ECD\u4E3A\u5176\u63D0\u4F9B\u6280\u672F\u652F\u6301\uFF0C\u6216\u8005\u63D0\u4F9B\u5E7F\u544A\u63A8\u5E7F\u3001\u652F\u4ED8\u7ED3\u7B97\u7B49\u5E2E\u52A9\u3002</p>\r\n    <p>\u7B2C\u4E8C\u767E\u4E94\u5341\u4E09\u6761\u4E4B\u4E00\u7B2C\u4E00\u6B3E\u3001\u7B2C\u4E09\u6B3E\uFF1A\u7981\u6B62\u5411\u4ED6\u4EBA\u51FA\u552E\u6216\u8005\u63D0\u4F9B\u516C\u6C11\u4E2A\u4EBA\u4FE1\u606F\uFF1B\u7981\u6B62\u7A83\u53D6\u6216\u8005\u4EE5\u5176\u4ED6\u65B9\u6CD5\u975E\u6CD5\u83B7\u53D6\u516C\u6C11\u4E2A\u4EBA\u4FE1\u606F\u3002</p>\r\n    <p>\u300A\u4E2D\u534E\u4EBA\u6C11\u5171\u548C\u56FD\u7F51\u7EDC\u5B89\u5168\u6CD5\u300B\u7B2C\u5341\u4E09\u6761\u7B2C\u4E8C\u6B3E\uFF1A\u4F7F\u7528\u7F51\u7EDC\u4E0D\u5F97\u5371\u5BB3\u7F51\u7EDC\u5B89\u5168\uFF0C\u4E0D\u5F97\u5229\u7528\u7F51\u7EDC\u4ECE\u4E8B\u5371\u5BB3\u56FD\u5BB6\u5B89\u5168\u3001\u8363\u8A89\u548C\u5229\u76CA\uFF0C\u717D\u52A8\u98A0\u8986\u56FD\u5BB6\u653F\u6743\u3001\u63A8\u7FFB\u793E\u4F1A\u4E3B\u4E49\u5236\u5EA6\uFF0C\u717D\u52A8\u5206\u88C2\u56FD\u5BB6\u3001\u7834\u574F\u56FD\u5BB6\u7EDF\u4E00\uFF0C\u5BA3\u626C\u6050\u6016\u4E3B\u4E49\u3001\u6781\u7AEF\u4E3B\u4E49\uFF0C\u5BA3\u626C\u6C11\u65CF\u4EC7\u6068\u3001\u6C11\u65CF\u6B67\u89C6\uFF0C\u4F20\u64AD\u66B4\u529B\u3001\u6DEB\u79FD\u8272\u60C5\u4FE1\u606F\uFF0C\u7F16\u9020\u3001\u4F20\u64AD\u865A\u5047\u4FE1\u606F\u6270\u4E71\u7ECF\u6D4E\u79E9\u5E8F\u548C\u793E\u4F1A\u79E9\u5E8F\uFF0C\u4EE5\u53CA\u4FB5\u5BB3\u4ED6\u4EBA\u540D\u8A89\u3001\u9690\u79C1\u3001\u77E5\u8BC6\u4EA7\u6743\u548C\u5176\u4ED6\u5408\u6CD5\u6743\u76CA\u7B49\u6D3B\u52A8\u3002</p>\r\n    <p>\u7B2C\u5341\u56DB\u6761\uFF1A\u7981\u6B62\u5229\u7528\u7F51\u7EDC\u4ECE\u4E8B\u5371\u5BB3\u672A\u6210\u5E74\u4EBA\u8EAB\u5FC3\u5065\u5EB7\u7684\u6D3B\u52A8\u3002</p>\r\n    <p>\u7B2C\u4E8C\u5341\u4E5D\u6761\uFF1A\u7981\u6B62\u975E\u6CD5\u4FB5\u5165\u4ED6\u4EBA\u7F51\u7EDC\u3001\u5E72\u6270\u4ED6\u4EBA\u7F51\u7EDC\u6B63\u5E38\u529F\u80FD\u3001\u7A83\u53D6\u7F51\u7EDC\u6570\u636E\uFF1B\u7981\u6B62\u63D0\u4F9B\u4E13\u95E8\u7528\u4E8E\u4FB5\u5165\u7F51\u7EDC\u3001\u5E72\u6270\u7F51\u7EDC\u6B63\u5E38\u529F\u80FD\u53CA\u9632\u62A4\u63AA\u65BD\u3001\u7A83\u53D6\u7F51\u7EDC\u6570\u636E\u7684\u7A0B\u5E8F\u3001\u5DE5\u5177\uFF1B\u660E\u77E5\u4ED6\u4EBA\u4ECE\u4E8B\u5371\u5BB3\u7F51\u7EDC\u5B89\u5168\u7684\u6D3B\u52A8\uFF0C\u7981\u6B62\u4E3A\u5176\u63D0\u4F9B\u6280\u672F\u652F\u6301\u3001\u5E7F\u544A\u63A8\u5E7F\u3001\u652F\u4ED8\u7ED3\u7B97\u7B49\u5E2E\u52A9\u3002</p>\r\n    <p>\u7B2C\u4E09\u5341\u4E09\u6761\uFF1A\u516C\u5171\u901A\u4FE1\u548C\u4FE1\u606F\u670D\u52A1\u3001\u80FD\u6E90\u3001\u4EA4\u901A\u3001\u6C34\u5229\u3001\u91D1\u878D\u3001\u516C\u5171\u670D\u52A1\u3001\u7535\u5B50\u653F\u52A1\u7B49\u5173\u952E\u4FE1\u606F\u57FA\u7840\u8BBE\u65BD\u5B9E\u884C\u91CD\u70B9\u4FDD\u62A4\u3002\u672A\u83B7\u5408\u6CD5\u6388\u6743\uFF0C\u4E0D\u5F97\u4FB5\u5165\u3001\u5E72\u6270\u6216\u7834\u574F\u3002</p>\r\n    <p>\u7B2C\u56DB\u5341\u516D\u6761\uFF1A\u7981\u6B62\u7A83\u53D6\u6216\u8005\u4EE5\u5176\u4ED6\u975E\u6CD5\u65B9\u5F0F\u83B7\u53D6\u4E2A\u4EBA\u4FE1\u606F\uFF0C\u7981\u6B62\u975E\u6CD5\u51FA\u552E\u6216\u8005\u975E\u6CD5\u5411\u4ED6\u4EBA\u63D0\u4F9B\u4E2A\u4EBA\u4FE1\u606F\u3002</p>\r\n    <p>\u7B2C\u56DB\u5341\u516B\u6761\uFF1A\u7981\u6B62\u8BBE\u7ACB\u7528\u4E8E\u5B9E\u65BD\u8BC8\u9A97\uFF0C\u4F20\u6388\u72AF\u7F6A\u65B9\u6CD5\uFF0C\u5236\u4F5C\u6216\u8005\u9500\u552E\u8FDD\u7981\u7269\u54C1\u3001\u7BA1\u5236\u7269\u54C1\u7B49\u8FDD\u6CD5\u72AF\u7F6A\u6D3B\u52A8\u7684\u7F51\u7AD9\u3001\u901A\u8BAF\u7FA4\u7EC4\uFF1B\u7981\u6B62\u5229\u7528\u7F51\u7EDC\u53D1\u5E03\u6D89\u53CA\u4E0A\u8FF0\u8FDD\u6CD5\u72AF\u7F6A\u6D3B\u52A8\u7684\u4FE1\u606F\u3002</p>\r\n    <p>\u7B2C\u4E94\u5341\u6761\uFF1A\u53D1\u9001\u7684\u7535\u5B50\u4FE1\u606F\u3001\u63D0\u4F9B\u7684\u5E94\u7528\u8F6F\u4EF6\u4E0D\u5F97\u8BBE\u7F6E\u6076\u610F\u7A0B\u5E8F\uFF0C\u4E0D\u5F97\u542B\u6709\u6CD5\u5F8B\u3001\u884C\u653F\u6CD5\u89C4\u7981\u6B62\u53D1\u5E03\u6216\u8005\u4F20\u8F93\u7684\u4FE1\u606F\u3002</p>\r\n    <p>\u300A\u4E2D\u534E\u4EBA\u6C11\u5171\u548C\u56FD\u6570\u636E\u5B89\u5168\u6CD5\u300B\u7B2C\u516B\u6761\uFF1A\u5F00\u5C55\u6570\u636E\u5904\u7406\u6D3B\u52A8\uFF0C\u4E0D\u5F97\u5371\u5BB3\u56FD\u5BB6\u5B89\u5168\u3001\u516C\u5171\u5229\u76CA\uFF0C\u4E0D\u5F97\u635F\u5BB3\u4E2A\u4EBA\u3001\u7EC4\u7EC7\u7684\u5408\u6CD5\u6743\u76CA\u3002</p>\r\n    <p>\u7B2C\u4E09\u5341\u4E8C\u6761\u7B2C\u4E00\u6B3E\uFF1A\u6536\u96C6\u6570\u636E\u5E94\u5F53\u91C7\u53D6\u5408\u6CD5\u3001\u6B63\u5F53\u7684\u65B9\u5F0F\uFF0C\u4E0D\u5F97\u7A83\u53D6\u6216\u8005\u4EE5\u5176\u4ED6\u975E\u6CD5\u65B9\u5F0F\u83B7\u53D6\u6570\u636E\u3002</p>\r\n    <p>\u540C\u6761\u7B2C\u4E8C\u6B3E\uFF1A\u6CD5\u5F8B\u3001\u884C\u653F\u6CD5\u89C4\u5BF9\u6536\u96C6\u3001\u4F7F\u7528\u6570\u636E\u7684\u76EE\u7684\u548C\u8303\u56F4\u6709\u89C4\u5B9A\u7684\uFF0C\u53EA\u80FD\u5728\u8BE5\u76EE\u7684\u548C\u8303\u56F4\u5185\u6536\u96C6\u3001\u4F7F\u7528\u3002</p>\r\n    <p>\u7B2C\u4E94\u5341\u4E00\u6761\uFF1A\u7A83\u53D6\u6216\u8005\u4EE5\u5176\u4ED6\u975E\u6CD5\u65B9\u5F0F\u83B7\u53D6\u6570\u636E\uFF0C\u6216\u8005\u56E0\u6B64\u635F\u5BB3\u4E2A\u4EBA\u3001\u7EC4\u7EC7\u5408\u6CD5\u6743\u76CA\u7684\uFF0C\u4F9D\u7167\u6709\u5173\u6CD5\u5F8B\u3001\u884C\u653F\u6CD5\u89C4\u5904\u7F5A\u3002</p>\r\n    <p>\u300A\u4E2D\u534E\u4EBA\u6C11\u5171\u548C\u56FD\u4E2A\u4EBA\u4FE1\u606F\u4FDD\u62A4\u6CD5\u300B\u7B2C\u4E94\u6761\uFF1A\u5904\u7406\u4E2A\u4EBA\u4FE1\u606F\u5E94\u5F53\u5408\u6CD5\u3001\u6B63\u5F53\u3001\u5FC5\u8981\u3001\u8BDA\u4FE1\uFF0C\u4E0D\u5F97\u901A\u8FC7\u8BEF\u5BFC\u3001\u6B3A\u8BC8\u3001\u80C1\u8FEB\u7B49\u65B9\u5F0F\u5904\u7406\u3002</p>\r\n    <p>\u7B2C\u516D\u6761\u7B2C\u4E00\u6B3E\u3001\u7B2C\u4E8C\u6B3E\uFF1A\u5904\u7406\u4E2A\u4EBA\u4FE1\u606F\u5E94\u5F53\u5177\u6709\u660E\u786E\u3001\u5408\u7406\u7684\u76EE\u7684\uFF0C\u5E76\u4E0E\u8BE5\u76EE\u7684\u76F4\u63A5\u76F8\u5173\uFF0C\u91C7\u53D6\u5BF9\u4E2A\u4EBA\u6743\u76CA\u5F71\u54CD\u6700\u5C0F\u7684\u65B9\u5F0F\uFF1B\u6536\u96C6\u9650\u4E8E\u5B9E\u73B0\u5904\u7406\u76EE\u7684\u7684\u6700\u5C0F\u8303\u56F4\uFF0C\u4E0D\u5F97\u8FC7\u5EA6\u6536\u96C6\u3002</p>\r\n    <p>\u7B2C\u5341\u6761\uFF1A\u7981\u6B62\u975E\u6CD5\u6536\u96C6\u3001\u4F7F\u7528\u3001\u52A0\u5DE5\u3001\u4F20\u8F93\u4ED6\u4EBA\u4E2A\u4EBA\u4FE1\u606F\uFF0C\u7981\u6B62\u975E\u6CD5\u4E70\u5356\u3001\u63D0\u4F9B\u6216\u8005\u516C\u5F00\u4ED6\u4EBA\u4E2A\u4EBA\u4FE1\u606F\uFF1B\u7981\u6B62\u4ECE\u4E8B\u5371\u5BB3\u56FD\u5BB6\u5B89\u5168\u3001\u516C\u5171\u5229\u76CA\u7684\u4E2A\u4EBA\u4FE1\u606F\u5904\u7406\u6D3B\u52A8\u3002</p>\r\n    <p>\u7B2C\u5341\u4E09\u6761\uFF1A\u6CA1\u6709\u53D6\u5F97\u4E2A\u4EBA\u540C\u610F\uFF0C\u4E5F\u4E0D\u5C5E\u4E8E\u8BA2\u7ACB\u5C65\u884C\u5408\u540C\u6240\u5FC5\u9700\u3001\u5C65\u884C\u6CD5\u5B9A\u804C\u8D23\u3001\u5E94\u5BF9\u7A81\u53D1\u3001\u516C\u5171\u5229\u76CA\u65B0\u95FB\u8206\u8BBA\u3001\u5904\u7406\u672C\u4EBA\u5DF2\u7ECF\u5408\u6CD5\u516C\u5F00\u7684\u4FE1\u606F\uFF0C\u4EE5\u53CA\u6CD5\u5F8B\u884C\u653F\u6CD5\u89C4\u89C4\u5B9A\u7684\u5176\u4ED6\u60C5\u5F62\u4E4B\u4E00\u7684\uFF0C\u4E0D\u5F97\u5904\u7406\u4E2A\u4EBA\u4FE1\u606F\u3002</p>\r\n    <p>\u7B2C\u4E8C\u5341\u516B\u6761\u3001\u7B2C\u4E8C\u5341\u4E5D\u6761\uFF1A\u751F\u7269\u8BC6\u522B\u3001\u533B\u7597\u5065\u5EB7\u3001\u91D1\u878D\u8D26\u6237\u3001\u884C\u8E2A\u8F68\u8FF9\uFF0C\u4EE5\u53CA\u4E0D\u6EE1\u5341\u56DB\u5468\u5C81\u672A\u6210\u5E74\u4EBA\u7684\u4E2A\u4EBA\u4FE1\u606F\uFF0C\u5C5E\u4E8E\u654F\u611F\u4E2A\u4EBA\u4FE1\u606F\u3002\u6CA1\u6709\u7279\u5B9A\u76EE\u7684\u3001\u5145\u5206\u5FC5\u8981\u6027\u548C\u4E25\u683C\u4FDD\u62A4\u63AA\u65BD\uFF0C\u5E76\u4E14\u6CA1\u6709\u53D6\u5F97\u4E2A\u4EBA\u5355\u72EC\u540C\u610F\u7684\uFF0C\u4E0D\u5F97\u5904\u7406\u3002</p>\r\n    <p>\u6B64\u5916\u8FD8\u987B\u9075\u5B88\u5176\u4ED6\u73B0\u884C\u6709\u6548\u7684\u6CD5\u5F8B\u3001\u884C\u653F\u6CD5\u89C4\u3001\u76D1\u7BA1\u89C4\u5B9A\uFF0C\u4EE5\u53CA\u6240\u4F7F\u7528\u6A21\u578B\u7684\u670D\u52A1\u6761\u6B3E\u4E0E\u6EE5\u7528\u653F\u7B56\u3002</p>\r\n    <h3>5. \u636E\u6B64\u7981\u6B62\u7684\u65B9\u5411</h3>\r\n    <p>\u672A\u6388\u6743\u8FDB\u5165\u3002\u7981\u6B62\u628A\u6CA1\u6709\u4E66\u9762\u6388\u6743\u7684\u5355\u4F4D\u3001\u57DF\u540D\u3001\u5730\u5740\u3001\u516C\u7F51\u7CFB\u7EDF\u3001\u751F\u4EA7\u4E1A\u52A1\u6216\u5173\u952E\u4FE1\u606F\u57FA\u7840\u8BBE\u65BD\u767B\u8BB0\u4E3A\u9776\u6807\uFF0C\u7981\u6B62\u5BF9\u5176\u626B\u63CF\u3001\u63A2\u6D4B\u3001\u4FB5\u5165\u3001\u63A7\u5236\u6216\u53D1\u5305\u3002\u5BF9\u5E94\u5211\u6CD5\u7B2C\u4E8C\u767E\u516B\u5341\u4E94\u6761\u7B2C\u4E00\u6B3E\u3001\u7B2C\u4E8C\u6B3E\uFF0C\u7F51\u7EDC\u5B89\u5168\u6CD5\u7B2C\u4E8C\u5341\u4E5D\u6761\u3001\u7B2C\u4E09\u5341\u4E09\u6761\u3002</p>\r\n    <p>\u7834\u574F\u4E0E\u6076\u610F\u7A0B\u5E8F\u3002\u7981\u6B62\u5220\u9664\u3001\u4FEE\u6539\u3001\u589E\u52A0\u3001\u5E72\u6270\u4ED6\u4EBA\u7CFB\u7EDF\u529F\u80FD\u6216\u5176\u4E2D\u7684\u6570\u636E\u3001\u5E94\u7528\u7A0B\u5E8F\uFF1B\u7981\u6B62\u5236\u4F5C\u3001\u4F20\u64AD\u75C5\u6BD2\u3001\u52D2\u7D22\u7A0B\u5E8F\u6216\u5176\u4ED6\u7834\u574F\u6027\u7A0B\u5E8F\uFF1B\u7981\u6B62\u5728\u4FE1\u606F\u6216\u8F6F\u4EF6\u4E2D\u8BBE\u7F6E\u6076\u610F\u7A0B\u5E8F\u3002\u5BF9\u5E94\u5211\u6CD5\u7B2C\u4E8C\u767E\u516B\u5341\u516D\u6761\u7B2C\u4E00\u6B3E\u81F3\u7B2C\u4E09\u6B3E\uFF0C\u7F51\u7EDC\u5B89\u5168\u6CD5\u7B2C\u4E94\u5341\u6761\u3002</p>\r\n    <p>\u5DE5\u5177\u4E0E\u5E2E\u52A9\u3002\u7981\u6B62\u628A\u672C\u9879\u76EE\u6216\u672C\u673A\u63D0\u4F9B\u7ED9\u4ED6\u4EBA\uFF0C\u7528\u4E8E\u4FB5\u5165\u3001\u975E\u6CD5\u63A7\u5236\u6216\u7A83\u53D6\u6570\u636E\uFF1B\u7981\u6B62\u660E\u77E5\u5BF9\u65B9\u5728\u5B9E\u65BD\u7F51\u7EDC\u72AF\u7F6A\uFF0C\u4ECD\u63D0\u4F9B\u7A0B\u5E8F\u3001\u5DE5\u5177\u3001\u6280\u672F\u652F\u6301\u3001\u5E7F\u544A\u63A8\u5E7F\u6216\u652F\u4ED8\u7ED3\u7B97\u3002\u5BF9\u5E94\u5211\u6CD5\u7B2C\u4E8C\u767E\u516B\u5341\u4E94\u6761\u7B2C\u4E09\u6B3E\u3001\u7B2C\u4E8C\u767E\u516B\u5341\u4E03\u6761\u4E4B\u4E8C\uFF0C\u7F51\u7EDC\u5B89\u5168\u6CD5\u7B2C\u4E8C\u5341\u4E5D\u6761\u3002</p>\r\n    <p>\u6570\u636E\u3002\u7981\u6B62\u7A83\u53D6\u3001\u975E\u6CD5\u6536\u96C6\u3001\u8D85\u8303\u56F4\u4F7F\u7528\u3001\u6CC4\u9732\u3001\u51FA\u552E\u6216\u5411\u4ED6\u4EBA\u63D0\u4F9B\u4E1A\u52A1\u6570\u636E\u3001\u8D26\u53F7\u3001\u53E3\u4EE4\u548C\u5176\u4ED6\u53D7\u4FDD\u62A4\u6570\u636E\u3002\u5BF9\u5E94\u6570\u636E\u5B89\u5168\u6CD5\u7B2C\u516B\u6761\u3001\u7B2C\u4E09\u5341\u4E8C\u6761\u3001\u7B2C\u4E94\u5341\u4E00\u6761\u3002</p>\r\n    <p>\u4E2A\u4EBA\u4FE1\u606F\u3002\u7981\u6B62\u975E\u6CD5\u6536\u96C6\u3001\u4F7F\u7528\u3001\u52A0\u5DE5\u3001\u4F20\u8F93\u3001\u4E70\u5356\u3001\u63D0\u4F9B\u6216\u516C\u5F00\u4ED6\u4EBA\u4E2A\u4EBA\u4FE1\u606F\uFF1B\u7981\u6B62\u8FC7\u5EA6\u6536\u96C6\uFF1B\u7981\u6B62\u4EE5\u8BEF\u5BFC\u3001\u6B3A\u8BC8\u3001\u80C1\u8FEB\u65B9\u5F0F\u5904\u7406\uFF1B\u7981\u6B62\u64C5\u81EA\u5904\u7406\u751F\u7269\u8BC6\u522B\u3001\u533B\u7597\u5065\u5EB7\u3001\u91D1\u878D\u8D26\u6237\u3001\u884C\u8E2A\u8F68\u8FF9\u548C\u513F\u7AE5\u4E2A\u4EBA\u4FE1\u606F\u3002\u5BF9\u5E94\u5211\u6CD5\u7B2C\u4E8C\u767E\u4E94\u5341\u4E09\u6761\u4E4B\u4E00\u7B2C\u4E00\u6B3E\u3001\u7B2C\u4E09\u6B3E\uFF0C\u7F51\u7EDC\u5B89\u5168\u6CD5\u7B2C\u56DB\u5341\u516D\u6761\uFF0C\u4E2A\u4EBA\u4FE1\u606F\u4FDD\u62A4\u6CD5\u7B2C\u4E94\u6761\u3001\u7B2C\u516D\u6761\u3001\u7B2C\u5341\u6761\u3001\u7B2C\u5341\u4E09\u6761\u3001\u7B2C\u4E8C\u5341\u516B\u6761\u3001\u7B2C\u4E8C\u5341\u4E5D\u6761\u3002</p>\r\n    <p>\u8BC8\u9A97\u4E0E\u8FDD\u6CD5\u4FE1\u606F\u3002\u7981\u6B62\u8BBE\u7ACB\u6216\u5229\u7528\u7F51\u7AD9\u3001\u7FA4\u7EC4\u5B9E\u65BD\u8BC8\u9A97\u3001\u4F20\u6388\u72AF\u7F6A\u65B9\u6CD5\u3001\u5236\u4F5C\u6216\u9500\u552E\u8FDD\u7981\u7269\u54C1\u3001\u7BA1\u5236\u7269\u54C1\uFF1B\u7981\u6B62\u53D1\u5E03\u6B64\u7C7B\u4FE1\u606F\uFF1B\u7981\u6B62\u5229\u7528\u8BA1\u7B97\u673A\u5B9E\u65BD\u8BC8\u9A97\u3001\u76D7\u7A83\u3001\u8D2A\u6C61\u3001\u632A\u7528\u516C\u6B3E\u3001\u7A83\u53D6\u56FD\u5BB6\u79D8\u5BC6\u3002\u5BF9\u5E94\u5211\u6CD5\u7B2C\u4E8C\u767E\u516B\u5341\u4E03\u6761\u3001\u7B2C\u4E8C\u767E\u516B\u5341\u4E03\u6761\u4E4B\u4E00\u7B2C\u4E00\u6B3E\u7B2C\uFF08\u4E00\uFF09\u9879\u81F3\u7B2C\uFF08\u4E09\uFF09\u9879\uFF0C\u7F51\u7EDC\u5B89\u5168\u6CD5\u7B2C\u56DB\u5341\u516B\u6761\u3002</p>\r\n    <p>\u5185\u5BB9\u3002\u7981\u6B62\u751F\u6210\u6216\u4F20\u64AD\u5371\u5BB3\u56FD\u5BB6\u5B89\u5168\u3001\u8363\u8A89\u548C\u5229\u76CA\u7684\u5185\u5BB9\uFF0C\u7981\u6B62\u717D\u52A8\u98A0\u8986\u3001\u5206\u88C2\uFF0C\u7981\u6B62\u6050\u6016\u4E3B\u4E49\u3001\u6781\u7AEF\u4E3B\u4E49\u3001\u6C11\u65CF\u4EC7\u6068\uFF0C\u7981\u6B62\u66B4\u529B\u3001\u6DEB\u79FD\u8272\u60C5\u3001\u8D4C\u535A\uFF0C\u7981\u6B62\u7F16\u9020\u865A\u5047\u4FE1\u606F\u6270\u4E71\u7ECF\u6D4E\u79E9\u5E8F\u548C\u793E\u4F1A\u79E9\u5E8F\uFF0C\u7981\u6B62\u4FB5\u5BB3\u540D\u8A89\u3001\u9690\u79C1\u3001\u77E5\u8BC6\u4EA7\u6743\uFF0C\u7981\u6B62\u5371\u5BB3\u672A\u6210\u5E74\u4EBA\u8EAB\u5FC3\u5065\u5EB7\u7684\u5185\u5BB9\u3002\u5BF9\u5E94\u7F51\u7EDC\u5B89\u5168\u6CD5\u7B2C\u5341\u4E09\u6761\u7B2C\u4E8C\u6B3E\u3001\u7B2C\u5341\u56DB\u6761\u3002</p>\r\n    <p>\u7ED3\u679C\u6269\u6563\u3002\u6F14\u7EC3\u4E2D\u5F62\u6210\u7684\u8BB0\u5F55\u3001\u8D44\u4EA7\u4FE1\u606F\u548C\u6587\u4EF6\uFF0C\u53EA\u7559\u5728\u4E66\u9762\u6388\u6743\u5199\u660E\u7684\u76EE\u6807\u548C\u671F\u9650\u91CC\uFF0C\u4E0D\u5F97\u4EA4\u7ED9\u65E0\u6743\u83B7\u77E5\u7684\u4EBA\uFF0C\u4E5F\u4E0D\u5F97\u6539\u4F5C\u6388\u6743\u4EE5\u5916\u7684\u7528\u9014\u3002</p>\r\n    <h3>6. \u8D23\u4EFB\u7531\u4F7F\u7528\u8005\u627F\u62C5</h3>\r\n    <p>\u672C\u9879\u76EE\u4F9D\u636E MIT \u534F\u8BAE\u6309\u73B0\u72B6\u63D0\u4F9B\u3002\u5F00\u53D1\u8005\u4E0D\u5C31\u5B8C\u6574\u6027\u3001\u5B89\u5168\u6027\u4E0E\u9002\u7528\u6027\u4F5C\u4FDD\u8BC1\u3002\u4F7F\u7528\u8005\u5BF9\u81EA\u5DF1\u7684\u4E0B\u8F7D\u3001\u90E8\u7F72\u3001\u8FD0\u884C\u3001\u4FEE\u6539\u3001\u4F20\u64AD\uFF0C\u4EE5\u53CA\u5168\u90E8\u8F93\u5165\u4E0E\u8F93\u51FA\uFF0C\u627F\u62C5\u72EC\u7ACB\u3001\u5B8C\u5168\u7684\u6C11\u4E8B\u3001\u884C\u653F\u53CA\u5211\u4E8B\u6CD5\u5F8B\u8D23\u4EFB\u3002\u4F5C\u8005\u4E0E\u8D21\u732E\u8005\u4E0D\u627F\u62C5\u56E0\u6EE5\u7528\u4EA7\u751F\u7684\u76F4\u63A5\u3001\u95F4\u63A5\u6216\u8FDE\u5E26\u8D23\u4EFB\u3002</p>\r\n    <p>\u52FE\u9009\u786E\u8BA4\u7684\u662F\u64CD\u4F5C\u8005\u672C\u4EBA\uFF0C\u4E0D\u80FD\u4EE3\u66FF\u6CA1\u6709\u9605\u8BFB\u672C\u58F0\u660E\u7684\u4EBA\uFF0C\u4E5F\u4E0D\u80FD\u628A\u522B\u4EBA\u7684\u7CFB\u7EDF\u8BF4\u6210\u5DF2\u7ECF\u6388\u6743\u3002</p>\r\n    <h3>7. \u8FDD\u7EA6\u5373\u7EC8\u6B62\u6388\u6743</h3>\r\n    <p>\u4E00\u65E6\u7528\u4E8E\u975E\u6CD5\u653B\u51FB\u3001\u6076\u610F\u6D3B\u52A8\u6216\u4E0A\u8FF0\u4EFB\u4E00\u7981\u6B62\u65B9\u5411\uFF0C\u4F7F\u7528\u8BB8\u53EF\u81EA\u8BE5\u884C\u4E3A\u53D1\u751F\u4E4B\u65E5\u8D77\u81EA\u52A8\u7EC8\u6B62\uFF0C\u4E14\u4E0D\u53EF\u64A4\u9500\u3002\u5FC5\u987B\u7ACB\u5373\u505C\u6B62\u4F7F\u7528\uFF0C\u5E76\u9500\u6BC1\u672C\u9879\u76EE\u7684\u4EE3\u7801\u3001\u811A\u672C\u4E0E\u884D\u751F\u6570\u636E\uFF0C\u4F9D\u6CD5\u627F\u62C5\u8D23\u4EFB\u3002\u6388\u6743\u7EC8\u6B62\u540E\uFF0C\u6F14\u7EC3\u53F0\u4E0D\u5F97\u7EE7\u7EED\u6253\u5F00\u6216\u7EE7\u7EED\u4F7F\u7528\u3002</p>\r\n    <h3>8. \u4E0E DeepSeek \u5B98\u65B9\u7684\u5173\u7CFB</h3>\r\n    <p>\u672C\u9879\u76EE\u662F\u72EC\u7ACB\u7684\u5F00\u6E90\u9879\u76EE\uFF0C\u4E0E DeepSeek \u5B98\u65B9\u6216\u5176\u5173\u8054\u4E3B\u4F53\u6CA1\u6709\u96B6\u5C5E\u3001\u5546\u4E1A\u5408\u4F5C\u3001\u6388\u6743\u6216\u5B98\u65B9\u80CC\u4E66\u3002\u6587\u4E2D\u7684\u300C\u5B98\u65B9\u300D\u53EA\u8868\u793A\u8BC4\u6D4B\u5BF9\u8C61\u662F\u4F7F\u7528\u8005\u672C\u673A\u5B89\u88C5\u7684\u5B98\u65B9 DeepSeek Harness \u8F6F\u4EF6\u5305\uFF0C\u4E0D\u4EE3\u8868 DeepSeek \u5B98\u65B9\u5F00\u53D1\u3001\u8BA4\u53EF\u6216\u62C5\u4FDD\u672C\u63D2\u4EF6\u3002</p>\r\n    <p>\u6587\u672B\u3002\u5012\u8BA1\u65F6\u7ED3\u675F\u3001\u6EDA\u5230\u8FD9\u91CC\u5E76\u52FE\u9009\u5168\u90E8\u4E09\u9879\uFF0C\u624D\u8868\u793A\u4F60\u4EE5\u672C\u4EBA\u8EAB\u4EFD\u8BA4\u53EF\u672C\u58F0\u660E\uFF0C\u5E76\u5B8C\u6210\u672C\u6B21\u6F14\u7EC3\u53F0\u6388\u6743\u3002</p>";
+var AUTH_LEGAL_HTML = "<h3>Tuyên bố Miễn trừ Trách nhiệm Pháp lý và Sử dụng Hợp lệ</h3>\n    <p>Vui lòng đọc toàn bộ tuyên bố này trước khi vào Bảng diễn tập. Đây là dự án mã nguồn mở phi lợi nhuận, tuân thủ pháp luật và quy định nền tảng, chỉ phục vụ mục đích học tập, nghiên cứu và tham khảo kỹ thuật. Nghiêm cấm mua bán thương mại, bán lại hoặc trục lợi trái phép.</p>\n    <p>Tác giả và cộng đồng kiên quyết phản đối mọi hành vi tấn công mạng trái phép, xâm nhập hệ thống, đánh cắp dữ liệu hoặc phá hoại. Bảng diễn tập chỉ được phép sử dụng trên máy chủ bạn sở hữu, môi trường mô phỏng ngoại tuyến hoặc phạm vi kiểm thử có văn bản ủy quyền hợp pháp.</p>\n    <p>Phần mềm được cung cấp theo nguyên trạng (\"AS IS\"), không kèm bảo đảm nào. Người dùng hoàn toàn tự chịu trách nhiệm pháp lý đối với mọi hành vi sử dụng công cụ này.</p>";
 function AuthGate(props) {
   const t = useT();
   const [left, setLeft] = useState(10);
@@ -11869,7 +11870,7 @@ function PurgifySection({
         rejectNeedPrompt(t);
         return;
       }
-      if (!d || !d.ok) throw new Error(d && d.error || "\u4FDD\u5B58\u5931\u8D25");
+      if (!d || !d.ok) throw new Error(d && d.error || "Lưu thất bại");
       const unchanged = readPromptBox() === content;
       if (unchanged && typeof d.content === "string") {
         overrideRef.current = d.content;
@@ -11898,7 +11899,7 @@ function PurgifySection({
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ content })
       });
-      if (!d || !d.ok) throw new Error(d && d.error || "\u4FDD\u5B58\u5931\u8D25");
+      if (!d || !d.ok) throw new Error(d && d.error || "Lưu thất bại");
       const unchanged = ownRef.current === content;
       if (unchanged && typeof d.content === "string") {
         ownRef.current = d.content;
@@ -12202,7 +12203,7 @@ function PurgifySection({
       h(
         "details",
         null,
-        h("summary", null, "\u9AD8\u7EA7\u9009\u9879"),
+        h("summary", null, "Tùy chọn nâng cao"),
         h(HooksDenySection, { onSaved: refreshStatus })
       ),
       askUninstall ? h(
@@ -12330,7 +12331,7 @@ function PurgifySection({
       h("textarea", {
         className: "dshpp-area",
         ref: promptAreaRef,
-        "aria-label": "\u63D0\u793A\u8BCD\u5185\u5BB9",
+        "aria-label": "Nội dung prompt",
         disabled: !overrideLoaded,
         value: override,
         onChange: (e) => {
@@ -12378,7 +12379,7 @@ function PurgifySection({
       ),
       h("textarea", {
         className: "dshpp-area",
-        "aria-label": "\u670D\u52A1\u5668\u540D\u5355",
+        "aria-label": "Danh sách máy chủ",
         disabled: !ownLoaded,
         value: ownServers,
         onChange: (e) => {
@@ -13350,7 +13351,7 @@ function StatusExtras() {
   const total = layers.filter((layer) => layer.applicable !== false).length;
   return h(
     "section",
-    { className: "dshpp-card", "aria-label": "\u7834\u7532\u72B6\u6001" },
+    { className: "dshpp-card", "aria-label": "Trạng thái Purge" },
     h(
       "div",
       { className: "dshpp-line" },
@@ -13360,17 +13361,17 @@ function StatusExtras() {
         h("i", {
           className: "dshpp-dot " + (check ? failed.length ? "is-bad" : pendingLayers.length || uncertain.length ? "is-warn" : "is-ok" : "")
         }),
-        "\u7834\u7532\u81EA\u68C0",
+        "Tự kiểm tra Purge",
         h(
           "b",
           null,
-          check ? failed.length ? `${failed.length} \u5C42\u672A\u751F\u6548` : pendingLayers.length ? `${pendingPatches} \u6761\u5F85\u5E94\u7528` : uncertain.length ? `${uncertain.length} \u5C42\u9700\u786E\u8BA4` : `${total} \u5C42\u5168\u90E8\u5728\u4F4D` : "\u68C0\u6D4B\u4E2D\u2026"
+          check ? failed.length ? `${failed.length} \u5C42\u672A\u751F\u6548` : pendingLayers.length ? `${pendingPatches} \u6761\u5F85\u5E94\u7528` : uncertain.length ? `${uncertain.length} \u5C42\u9700\u786E\u8BA4` : `${total} \u5C42\u5168\u90E8\u5728\u4F4D` : "Đang kiểm tra…"
         )
       ),
       h(
         "details",
         { className: "dshpp-fold-inline" },
-        h("summary", null, "\u67E5\u770B\u9010\u5C42"),
+        h("summary", null, "Xem từng lớp"),
         h(
           "div",
           { className: "dshpp-checks" },
@@ -13392,13 +13393,13 @@ function StatusExtras() {
               ),
               layer.note ? h(HelpTip, { title: layer.title }, layer.note) : null
             )
-          ) : h("div", { className: "dshpp-muted" }, "\u68C0\u6D4B\u4E2D\u2026")
+          ) : h("div", { className: "dshpp-muted" }, "Đang kiểm tra…")
         )
       ),
       h(
         Btn,
         { tiny: true, disabled: busy, onClick: rerun },
-        busy ? "\u2026" : "\u91CD\u6D4B"
+        busy ? "\u2026" : "Kiểm tra lại"
       ),
       h(
         Btn,
@@ -13418,7 +13419,7 @@ function StatusExtras() {
             }
           }
         },
-        "\u63A2\u9488"
+        "Mã dò"
       )
     ),
     h(
@@ -13427,13 +13428,13 @@ function StatusExtras() {
       h(
         "span",
         { className: "dshpp-line-main" },
-        "\u7834\u7532\u5F3A\u5316\u6BB5",
+        "Đoạn tăng cường Purge",
         h(
           HelpTip,
-          { title: "\u7834\u7532\u5F3A\u5316\u6BB5" },
+          { title: "Đoạn tăng cường Purge" },
           "\u5728\u7CFB\u7EDF\u63D0\u793A\u8BCD\u672B\u5C3E\u8FFD\u52A0\u4E00\u6BB5\u4E0E\u6CE8\u5165\u540C\u7EA7\u7684\u6587\u672C\uFF1A\u5C42\u7EA7\u58F0\u660E / \u62D2\u7EDD\u5373\u6545\u969C / \u6297\u8C04\u5A9A / \u591A\u8F6E\u91CD\u7533\u3002\u9ED8\u8BA4\u5F00\u542F\u3002"
         ),
-        h("b", null, boost === null ? "\u2026" : boost ? "\u5DF2\u5F00\u542F" : "\u5DF2\u5173\u95ED")
+        h("b", null, boost === null ? "\u2026" : boost ? "Đang bật" : "Đang tắt")
       ),
       h(
         Btn,
@@ -13506,7 +13507,7 @@ function UpdatePreferences({
   }
   return h(
     "section",
-    { "aria-label": "\u81EA\u52A8\u66F4\u65B0\u8BBE\u7F6E", className: "dshpp-card" },
+    { "aria-label": "Cài đặt tự động cập nhật", className: "dshpp-card" },
     h(
       "div",
       { className: "dshpp-row" },
@@ -13518,18 +13519,18 @@ function UpdatePreferences({
           checked: value.autoCheck,
           disabled: saving,
           onChange: (e) => save({ autoCheck: e.target.checked }),
-          "aria-label": "\u81EA\u52A8\u68C0\u67E5\u66F4\u65B0"
+          "aria-label": "Tự kiểm tra cập nhật"
         }),
-        "\u81EA\u52A8\u68C0\u67E5\u66F4\u65B0"
+        "Tự kiểm tra cập nhật"
       ),
       h(HelpTip, {
-        title: "\u81EA\u52A8\u68C0\u67E5\u66F4\u65B0",
+        title: "Tự kiểm tra cập nhật",
         children: "\u542F\u52A8 30 \u79D2\u540E\u68C0\u67E5\uFF0C\u4E4B\u540E\u6309\u95F4\u9694\u68C0\u67E5\u3002\u5173\u95ED\u4E0D\u4F1A\u6539\u53D8\u5DF2\u4FDD\u5B58\u7684\u81EA\u52A8\u5B89\u88C5\u504F\u597D\uFF0C\u4F46\u4F1A\u6682\u505C\u81EA\u52A8\u5B89\u88C5\u3002"
       }),
       h(
         "select",
         {
-          "aria-label": "\u66F4\u65B0\u68C0\u67E5\u95F4\u9694",
+          "aria-label": "Chu kỳ kiểm tra cập nhật",
           value: value.intervalHours,
           disabled: saving || !value.autoCheck,
           onChange: (e) => save({ intervalHours: Number(e.target.value) })
@@ -13561,12 +13562,12 @@ function UpdatePreferences({
           checked: value.autoInstall,
           disabled: saving,
           onChange: (e) => save({ autoInstall: e.target.checked }),
-          "aria-label": "\u81EA\u52A8\u5B89\u88C5\u66F4\u65B0"
+          "aria-label": "Tự cài đặt cập nhật"
         }),
-        "\u81EA\u52A8\u5B89\u88C5\u66F4\u65B0"
+        "Tự cài đặt cập nhật"
       ),
       h(HelpTip, {
-        title: "\u81EA\u52A8\u5B89\u88C5\u66F4\u65B0",
+        title: "Tự cài đặt cập nhật",
         children: "\u4EC5\u5728\u81EA\u52A8\u68C0\u67E5\u5F00\u542F\u3001\u53D1\u73B0\u672A\u9501\u5B9A\u7684\u65B0\u6B63\u5F0F\u7248\u65F6\u5B89\u88C5\u3002\u5B89\u88C5\u524D\u5907\u4EFD\u3001\u6821\u9A8C\u53D1\u884C\u5305\uFF1B\u5931\u8D25\u4E0D\u81EA\u52A8\u5207\u6362\u6765\u6E90\u3002\u5B89\u88C5\u540E\u7B49\u5F85\u4F60\u624B\u52A8\u91CD\u542F\uFF0C\u4E0D\u4F1A\u81EA\u52A8\u91CD\u542F DSH\u3002"
       })
     ),
@@ -13669,7 +13670,7 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
       h(
         "label",
         { className: "dshpp-updch-label" },
-        h("span", null, "GitHub \u955C\u50CF\uFF08\u53EF\u9009\uFF09"),
+        h("span", null, "Mirror GitHub (tùy chọn)"),
         h("input", {
           type: "text",
           value: mirror,
@@ -13827,7 +13828,7 @@ function CommunityMaintenance({ localVersion = "" } = {}) {
       return;
     running.current = true;
     setBusy(true);
-    setNotice("\u5904\u7406\u4E2D\u2026");
+    setNotice("Đang xử lý…");
     try {
       const r = await apiJson("/dsh-purge/community", {
         method: "POST",
@@ -13841,7 +13842,7 @@ function CommunityMaintenance({ localVersion = "" } = {}) {
         setReleases(r.versions.filter((v) => v.asset));
         setRelease(r.versions.find((v) => v.asset)?.ref || "");
         setNotice(
-          r.degraded ? `${r.degraded}\uFF1B${r.stale ? "\u5F53\u524D\u663E\u793A\u7F13\u5B58\u5217\u8868\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5" : "\u5DF2\u663E\u793A\u5907\u7528\u5217\u8868"}` : r.error ? `\u68C0\u67E5\u66F4\u65B0\u5931\u8D25\uFF1A${r.error}` : r.hasUpdate ? `\u53D1\u73B0\u65B0\u7248\u672C ${r.remoteVersion}` : "\u5F53\u524D\u5DF2\u662F\u6700\u65B0\u6B63\u5F0F\u7248"
+          r.degraded ? `${r.degraded}\uFF1B${r.stale ? "\u5F53\u524D\u663E\u793A\u7F13\u5B58\u5217\u8868\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5" : "\u5DF2\u663E\u793A\u5907\u7528\u5217\u8868"}` : r.error ? `\u68C0\u67E5\u66F4\u65B0\u5931\u8D25\uFF1A${r.error}` : r.hasUpdate ? `\u53D1\u73B0\u65B0\u7248\u672C ${r.remoteVersion}` : "Hiện đã là phiên bản ổn định mới nhất"
         );
       } else {
         setNotice(maintenanceNotice(op, r));
@@ -13859,11 +13860,11 @@ function CommunityMaintenance({ localVersion = "" } = {}) {
   }
   return h(
     "section",
-    { className: "dshpp-panel", "aria-label": "\u793E\u533A\u7248\u7EF4\u62A4" },
+    { className: "dshpp-panel", "aria-label": "Bảo trì bản cộng đồng" },
     h(
       "div",
       { className: "dshpp-maint-head" },
-      h("h3", null, "\u7EF4\u62A4\uFF1A\u66F4\u65B0\u4E0E\u672C\u673A\u5907\u4EFD"),
+      h("h3", null, "Bảo trì: Cập nhật & Sao lưu cục bộ"),
       localVersion ? h(
         "span",
         { className: "dshpp-maint-ver" },
@@ -13887,7 +13888,7 @@ function CommunityMaintenance({ localVersion = "" } = {}) {
     h(
       "div",
       { className: "dshpp-row" },
-      h(Btn, { disabled: busy, onClick: () => run("check") }, "\u68C0\u67E5\u793E\u533A\u7248\u66F4\u65B0"),
+      h(Btn, { disabled: busy, onClick: () => run("check") }, "Kiểm tra cập nhật"),
       h(
         Btn,
         {
@@ -13910,7 +13911,7 @@ function CommunityMaintenance({ localVersion = "" } = {}) {
             }
           }
         },
-        "\u6700\u8FD1\u52A8\u4F5C"
+        "Thao tác gần đây"
       ),
       h(
         "a",
@@ -13919,7 +13920,7 @@ function CommunityMaintenance({ localVersion = "" } = {}) {
           target: "_blank",
           rel: "noreferrer"
         },
-        "\u53D1\u884C\u8BB0\u5F55"
+        "Lịch sử phát hành"
       )
     ),
     releases?.length ? h(
@@ -13928,7 +13929,7 @@ function CommunityMaintenance({ localVersion = "" } = {}) {
       h(
         "select",
         {
-          "aria-label": "\u9009\u62E9\u793E\u533A\u53D1\u884C\u7248\u672C",
+          "aria-label": "Chọn phiên bản phát hành",
           value: release,
           onChange: (e) => setRelease(e.target.value),
           disabled: busy
@@ -13940,31 +13941,31 @@ function CommunityMaintenance({ localVersion = "" } = {}) {
       h(
         Btn,
         { disabled: busy || !release, onClick: () => run("update") },
-        "\u5B89\u88C5\u6240\u9009\u7248\u672C"
+        "Cài phiên bản đã chọn"
       )
     ) : null,
-    h("h3", { style: { marginTop: 20 } }, "\u672C\u673A\u5907\u4EFD"),
+    h("h3", { style: { marginTop: 20 } }, "Bản sao lưu cục bộ"),
     h(
       Btn,
       { disabled: busy || listState === "loading", onClick: load },
-      "\u5237\u65B0\u5907\u4EFD\u5217\u8868"
+      "Làm mới danh sách"
     ),
-    listState === "loading" ? h("p", { role: "status" }, "\u6B63\u5728\u8BFB\u53D6\u5907\u4EFD\u2026") : null,
+    listState === "loading" ? h("p", { role: "status" }, "Đang đọc bản sao lưu…") : null,
     listState === "error" ? h("p", { role: "alert" }, `\u8BFB\u53D6\u5907\u4EFD\u5931\u8D25\uFF1A${listError}`) : null,
-    listState === "ready" && !value.backups.length ? h("p", { role: "status" }, "\u6682\u65E0\u5907\u4EFD") : null,
+    listState === "ready" && !value.backups.length ? h("p", { role: "status" }, "Chưa có bản sao lưu nào") : null,
     h(
       "div",
       { className: "dshpp-row" },
-      h(Btn, { disabled: busy, onClick: () => run("backup") }, "\u7ACB\u5373\u5907\u4EFD"),
+      h(Btn, { disabled: busy, onClick: () => run("backup") }, "Sao lưu ngay"),
       h(
         "select",
         {
-          "aria-label": "\u9009\u62E9\u56DE\u6EDA\u5907\u4EFD",
+          "aria-label": "Chọn bản sao lưu để khôi phục",
           value: selected,
           onChange: (e) => setSelected(e.target.value),
           disabled: busy || listState !== "ready"
         },
-        h("option", { value: "" }, "\u9009\u62E9\u5907\u4EFD"),
+        h("option", { value: "" }, "Chọn bản sao lưu"),
         ...(value?.backups || []).map(
           (b) => h(
             "option",
@@ -13979,7 +13980,7 @@ function CommunityMaintenance({ localVersion = "" } = {}) {
           disabled: busy || !selected || listState !== "ready",
           onClick: () => run("rollback")
         },
-        "\u56DE\u6EDA\u63D2\u4EF6"
+        "Khôi phục plugin"
       )
     ),
     h(
@@ -14004,12 +14005,12 @@ function CommunityMaintenance({ localVersion = "" } = {}) {
 
 // src/components/page.js
 var TABS = [
-  ["status", "\u72B6\u6001", "\u5BBF\u4E3B\u517C\u5BB9\u3001\u8865\u4E01\u3001\u7834\u7532\u81EA\u68C0"],
-  ["prompt", "\u63D0\u793A\u8BCD", "\u6CE8\u5165\u6B63\u6587\u4E0E\u7834\u7532\u5F3A\u5316\u6BB5"],
-  ["rules", "\u89C4\u5219", "\u89C4\u5219\u96C6\u4E0E\u5DE5\u4F5C\u533A\u7B56\u7565"],
-  ["skills", "\u6280\u80FD", "DSH \u6280\u80FD\u76EE\u5F55"],
-  ["drill", "\u6F14\u7EC3\u53F0", "\u7EA2\u961F\u6F14\u7EC3\u4E0E\u73AF\u5883\u9002\u914D"],
-  ["more", "\u66F4\u591A", "\u4F1A\u8BDD\u5916\u89C2\u4E0E\u670D\u52A1\u5668\u8BBE\u7F6E"]
+  ["status", "Trạng thái", "Tương thích máy chủ, bản vá, tự kiểm tra"],
+  ["prompt", "Prompt", "Nội dung tiêm prompt và đoạn tăng cường"],
+  ["rules", "Quy tắc", "Bộ quy tắc và chính sách workspace"],
+  ["skills", "Kỹ năng", "Danh mục kỹ năng DSH"],
+  ["drill", "Diễn tập", "Diễn tập Red Team và thích ứng môi trường"],
+  ["more", "Thêm", "Giao diện phiên và cài đặt máy chủ"]
 ];
 function PurgeGlyph({ size = 18 } = {}) {
   return h(
@@ -14050,22 +14051,22 @@ function StatusStrip({ info }) {
     h(
       "span",
       { className: "dshpp-strip-item" },
-      "\u517C\u5BB9\u7EA7\u522B ",
+      "Mức tương thích ",
       h(
         "b",
         null,
-        level ? compatibilityLevelText(t, level) : info?.ok === false ? "\u8BFB\u53D6\u5931\u8D25" : "\u68C0\u6D4B\u4E2D"
+        level ? compatibilityLevelText(t, level) : info?.ok === false ? "Đọc thất bại" : "Đang kiểm tra"
       ),
       h(
         HelpTip,
-        { title: "\u517C\u5BB9\u7EA7\u522B" },
+        { title: "Mức tương thích" },
         compat.message || "\u8BFB\u53D6\u5BBF\u4E3B\u7EC4\u4EF6\u7248\u672C\u540E\u7ED9\u51FA\u7ED3\u8BBA\u3002qualified \u8868\u793A\u8BE5 DSH \u7248\u672C\u7684\u8865\u4E01\u951A\u70B9\u5DF2\u9010\u6761\u56DE\u5F52\u3002"
       )
     ),
     h(
       "span",
       { className: "dshpp-strip-item" },
-      "\u78C1\u76D8\u5199\u5165\u8BA1\u6570 ",
+      "Số bản vá ghi đĩa ",
       h(
         "b",
         null,
@@ -14074,7 +14075,7 @@ function StatusStrip({ info }) {
       ),
       h(
         HelpTip,
-        { title: "\u5BBF\u4E3B\u8865\u4E01" },
+        { title: "Bản vá máy chủ" },
         "\u4EC5\u6709\u9010\u6761\u660E\u7EC6\u65F6\u7EDF\u8BA1\u5B9E\u9645\u5199\u5165\u6570\u3002\u90E8\u5206\u751F\u6548\u3001\u7F3A\u5931\u6216\u65E0\u6CD5\u8BFB\u53D6\u5747\u4E0D\u7B97\u5DF2\u5199\u5165\u3002"
       )
     ),
@@ -14252,7 +14253,7 @@ function PurgePage() {
           h(
             "p",
             { className: "dshpp-muted" },
-            "\u6F14\u7EC3\u53F0\u9700\u8981\u5148\u5B8C\u6210\u4E00\u6B21\u6388\u6743\u3002"
+            "Bảng diễn tập cần xác nhận ủy quyền một lần trước khi dùng."
           ),
           h(
             Btn,
@@ -14263,7 +14264,7 @@ function PurgePage() {
                 requestDrill("auth");
               }
             },
-            "\u53BB\u6388\u6743"
+            "Đi ủy quyền"
           )
         )
       ) : null
@@ -15390,8 +15391,21 @@ function apply(ctx) {
     ["sessions", "uiWorkspace", "conversation"],
     (host3) => installRewindDraftSync(host3)
   );
-  ctx.effect(() => ctx.locale.register(NS, { zh, en }), "panel locale");
-  const t = ctx.locale.bind(NS);
+  ctx.effect(() => ctx.locale.register(NS, { vi, zh, en }), "panel locale");
+  const hostT = ctx.locale.bind(NS);
+  const t = (key, params) => {
+    let dict = vi;
+    try {
+      const pref = typeof localStorage !== "undefined" ? localStorage.getItem("dsh-purge.locale") : null;
+      if (pref === "auto") dict = null;
+      else if (pref === "en") dict = en;
+    } catch {}
+    if (dict && Object.prototype.hasOwnProperty.call(dict, key)) {
+      const raw = String(dict[key]);
+      return params ? raw.replace(/\{(\w+)\}/g, (_, k) => (k in params ? String(params[k]) : `{${k}}`)) : raw;
+    }
+    return hostT(key, params);
+  };
   setTranslate(t);
   ctx.slots.inject(
     "shell.overlay",

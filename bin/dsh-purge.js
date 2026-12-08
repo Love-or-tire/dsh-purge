@@ -8,24 +8,24 @@ import { realpathSync } from "node:fs";
 
 function printStatus(state) {
   const out = [];
-  out.push("dsh-purge 状态 / Status");
-  out.push("  宿主 / surface " + (state.surface || "web"));
-  out.push("  DSH_HOME      " + state.dsh_home);
-  if (state.desktop_install) out.push("  桌面安装       " + state.desktop_install);
+  out.push("Trạng thái dsh-purge / Status");
+  out.push("  Máy chủ / surface " + (state.surface || "web"));
+  out.push("  DSH_HOME          " + state.dsh_home);
+  if (state.desktop_install) out.push("  Bản cài Desktop   " + state.desktop_install);
   if (state.ai_base) {
-    out.push("  插件根 / root  " + state.ai_base);
+    out.push("  Gốc plugin / root " + state.ai_base);
     for (const [key, fp] of Object.entries(state.files)) {
       out.push(`    ${key.padEnd(22)} ${fp}`);
     }
   } else {
-    out.push("  插件根 / root  " + core.missingAiBaseMessage());
+    out.push("  Gốc plugin / root " + core.missingAiBaseMessage());
   }
-  out.push(`  shim 目录      ${state.shim_dir || "未定位 / not found"}`);
-  out.push(`  备份 / backup  ${state.has_backup ? "有 / yes" : "无 / no"}`);
-  out.push(`  注入文件       ${state.override_path}`);
-  out.push(`  注入状态       ${state.override_status}`);
+  out.push(`  Thư mục shim      ${state.shim_dir || "chưa tìm thấy / not found"}`);
+  out.push(`  Sao lưu / backup  ${state.has_backup ? "có / yes" : "không / no"}`);
+  out.push(`  Tệp tiêm prompt   ${state.override_path}`);
+  out.push(`  Trạng thái tiêm   ${state.override_status}`);
   out.push("");
-  out.push(`  补丁 ${state.patches_applied}/${core.ALL_PATCHES.length} 已清洗, ${state.patches_pending} 待清洗`);
+  out.push(`  Bản vá: ${state.patches_applied}/${core.ALL_PATCHES.length} đã áp dụng, ${state.patches_pending} chờ áp dụng`);
   for (const p of core.ALL_PATCHES) {
     const s = state.patch_status[p.id];
     const mark = s === "applied" ? "✓" : s === "pending" ? "✗" : "·";
@@ -45,13 +45,13 @@ export async function main(args = process.argv.slice(2), dependencies = {}) {
   const mode = args.find((a) => ["--apply", "--revert", "--uninstall", "--status", "--edit", "--help"].includes(a));
 
   if (mode === "--help" || args.includes("-h")) {
-    console.log(`dsh-purge 用法:
-  dsh-purge --status     显示状态
-  dsh-purge --apply      应用全部清洗（提示词+代码+shim+override）
-  dsh-purge --revert     回滚还原
-  dsh-purge --uninstall  卸载插件（已应用则先还原）
-  dsh-purge --edit       编辑注入文件 prompt-inject.md
-  dsh-purge --help       帮助`);
+    console.log(`Cách dùng dsh-purge:
+  dsh-purge --status     Hiển thị trạng thái
+  dsh-purge --apply      Áp dụng toàn bộ bản vá (prompt + mã nguồn + shim + override)
+  dsh-purge --revert     Khôi phục (hoàn tác) về nguyên bản
+  dsh-purge --uninstall  Gỡ cài đặt plugin (tự khôi phục nếu đã áp dụng)
+  dsh-purge --edit       Mở chỉnh sửa tệp tiêm prompt-inject.md
+  dsh-purge --help       Hiển thị trợ giúp`);
     return;
   }
 
@@ -67,16 +67,16 @@ export async function main(args = process.argv.slice(2), dependencies = {}) {
     }
     const inject = hostRules.resolveInjectText(state.dsh_home);
     if (!inject.text) {
-      console.log("[ERROR] 提示词和规则集都是空的，必须先添加提示词");
+      console.log("[ERROR] Cả prompt và bộ quy tắc đều đang trống, cần thêm prompt trước");
       process.exit(1);
     }
     const { hosts, report } = await hostCore.applyPatchesAllHosts(hostCore.ALL_PATCHES, {
       preserveClientBundles: false,
       forApply: true,
     });
-    for (const h of hosts) console.log(`  宿主 / host → ${h.aiBase}`);
+    for (const h of hosts) console.log(`  Máy chủ / host → ${h.aiBase}`);
     for (const r of report) {
-      const m = r.status === "applied" ? "✓ 已清洗" : r.status === "already" ? "- 已是最新" : r.status === "missing_file" ? "⚠ 文件缺失" : `✗ ${r.status}`;
+      const m = r.status === "applied" ? "✓ Đã áp dụng" : r.status === "already" ? "- Đã mới nhất" : r.status === "missing_file" ? "⚠ Thiếu tệp" : `✗ ${r.status}`;
       console.log(`  ${m} patch #${String(r.patch_id).padEnd(2)} ${r.name}`);
     }
     const summary = hostCore.summarizeApplyReport(report);
@@ -86,36 +86,36 @@ export async function main(args = process.argv.slice(2), dependencies = {}) {
     console.log(`  cmd-flash=${flash.entry} phase-1=${flash.phase1} ok=${flash.ok}`);
     if (flash.ok === false) failed = true;
     if (hosts.length > 1) {
-      console.log(`  多宿主 / multi-host: ${hosts.length} 份 @deepseek-ai 已清洗`);
+      console.log(`  Đa máy chủ / multi-host: đã xử lý ${hosts.length} bản @deepseek-ai`);
     }
     console.log(inject.source === "rule"
-      ? "  - 使用当前规则集，不改写提示词文件"
-      : "  - 使用已有提示词文件");
+      ? "  - Đang dùng bộ quy tắc hiện tại, không ghi đè tệp prompt"
+      : "  - Đang dùng tệp prompt hiện có");
     if (state.shim_dir) {
       const r = await hostCore.patchShim(state.shim_dir);
       for (const [fname, st] of Object.entries(r)) {
         if (typeof st === "string" && /^(error:|write_error|failed)/.test(st)) failed = true;
-        if (st === "patched") console.log(`  ✓ shim ${fname} 注入 / injected`);
-        else if (st === "already_patched") console.log(`  - shim ${fname} 已注入 / already injected`);
-        else if (st === "missing") console.log(`  - shim ${fname} 不存在 / missing`);
+        if (st === "patched") console.log(`  ✓ shim ${fname}: đã tiêm / injected`);
+        else if (st === "already_patched") console.log(`  - shim ${fname}: đã tiêm trước đó / already injected`);
+        else if (st === "missing") console.log(`  - shim ${fname}: không tồn tại / missing`);
         else console.log(`  ⚠ shim ${fname}: ${st}`);
       }
     } else {
-      console.log("  ⚠ 未定位 shim 目录，跳过注入");
+      console.log("  ⚠ Chưa tìm thấy thư mục shim, bỏ qua bước tiêm");
     }
     console.log("");
     if (failed) {
-      console.error("应用未完成 / Apply incomplete. 请处理上述错误；重启不能修复写入失败。");
+      console.error("Áp dụng chưa hoàn tất / Apply incomplete. Vui lòng xử lý các lỗi trên; khởi động lại không sửa được lỗi ghi tệp.");
       process.exitCode = 1;
-    } else console.log("全部完成 / All done。重启 dsh 生效 / Restart dsh to take effect.");
+    } else console.log("Hoàn tất / All done. Khởi động lại dsh để có hiệu lực / Restart dsh to take effect.");
   } else if (mode === "--revert") {
     let failed = false;
     if (state.ai_base || hostCore.enumeratePatchAiBases().length) {
       const { reverted, errors } = await hostCore.revertAllHosts();
       if (errors.length) failed = true;
-      for (const p of reverted) console.log(`  ✓ 已还原 / Reverted ${p}`);
-      for (const [p, e] of errors) console.log(`  ⚠ 还原失败 ${p}: ${e}`);
-      if (reverted.length === 0) console.log("  - 没有补丁备份可还原 / no patch backup");
+      for (const p of reverted) console.log(`  ✓ Đã khôi phục / Reverted ${p}`);
+      for (const [p, e] of errors) console.log(`  ⚠ Khôi phục thất bại ${p}: ${e}`);
+      if (reverted.length === 0) console.log("  - Không có bản sao lưu bản vá để khôi phục / no patch backup");
     }
     if (state.shim_dir) {
       const r = await hostCore.revertShim(state.shim_dir);
@@ -127,40 +127,40 @@ export async function main(args = process.argv.slice(2), dependencies = {}) {
     }
     console.log("");
     if (failed) {
-      console.error("回滚未完成 / Revert incomplete. 原文件与失败备份保留，请处理上述错误。");
+      console.error("Khôi phục chưa hoàn tất / Revert incomplete. Tệp gốc và bản sao lưu lỗi vẫn được giữ lại, vui lòng kiểm tra.");
       process.exitCode = 1;
-    } else console.log("回滚完成 / Revert done。重启 dsh 后恢复 / restart to restore.");
-    console.log("注: prompt-inject.md 保留（用户文件）/ prompt-inject.md kept (user file)");
+    } else console.log("Khôi phục hoàn tất / Revert done. Khởi động lại dsh để trở về nguyên bản.");
+    console.log("Lưu ý: prompt-inject.md vẫn được giữ lại (tệp người dùng) / prompt-inject.md kept (user file)");
   } else if (mode === "--uninstall") {
     const { uninstallPurge, finishUninstallCleanup } = await import("../lib/uninstall.js");
     const result = await finishUninstallCleanup(await uninstallPurge());
-    if (result.applied) console.log("  已检测到补丁，已还原回原版。");
-    else console.log("  未检测到已应用补丁，仍会清除插件文件。");
-    if (result.override?.removed) console.log(`  已删除 ${result.override.path}`);
-    if (result.stripped?.length) console.log(`  已从 profile 移除: ${result.stripped.join(", ")}`);
+    if (result.applied) console.log("  Đã phát hiện bản vá và khôi phục về bản gốc.");
+    else console.log("  Không phát hiện bản vá đang áp dụng, vẫn tiến hành xóa tệp plugin.");
+    if (result.override?.removed) console.log(`  Đã xóa ${result.override.path}`);
+    if (result.stripped?.length) console.log(`  Đã gỡ khỏi profile: ${result.stripped.join(", ")}`);
     for (const e of result.errors || []) console.log(`  ⚠ ${e}`);
     if (!result.ok) {
-      console.log("  卸载未完成：请检查上面的还原、注销或文件清理错误。");
+      console.log("  Gỡ cài đặt chưa hoàn tất: vui lòng kiểm tra các lỗi khôi phục, hủy đăng ký hoặc dọn tệp ở trên.");
       process.exit(1);
     }
     console.log("");
-    console.log("卸载完成。请重启 dsh。");
+    console.log("Gỡ cài đặt hoàn tất. Vui lòng khởi động lại dsh.");
   } else if (mode === "--edit") {
     const r = hostCore.editOverride(state.dsh_home);
     if (!r.ok && r.needCreate) {
       await hostCore.installOverride(state.dsh_home, true);
-      console.log(`  ✓ 已创建默认注入文件：${state.override_path}`);
+      console.log(`  ✓ Đã tạo tệp tiêm prompt mặc định: ${state.override_path}`);
       hostCore.editOverride(state.dsh_home);
     } else {
-      console.log(`  → 已打开 ${r.editor} 编辑注入文件：${r.path}`);
+      console.log(`  → Đã mở ${r.editor} để chỉnh sửa tệp tiêm: ${r.path}`);
     }
-    console.log("  编辑完成后重启 dsh 生效。");
+    console.log("  Khởi động lại dsh sau khi chỉnh sửa để có hiệu lực.");
   } else {
-    console.log("默认不清洗，使用 --apply 应用清洗。");
+    console.log("Mặc định chỉ xem trạng thái; thêm --apply để áp dụng bản vá.");
   }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) main().catch((e) => {
-  console.error("[dsh-purge] error:", e);
+  console.error("[dsh-purge] lỗi:", e);
   process.exit(1);
 });

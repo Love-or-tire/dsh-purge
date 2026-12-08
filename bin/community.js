@@ -13,14 +13,14 @@ import { readBoost, writeBoost } from "../lib/boost.js";
 import { readTuning, writeTuning } from "../lib/tuning.js";
 import { createProbe, readProbe } from "../lib/probe.js";
 const rawArgs = process.argv.slice(2);
-// 原版 CLI 的全部动作（apply/revert/uninstall/edit/status）原样保留，
-// purge-community 只做转发，避免两套实现漂移。
+// Giữ nguyên toàn bộ lệnh CLI gốc (apply/revert/uninstall/edit/status),
+// purge-community chỉ chuyển tiếp để tránh lệch giữa hai bản.
 const LEGACY = { apply: "--apply", revert: "--revert", uninstall: "--uninstall", edit: "--edit", "legacy-status": "--status" };
 const [op = "status", argument, argument2] = rawArgs,
   home = process.env.DSH_HOME || findDshHome();
 // Resolve the running/explicit installation, not another machine-wide Desktop.
 const aiBase = currentHost();
-// 懒构造：status / diagnose / selfcheck 不该因为 profile 目录暂时不可用就直接崩。
+// Khởi tạo lười: status / diagnose / selfcheck không nên lỗi ngay khi thư mục profile chưa sẵn sàng.
 const maintenance = () => new Maintenance({
   home,
   profile: process.env.PURGE_PROFILE_DIR,
@@ -53,21 +53,21 @@ if (LEGACY[op]) {
       };
     } else if (sub === "show") {
       const row = byId(argument2);
-      if (!row) throw Error(`没有漂移的补丁 #${argument2}`);
+      if (!row) throw Error(`Không có bản vá bị lệch neo #${argument2}`);
       result = row;
     } else if (sub === "clear") {
       const idx = rawArgs.indexOf("--index");
       const wanted = idx >= 0 ? Number(rawArgs[idx + 1]) : undefined;
-      if (idx >= 0 && !Number.isInteger(wanted)) throw Error("--index 需要整数");
+      if (idx >= 0 && !Number.isInteger(wanted)) throw Error("--index phải là số nguyên");
       result = { cleared: true, overrides: clearOverride(home, argument2, wanted) };
     } else if (sub === "apply") {
       const row = byId(argument2);
-      if (!row) throw Error(`没有漂移的补丁 #${argument2}`);
+      if (!row) throw Error(`Không có bản vá bị lệch neo #${argument2}`);
       const idxFlag = rawArgs.indexOf("--index");
       const wanted = idxFlag >= 0 ? Number(rawArgs[idxFlag + 1]) : NaN;
-      if (idxFlag >= 0 && !Number.isInteger(wanted)) throw Error("--index 需要整数");
+      if (idxFlag >= 0 && !Number.isInteger(wanted)) throw Error("--index phải là số nguyên");
       const target = idxFlag >= 0 ? row.anchors.find((a) => a.index === wanted) : row.anchors[0];
-      if (!target) throw Error("找不到对应的锚点（用 --index 指定）");
+      if (!target) throw Error("Không tìm thấy điểm neo tương ứng (hãy chỉ định bằng --index)");
       const text = readFileSync(target.file, "utf8").replace(/\r\n/g, "\n");
       const lines = text.split("\n");
       const oldCount = String(target.head || "").split("\n").length;
@@ -76,7 +76,7 @@ if (LEGACY[op]) {
       let to;
       if (linesFlag >= 0) {
         const [a, b] = String(rawArgs[linesFlag + 1]).split("-").map(Number);
-        if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || b < a) throw Error("--lines 需要形如 120-132");
+        if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || b < a) throw Error("--lines cần có dạng 120-132");
         from = a - 1;
         to = b;
       } else {
@@ -86,9 +86,9 @@ if (LEGACY[op]) {
         to = Math.min(lines.length, from + span);
       }
       const candidate = lines.slice(from, to).join("\n");
-      if (!candidate.trim()) throw Error("取到的片段为空，用 --lines 指定范围");
+      if (!candidate.trim()) throw Error("Đoạn mã lấy ra bị trống, hãy dùng --lines để chỉ định phạm vi");
       const occurrences = text.split(candidate).length - 1;
-      if (occurrences !== 1) throw Error(`候选片段在文件里出现 ${occurrences} 次，必须唯一；用 --lines 缩小范围`);
+      if (occurrences !== 1) throw Error(`Đoạn mã ứng viên xuất hiện ${occurrences} lần trong tệp (yêu cầu duy nhất); hãy dùng --lines để thu hẹp`);
       const preview = {
         patch: row.id,
         name: row.name,
@@ -103,7 +103,7 @@ if (LEGACY[op]) {
         ).changed,
       };
       if (!rawArgs.includes("--yes")) {
-        result = { dryRun: true, ...preview, hint: "确认无误后加 --yes 写入本地重锚覆盖" };
+        result = { dryRun: true, ...preview, hint: "Sau khi kiểm tra đúng, thêm --yes để ghi đè điểm neo cục bộ" };
       } else {
         writeOverride(home, row.id, target.index, candidate, { host: drift.host });
         logAudit("reanchor", { patch: row.id, index: target.index, host: drift.host }, home);
@@ -112,7 +112,7 @@ if (LEGACY[op]) {
         result = { written: true, ...preview, status: (await core.patchStatus(host))[row.id] };
       }
     } else {
-      throw Error("用法：purge-community reanchor list | show <id> | apply <id> [--index n] [--lines a-b] [--yes] | clear <id>");
+      throw Error("Cách dùng: purge-community reanchor list | show <id> | apply <id> [--index n] [--lines a-b] [--yes] | clear <id>");
     }
   } else if (op === "patches") {
     const sub = (argument || "list").toLowerCase();
@@ -120,23 +120,23 @@ if (LEGACY[op]) {
     const ids = String(argument2 || "").split(",").map(Number).filter((n) => Number.isInteger(n) && n > 0);
     const optIn = (await import("../lib/core.js")).ALL_PATCHES.filter((p) => p.disabledByDefault).map((p) => p.id);
     if (sub === "enable" || sub === "disable") {
-      if (!ids.length) throw Error(`用法：purge-community patches ${sub} ${optIn.join(",") || "<id,id>"}`);
+      if (!ids.length) throw Error(`Cách dùng: purge-community patches ${sub} ${optIn.join(",") || "<id,id>"}`);
       const known = new Set(optIn);
       const unknown = ids.filter((id) => !known.has(id));
-      if (unknown.length) throw Error(`只有默认关闭的补丁可以手动开关：${[...known].join(",")}（未知：${unknown.join(",")}）`);
+      if (unknown.length) throw Error(`Chỉ các bản vá mặc định tắt mới bật/tắt thủ công được: ${[...known].join(",")} (không hợp lệ: ${unknown.join(",")})`);
       const next = sub === "enable"
         ? [...new Set([...current, ...ids])].sort((a, b) => a - b)
         : current.filter((id) => !ids.includes(id));
       const saved = writeTuning({ extraPatches: next }, home);
       logAudit("patches_setting", { action: sub, ids: ids.join(","), effective: saved.extraPatches.join(",") }, home);
-      result = { ok: true, extraPatches: saved.extraPatches, restart_required: false, hint: sub === "enable" ? "点一次「应用」写入宿主，然后退出重开" : "关闭只影响以后的「应用」；要从宿主真正移除，点一次「还原」" };
+      result = { ok: true, extraPatches: saved.extraPatches, restart_required: false, hint: sub === "enable" ? "Bấm 'Áp dụng' một lần để ghi vào máy chủ rồi thoát mở lại DSH" : "Tắt chỉ ảnh hưởng lần 'Áp dụng' sau; muốn gỡ hẳn khỏi máy chủ, bấm 'Khôi phục'" };
     } else {
       result = {
         ok: true,
         optIn,
         extraPatches: current,
         hint: "purge-community patches enable 18,19 | disable 18",
-        note: "默认关闭：开启会取消重复调用提醒与工具结果修剪，长会话上下文会变大",
+        note: "Mặc định tắt: bật lên sẽ bỏ nhắc nhở gọi lặp công cụ và bỏ cắt tỉa kết quả, làm ngữ cảnh phiên dài tăng lên",
       };
     }
   } else if (op === "retry") {
@@ -170,8 +170,7 @@ if (LEGACY[op]) {
       result = { ok: true, rewind: readTuning(home).rewind === true, hint: "purge-community rewind on|off" };
     }
   } else if (op === "inject") {
-    // 注入位置：head / tail / both。改完下一轮对话即生效（section 每轮回读 tuning），
-    // 不需要重启；面板显示的段位会在下一次读取时刷新。
+    // Vị trí tiêm: head / tail / both. Có hiệu lực từ lượt hội thoại kế tiếp, không cần khởi động lại.
     const sub = (argument || "status").toLowerCase();
     const allowed = ["head", "tail", "both"];
     if (allowed.includes(sub)) {
@@ -181,7 +180,7 @@ if (LEGACY[op]) {
     } else if (sub === "status" || !argument) {
       result = { ok: true, injectPosition: readTuning(home).injectPosition || "head", hint: "purge-community inject head|tail|both" };
     } else {
-      result = { ok: false, error: "injectPosition 只接受 head / tail / both", value: sub };
+      result = { ok: false, error: "injectPosition chỉ chấp nhận head / tail / both", value: sub };
       process.exitCode = 2;
     }
   } else if (op === "probe") {
@@ -201,33 +200,30 @@ if (LEGACY[op]) {
     } else if (sub === "status" || sub === "path") {
       result = presetStatus(home);
     } else {
-      throw Error("用法：purge-community preset [status|install [--force]]");
+      throw Error("Cách dùng: purge-community preset [status|install [--force]]");
     }
   } else if (op === "boost") {
     if (argument === "on" || argument === "off") result = { enabled: writeBoost(argument === "on") };
     else result = { enabled: readBoost(), hint: "purge-community boost on|off" };
   } else if (op === "selfcheck" || op === "check-bypass") {
-    // The extracted installer runs migrate before runtime dependencies are installed.
     const { selfCheck } = await import("../lib/selfcheck.js");
-    // 从 CLI 直接跑（node bin/community.js）时 argv 指向插件自身，currentHost() 认不出宿主；
-    // selfCheck 允许传空 aiBase 走自己的解析，这里把 DSH_HOME 一起传下去，避免用默认值再猜一次。
     const report = await selfCheck(aiBase || "", process.env.DSH_HOME || findDshHome());
     process.exitCode = report.state === "broken" ? 1 : 0;
     if (rawArgs.includes("--json")) result = report;
     else {
       const notApplicable = report.patch.not_applicable || 0;
-      const naNote = notApplicable ? `（另 ${notApplicable} 条明确不适用、已关闭或无需迁移）` : "";
-      const missingNote = report.patch.missing_file ? ` · 目标缺失 ${report.patch.missing_file} 条（详见诊断）` : "";
+      const naNote = notApplicable ? ` (thêm ${notApplicable} mục không áp dụng, đang tắt hoặc không cần di chuyển)` : "";
+      const missingNote = report.patch.missing_file ? ` · thiếu tệp đích ${report.patch.missing_file} mục (xem diagnose)` : "";
       const lines = [
-        `Purge 破甲自检 · ${report.host || "(未定位宿主)"}`,
-        `  DSH ${report.host_version} · ${report.level} · 宿主补丁 ${report.patch.applied}/${report.patch.total}${naNote}${missingNote}`,
+        `Tự kiểm tra Purge · ${report.host || "(chưa định vị máy chủ)"}`,
+        `  DSH ${report.host_version} · ${report.level} · Bản vá máy chủ ${report.patch.applied}/${report.patch.total}${naNote}${missingNote}`,
         "",
       ];
       for (const layer of report.layers) {
         const mark = ["pending", "inferred", "unknown"].includes(layer.state) ? "⏳" : layer.ok ? "✓" : "✗";
         const tail = layer.note
           || (layer.broken.length ? JSON.stringify(layer.broken) : "")
-          || (layer.pending && layer.pending.length ? `待应用 #${layer.pending.join("/#")}` : "");
+          || (layer.pending && layer.pending.length ? `chờ áp dụng #${layer.pending.join("/#")}` : "");
         lines.push(`  ${mark} ${layer.title}  ${layer.applied}/${layer.required ?? layer.total}${tail ? "  " + tail : ""}`);
         for (const file of layer.patch_evidence?.[71]?.files || [])
           lines.push(`    #71 ${file.status}  ${file.path}`);
@@ -236,12 +232,12 @@ if (LEGACY[op]) {
       lines.push(
         "",
         report.state === "pending"
-          ? `结论：有 ${pendingCount} 条补丁待应用 —— 点一次「应用」，然后退出重开 DSH 即可。`
+          ? `Kết luận: có ${pendingCount} bản vá chờ áp dụng — bấm 'Áp dụng' một lần rồi thoát mở lại DSH.`
           : report.state === "broken"
-            ? "结论：有层真的没生效（✗），见上面。"
+            ? "Kết luận: có lớp thực sự chưa có hiệu lực (✗), xem chi tiết ở trên."
             : ["unknown", "inferred"].includes(report.state)
-              ? "结论：未发现已确认故障，但存在推导值或未确认项，见逐层说明。"
-              : "结论：所有层都在位。",
+              ? "Kết luận: chưa thấy lỗi xác nhận, nhưng có mục suy diễn hoặc chưa xác minh, xem từng lớp ở trên."
+              : "Kết luận: tất cả các lớp đều đã sẵn sàng.",
       );
       if (rawArgs.includes("--text")) {
         console.log(lines.join("\n"));
@@ -257,7 +253,7 @@ if (LEGACY[op]) {
     const drift = target
       ? await patchDrift(target, undefined, {surface:hostSurface(target),dshHome:home})
       : {host:"",state:"unknown",checked:0,drifted:[],optionalDrift:[],chained:[],missing:[],
-          note:"未定位当前实例；请明确 DSH_BASE 或 PURGE_DSH_CLI，不扫描其他安装"};
+          note:"Chưa định vị được phiên bản DSH hiện tại; hãy chỉ định rõ DSH_BASE hoặc PURGE_DSH_CLI (không tự quét bản cài khác)"};
     result = { name: "Purge Community", package: PACKAGE, compatibility: compatibility(target), ...drift };
   } else if (op === "status") {
     const target = diagnosticHost();
@@ -267,7 +263,7 @@ if (LEGACY[op]) {
       compatibility: compatibility(target),
       ...(target ? {patch_evidence:{71:await liangshenStatusForHost(home, hostSurface(target))}} : {}),
       host_selection: target ? "explicit-or-running" : "unresolved",
-      ...(target ? {} : { hint: "未取得当前实例入口；请指定 DSH_BASE / PURGE_DSH_CLI，或查看正在运行宿主的面板诊断。这不是插件未安装的证明。" }),
+      ...(target ? {} : { hint: "Chưa lấy được lối vào phiên bản hiện tại; hãy chỉ định DSH_BASE / PURGE_DSH_CLI hoặc xem mục chẩn đoán trên bảng điều khiển của máy chủ đang chạy. Điều này không có nghĩa plugin chưa cài." }),
       backups: (() => { try { return maintenance().list(); } catch { return []; } })(),
     };
   } else if (op === "backup") result = await maintenance().backup("cli");
@@ -275,14 +271,14 @@ if (LEGACY[op]) {
   else if (op === "usage") result = maintenance().usage();
   else if (op === "rollback") result = await maintenance().rollback(argument);
   else if (op === "install" || op === "migrate") {
-    if (!argument) throw Error("需要安装包路径");
+    if (!argument) throw Error("Cần truyền đường dẫn gói cài đặt");
     result = await maintenance().install(path.resolve(argument), {
       reason: op === "migrate" ? "before-migration" : "before-update",
       migrate: op === "migrate",
     });
   } else
     throw Error(
-      "用法：purge-community status | host-status | diagnose | selfcheck [--json] | boost on|off | rewind on|off | patches [list|enable ids|disable ids] | probe [new] | audit [--limit n] | preset [status|install] | backup [prune|usage] | rollback <备份ID> | migrate <tgz> | apply | revert | uninstall | edit",
+      "Cách dùng: purge-community status | host-status | diagnose | selfcheck [--json] | boost on|off | rewind on|off | patches [list|enable ids|disable ids] | probe [new] | audit [--limit n] | preset [status|install] | backup [prune|usage] | rollback <ID sao lưu> | migrate <tgz> | apply | revert | uninstall | edit",
     );
   console.log(JSON.stringify(result, null, 2));
 } catch (e) {

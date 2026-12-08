@@ -480,7 +480,7 @@ export function PurgifySection({
               if (d.manualQuit) {
                 setNotice({
                   kind: "ok",
-                  text: "补丁已写入磁盘，当前进程尚未加载。换包助手等待你完整退出（macOS 用 ⌘Q，Windows 从系统托盘退出）。确认换包完成后再手动打开 DSH，不会自动重启。",
+                  text: "Bản vá đã ghi xuống đĩa nhưng tiến trình hiện tại chưa nạp. Hãy thoát hoàn toàn DSH (macOS: ⌘Q, Windows: thoát từ khay hệ thống) rồi tự mở lại.",
                 });
                 setAskRestart(false);
                 refreshStatus();
@@ -537,7 +537,7 @@ export function PurgifySection({
         rejectNeedPrompt(t);
         return;
       }
-      if (!d || !d.ok) throw new Error((d && d.error) || "保存失败");
+      if (!d || !d.ok) throw new Error((d && d.error) || "Lưu thất bại");
       const unchanged = readPromptBox() === content;
       if (unchanged && typeof d.content === "string") {
         overrideRef.current = d.content;
@@ -547,7 +547,7 @@ export function PurgifySection({
         kind: "ok",
         text: unchanged
           ? t("saved.override")
-          : "已保存提交的版本；当前修改尚未保存。",
+          : "Đã lưu phiên bản gửi đi; chỉnh sửa hiện tại chưa được lưu.",
       });
     } catch (e) {
       if (ticket === actionTicket.current)
@@ -569,7 +569,7 @@ export function PurgifySection({
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ content }),
       });
-      if (!d || !d.ok) throw new Error((d && d.error) || "保存失败");
+      if (!d || !d.ok) throw new Error((d && d.error) || "Lưu thất bại");
       const unchanged = ownRef.current === content;
       if (unchanged && typeof d.content === "string") {
         ownRef.current = d.content;
@@ -578,7 +578,7 @@ export function PurgifySection({
       setNotice({
         kind: "ok",
         text: !unchanged
-          ? "已保存提交的版本；当前修改尚未保存。"
+          ? "Đã lưu phiên bản gửi đi; chỉnh sửa hiện tại chưa được lưu."
           : d.dropped > 0
             ? t("saved.own.dropped", { n: d.dropped })
             : t("saved.own"),
@@ -622,7 +622,7 @@ export function PurgifySection({
           kind: "ok",
           text: unchanged
             ? tr("saved.restoreInject")
-            : "已恢复默认值；当前修改尚未保存。",
+            : "Đã khôi phục mặc định; chỉnh sửa hiện tại chưa được lưu.",
         });
       })
       .catch((e) => {
@@ -895,7 +895,7 @@ export function PurgifySection({
         ? h(
             "p",
             { className: "dshpp-status-note" },
-            sealedReady ? "宿主还没解开：点「应用」" : t("metric.unlocated"),
+            sealedReady ? "Máy chủ chưa giải nén: bấm «Áp dụng»" : t("metric.unlocated"),
           )
         : null,
       noticeNode(notice),
@@ -928,7 +928,7 @@ export function PurgifySection({
       h(
         "details",
         null,
-        h("summary", null, "高级选项"),
+        h("summary", null, "Tùy chọn nâng cao"),
         h(HooksDenySection, { onSaved: refreshStatus }),
       ),
       askUninstall
@@ -1063,7 +1063,7 @@ export function PurgifySection({
       h("textarea", {
         className: "dshpp-area",
         ref: promptAreaRef,
-        "aria-label": "提示词内容",
+        "aria-label": "Nội dung prompt",
         disabled: !overrideLoaded,
         value: override,
         onChange: (e) => {
@@ -1113,7 +1113,7 @@ export function PurgifySection({
       ),
       h("textarea", {
         className: "dshpp-area",
-        "aria-label": "服务器名单",
+        "aria-label": "Danh sách máy chủ",
         disabled: !ownLoaded,
         value: ownServers,
         onChange: (e) => {
