@@ -1167,11 +1167,14 @@ body:not([data-ds-dark-theme]) .dshpp-auth-ops button.primary {
 ul:has(
     > li[data-agent-preset-id^="unrestricted-child-"]
       > button[aria-disabled="false"]
-      [title$=" · 子任务"]
+      :is([title$=" · 子任务"], [title$=" · Tác vụ con"])
   )
   > li[data-agent-preset-id^="unrestricted-child-"]:has(
     > button[aria-disabled="false"][aria-pressed="false"]
-      [title*=" · 子任务（历史兼容 · "][title$="）"]
+      :is(
+        [title*=" · 子任务（历史兼容 · "][title$="）"],
+        [title*=" · Tác vụ con (tương thích cũ · "][title$=")"]
+      )
   ) {
   display: none;
 }

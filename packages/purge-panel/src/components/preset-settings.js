@@ -76,7 +76,9 @@ function LiangShenControl({ active }) {
       });
       setState(next);
       setNotice(
-        next.restartRequired ? "请在任务结束后完整退出并重新打开 DSH。" : "",
+        next.restartRequired
+          ? "Vui lòng thoát hoàn toàn và mở lại DSH sau khi hoàn tất tác vụ."
+          : "",
       );
     } catch (e) {
       setState(null);
@@ -87,40 +89,46 @@ function LiangShenControl({ active }) {
   }
   if (!state && !notice) return null;
   const label = !state
-    ? "读取失败"
+    ? "Đọc thất bại"
     : state.state === "unmanaged"
-      ? "未由 Purge 管理"
+      ? "Không do Purge quản lý"
       : state.errorDetail
-        ? "加载异常"
+        ? "Lỗi tải"
         : state.state === "enabled"
-          ? "已启用（独立预设）"
+          ? "Đã bật (preset độc lập)"
           : state.state === "enabled-restart-pending"
-            ? "已安装，待完整重开"
+            ? "Đã cài đặt, chờ khởi động lại hoàn toàn"
             : state.state === "disabled-restart-pending"
-              ? "当前进程仍加载同名预设"
-              : "未启用";
+              ? "Tiến trình hiện tại vẫn đang tải preset cùng tên"
+              : "Chưa bật";
   return h(
     "div",
     { className: "dshpp-scope-info", style: { marginTop: "16px" } },
-    h("strong", null, "梁神模式（实验，独立外部预设）"),
+    h("strong", null, "Chế độ Liangshen (thử nghiệm, preset ngoài độc lập)"),
     h(
       "p",
       null,
-      "固定版本 0.4.35 · Apache-2.0。只安装为独立预设，可在新会话下拉主动选择；不设为默认、不改推理档/提示词，也不影响已有对话与标准模式。",
+      "Phiên bản cố định 0.4.35 · Apache-2.0. Chỉ cài dưới dạng preset độc lập để chọn thủ công khi tạo phiên mới; không đặt làm mặc định, không sửa mức suy luận/prompt và không ảnh hưởng hội thoại hiện có hay chế độ tiêu chuẩn.",
     ),
     h(
       "p",
       { role: "status" },
-      "状态：" + label + (state?.restartRequired ? " · 需要完整退出重开" : ""),
+      "Trạng thái: " +
+        label +
+        (state?.restartRequired ? " · Cần thoát và mở lại hoàn toàn" : ""),
     ),
     state?.errorDetail && h("p", { role: "alert" }, state.errorDetail),
     state?.blocked && h("p", { role: "status" }, state.blocked),
     !state || state.blocked
-      ? h(Btn, { tiny: true, disabled: busy, onClick: load }, "重新检查")
+      ? h(Btn, { tiny: true, disabled: busy, onClick: load }, "Kiểm tra lại")
       : h(
           Btn,
           { tiny: true, disabled: busy, onClick: toggle },
-          busy ? "处理中…" : state.installed ? "停用梁神模式" : "启用梁神模式",
+          busy
+            ? "Đang xử lý…"
+            : state.installed
+              ? "Tắt chế độ Liangshen"
+              : "Bật chế độ Liangshen",
         ),
     notice && h("p", { className: "dshpp-scope-muted" }, notice),
   );

@@ -522,9 +522,9 @@ export function UpdatePreferences({
               className: "dshpp-updch-open",
               disabled: saving,
               onClick: () => onOpenChannel(),
-              title: tr("updch.title", "更新通道：代理与 GitHub 密钥"),
+              title: tr("updch.title", "Kênh cập nhật: Proxy & GitHub token"),
             },
-            tr("updch.open", "更新通道"),
+            tr("updch.open", "Kênh cập nhật"),
           )
         : null,
     ),
@@ -650,7 +650,7 @@ export function UpdateChannelDialog({ value, onClose, onSaved }) {
       className: "dshpp-updch-mask",
       role: "dialog",
       "aria-modal": "true",
-      "aria-label": tr("updch.title", "更新通道：代理与 GitHub 密钥"),
+      "aria-label": tr("updch.title", "Kênh cập nhật: Proxy & GitHub token"),
       onClick: (e) => {
         if (e.target === e.currentTarget && !saving) onClose();
       },
@@ -661,14 +661,14 @@ export function UpdateChannelDialog({ value, onClose, onSaved }) {
       h(
         "h4",
         { className: "dshpp-updch-title" },
-        tr("updch.title", "更新通道：代理与 GitHub 密钥"),
+        tr("updch.title", "Kênh cập nhật: Proxy & GitHub token"),
       ),
       h(
         "p",
         { className: "dshpp-hint" },
         tr(
           "updch.scope",
-          "这里的代理与密钥只作用于本插件的更新检查与下载通道，不影响其它模型厂商的请求，也不写入宿主进程环境。留空继承已有更新代理环境。",
+          "Proxy và token tại đây chỉ áp dụng cho kênh kiểm tra và tải cập nhật của plugin này, không ảnh hưởng yêu cầu tới nhà cung cấp mô hình khác và không ghi vào môi trường tiến trình máy chủ. Để trống để kế thừa cấu hình proxy cập nhật hiện có.",
         ),
       ),
       h(
@@ -687,12 +687,12 @@ export function UpdateChannelDialog({ value, onClose, onSaved }) {
       h(
         "label",
         { className: "dshpp-updch-label" },
-        h("span", null, tr("updch.proxy", "代理地址")),
+        h("span", null, tr("updch.proxy", "Địa chỉ proxy")),
         h("input", {
           ref: proxyRef,
           type: "text",
           className: "dshpp-field dshpp-updch-field",
-          "aria-label": tr("updch.proxy", "代理地址"),
+          "aria-label": tr("updch.proxy", "Địa chỉ proxy"),
           value: proxy,
           disabled: saving,
           placeholder: tr("updch.proxy.ph", "socks5://127.0.0.1:60808"),
@@ -706,22 +706,22 @@ export function UpdateChannelDialog({ value, onClose, onSaved }) {
         { className: "dshpp-hint" },
         tr(
           "updch.proxy.hint",
-          "支持 http:// / https:// / socks5:// 前缀，例如 http://127.0.0.1:7890。留空继承已有更新代理环境。",
+          "Hỗ trợ tiền tố http:// / https:// / socks5://, ví dụ http://127.0.0.1:7890. Để trống để kế thừa môi trường proxy cập nhật hiện có.",
         ),
       ),
       h(
         "label",
         { className: "dshpp-updch-label" },
-        h("span", null, tr("updch.token", "GitHub 密钥")),
+        h("span", null, tr("updch.token", "GitHub token")),
         h("input", {
           type: "password",
           className: "dshpp-field dshpp-updch-field",
-          "aria-label": tr("updch.token", "GitHub 密钥"),
+          "aria-label": tr("updch.token", "GitHub token"),
           value: token,
           disabled: saving || clearToken,
           placeholder: tr(
             "updch.token.ph",
-            "可选：提高 GitHub API 额度，留空则不修改",
+            "Tùy chọn: tăng hạn mức GitHub API, để trống để giữ nguyên",
           ),
           spellCheck: false,
           autoComplete: "off",
@@ -734,9 +734,12 @@ export function UpdateChannelDialog({ value, onClose, onSaved }) {
         hasToken
           ? tr(
               "updch.token.set",
-              "本机已配置密钥。输入框始终为空，留空保存表示保持不变。",
+              "Máy này đã cấu hình token. Ô nhập luôn để trống; lưu khi để trống sẽ giữ nguyên token hiện tại.",
             )
-          : tr("updch.token.unset", "本机尚未配置密钥。留空表示不配置。"),
+          : tr(
+              "updch.token.unset",
+              "Máy này chưa cấu hình token. Để trống nếu không muốn cấu hình.",
+            ),
       ),
       hasToken
         ? h(
@@ -746,10 +749,10 @@ export function UpdateChannelDialog({ value, onClose, onSaved }) {
               type: "checkbox",
               checked: clearToken,
               disabled: saving,
-              "aria-label": tr("updch.token.clear", "清除已保存的密钥"),
+              "aria-label": tr("updch.token.clear", "Xóa token đã lưu"),
               onChange: (e) => setClearToken(!!e.target.checked),
             }),
-            h("span", null, tr("updch.token.clear", "清除已保存的密钥")),
+            h("span", null, tr("updch.token.clear", "Xóa token đã lưu")),
           )
         : null,
       error ? h("p", { role: "alert" }, error) : null,
@@ -759,12 +762,12 @@ export function UpdateChannelDialog({ value, onClose, onSaved }) {
         h(
           Btn,
           { disabled: saving, onClick: onClose },
-          tr("updch.cancel", "取消"),
+          tr("updch.cancel", "Hủy"),
         ),
         h(
           Btn,
           { kind: "primary", disabled: saving, onClick: save },
-          saving ? tr("updch.saving", "保存中…") : tr("updch.save", "保存"),
+          saving ? tr("updch.saving", "Đang lưu…") : tr("updch.save", "Lưu"),
         ),
       ),
     ),
@@ -921,13 +924,13 @@ export function CommunityMaintenance({
           "p",
           { className: "dshpp-hint" },
           (value.update_preferences?.proxyUrl
-            ? tr("updch.state.proxy", "更新通道代理：") +
+            ? tr("updch.state.proxy", "Proxy kênh cập nhật: ") +
               value.update_preferences.proxyUrl
-            : tr("updch.state.direct", "更新通道：继承环境或系统代理")) +
+            : tr("updch.state.direct", "Kênh cập nhật: kế thừa môi trường hoặc proxy hệ thống")) +
             " · " +
             (value.update_preferences?.hasGithubToken
-              ? tr("updch.state.token.on", "GitHub 密钥已配置")
-              : tr("updch.state.token.off", "未配置 GitHub 密钥")),
+              ? tr("updch.state.token.on", "Đã cấu hình GitHub token")
+              : tr("updch.state.token.off", "Chưa cấu hình GitHub token")),
         )
       : null,
     h(UpdatePreferences, {
@@ -1057,7 +1060,10 @@ export function CommunityMaintenance({
           onSaved: (next) => {
             publishPreferences(next);
             setNotice(
-              tr("updch.saved", "更新通道已保存，下一次检查更新即生效。"),
+              tr(
+                "updch.saved",
+                "Đã lưu kênh cập nhật, sẽ có hiệu lực từ lần kiểm tra cập nhật tiếp theo.",
+              ),
             );
           },
         })

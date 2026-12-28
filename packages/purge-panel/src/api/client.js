@@ -171,7 +171,9 @@ async function requestJson(p, init, timeout = apiTimeoutMs(p, init)) {
     const msg = String((e && e.message) || e || "");
     if (!e?.status && /failed to fetch|networkerror|load failed/i.test(msg)) {
       throw Object.assign(
-        new Error("连不上接口，请确认 dsh 还在跑后 Ctrl+F5"),
+        new Error(
+          "Không kết nối được API, vui lòng kiểm tra DSH còn đang chạy rồi nhấn Ctrl+F5",
+        ),
         { disconnected: true },
       );
     }

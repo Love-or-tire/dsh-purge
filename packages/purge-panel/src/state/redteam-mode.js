@@ -9,6 +9,7 @@ export function isRedteamPresetId(value) {
   if (!text) return false;
   if (text === "redteam") return true;
   if (/^red[\s_-]*team$/i.test(text)) return true;
+  if (/chế độ red[\s_-]*team/i.test(text)) return true;
   const label = text.replace(/不是红队/g, "").replace(/非红队/g, "");
   if (/红队/.test(label)) return true;
   return false;
@@ -93,18 +94,28 @@ export function isRedteamModeActive(
       const text = String(el.textContent || "")
         .replace(/\s+/g, " ")
         .trim();
-      if (/红队模式/.test(text) || /^RedTeam\b/i.test(text)) return true;
+      if (
+        /红队模式/.test(text) ||
+        /^RedTeam\b/i.test(text) ||
+        /Chế độ Red[\s_-]*Team/i.test(text)
+      )
+        return true;
     }
   } catch {
     /* ignore */
   }
   try {
     const labels = document.querySelectorAll(
-      "[class*='label' i][class*='preset' i], [class*='presetLabel' i], [title*='红队'], [title*='RedTeam']",
+      "[class*='label' i][class*='preset' i], [class*='presetLabel' i], [title*='红队'], [title*='RedTeam'], [title*='Red Team']",
     );
     for (const el of labels) {
       const text = String(el.textContent || "").trim();
-      if (/红队模式/.test(text) || /^RedTeam\b/i.test(text)) return true;
+      if (
+        /红队模式/.test(text) ||
+        /^RedTeam\b/i.test(text) ||
+        /Chế độ Red[\s_-]*Team/i.test(text)
+      )
+        return true;
       if (isRedteamPresetId(text)) return true;
     }
   } catch {

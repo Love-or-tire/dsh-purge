@@ -1,140 +1,140 @@
-# 安装、升级与故障排查
+# Cài đặt, Nâng cấp và Xử lý sự cố
 
-当前版本 **1.9.6**。面向用户与协助安装的 Agent。支持的安装器环境：Linux CLI/Web；macOS Desktop；Windows 11 的 PowerShell 5.1/7。完整 Windows 宿主补丁及界面验收与安装器测试分开，不能因安装通过就宣称全部功能正常。
+Phiên bản hiện tại **1.9.6**. Tài liệu dành cho người dùng và Agent hỗ trợ cài đặt. Các môi trường trình cài đặt được hỗ trợ: **Linux CLI/Web**; **macOS Desktop**; **PowerShell 5.1/7 trên Windows 11**. Việc kiểm thử đầy đủ bản vá máy chủ và giao diện trên Windows tách biệt với kiểm thử trình cài đặt, không thể chỉ vì cài đặt thành công mà tuyên bố mọi tính năng đều hoạt động bình thường.
 
-## 安装前
+## Trước khi cài đặt
 
-- 确认用户授权，读取实际 DSH 版本和应用路径，先打开一次完成 profile 初始化。
-- 默认数据目录 `~/.dsh`；旧 Desktop CLI 默认 profile `desktop`；带独立 `@deepseek-ai/dsh` CLI 的新桌面壳及 CLI/Web 默认 `web`。不同目录/profile 必须显式指定，不能自动选另一个实例。
-- 保留正在运行的任务；安装不会停止进程或自动重启。用户在任务结束后手动重开。
-- 不需要管理员权限或全局 Node/pnpm；Desktop 入口使用该应用的 Electron 运行时和 CLI。遇到权限问题先核对路径，不建议盲目提权。
+- Xác nhận sự ủy quyền của người dùng, đọc phiên bản DSH thực tế và đường dẫn ứng dụng, mở ứng dụng trước một lần để hoàn tất khởi tạo profile.
+- Thư mục dữ liệu mặc định là `~/.dsh`; Desktop CLI cũ mặc định dùng profile `desktop`; vỏ desktop mới kèm `@deepseek-ai/dsh` CLI độc lập và CLI/Web mặc định dùng `web`. Thư mục/profile khác bắt buộc phải chỉ định tường minh, không được tự ý chọn một thực thể khác.
+- Giữ nguyên các tác vụ đang chạy; quá trình cài đặt sẽ không dừng tiến trình hay tự động khởi động lại. Người dùng sẽ tự mở lại sau khi kết thúc tác vụ.
+- Không yêu cầu quyền quản trị viên hoặc Node/pnpm toàn cục; lối vào Desktop dùng chính Electron runtime và CLI của ứng dụng đó. Khi gặp lỗi quyền truy cập, kiểm tra lại đường dẫn trước, không khuyến khích nâng quyền mù quáng.
 
 <a id="android-profile-access"></a>
 
-### dsh-go 手机本机引擎提示 EACCES
+### Lỗi EACCES trên engine cục bộ điện thoại dsh-go
 
-手机本机引擎使用 Android 分配给 App 的身份读写 profile。proot 终端中显示的 `root` 可能是模拟身份。宿主 Android 的真实 root 可以写出只有它自己能读的文件，导致安装命令成功，App 下次启动却读不到自己的 `package.json`。使用 App 内插件管理，或从该 App 自己的终端操作。手机通过 SSH 连接电脑时，要检查的是电脑上的 profile。
+Engine cục bộ trên điện thoại sử dụng danh tính Android cấp cho App để đọc/ghi profile. Quyền `root` hiển thị trong terminal `proot` có thể là danh tính giả lập. Quyền root thật của Android chủ có thể ghi ra những tệp chỉ mình nó đọc được, khiến lệnh cài đặt báo thành công nhưng lần mở sau App không đọc được `package.json` của chính mình. Hãy sử dụng trình quản lý plugin tích hợp trong App, hoặc thao tác từ terminal của chính App đó. Khi điện thoại kết nối tới máy tính qua SSH, đối tượng cần kiểm tra là profile trên máy tính.
 
-遇到 `EACCES` 时，在 **App 自己的终端**核对报错所指的 profile。以下是默认 web profile 的只读检查，使用其他 profile 时把最后的 `web` 改成实际名称。
+Khi gặp `EACCES`, hãy kiểm tra profile mà lỗi trỏ tới trong **terminal của chính App**. Dưới đây là lệnh kiểm tra chỉ đọc cho profile `web` mặc định; nếu dùng profile khác hãy thay `web` ở cuối bằng tên thực tế:
 
 ```sh
 profile="${DSH_HOME:-$HOME/.dsh}/profiles/web"
 ls -ldn "$profile" "$profile/package.json" "$profile/node_modules/.bin" "$profile/.plugin-manager"
 if [ -r "$profile/package.json" ]; then
-  echo '当前身份可读 package.json'
+  echo 'Danh tính hiện tại đọc được package.json'
 else
-  echo '请核对上面的路径、目录遍历权限和文件属主'
+  echo 'Vui lòng kiểm tra lại đường dẫn, quyền duyệt thư mục và chủ sở hữu tệp ở trên'
 fi
 ```
 
-proot 显示的数字 UID 也可能经过映射，以 App 身份的实际读取结果为准。若报错是 `rename`，另核对错误中列出的父目录是否允许 App 写入和遍历。缺少某个可选目录本身不能证明权限有问题。保留原始路径和错误码，避免对整个 App 数据目录递归改权限。
+UID dạng số hiển thị bởi `proot` cũng có thể đã qua ánh xạ, hãy lấy kết quả đọc thực tế dưới danh tính App làm chuẩn. Nếu lỗi báo là `rename`, kiểm tra thêm xem thư mục cha được liệt kê trong lỗi có cho phép App ghi và duyệt hay không. Việc thiếu một thư mục tùy chọn nào đó tự thân nó không chứng minh có lỗi quyền. Giữ lại đường dẫn gốc và mã lỗi, tránh đổi quyền đệ quy lên toàn bộ thư mục dữ liệu của App.
 
 <a id="install-addresses"></a>
 
-## 安装窗口里的三个地址
+## Ba địa chỉ trong cửa sổ cài đặt
 
-| 你正在做什么 | DSH 字段 | 填什么 |
+| Bạn đang làm gì | Trường trong DSH | Điền gì |
 | --- | --- | --- |
-| 在「发现」里找到插件 | 添加索引源 | `https://kingcharleslzy-ai.github.io/dsh-purge/index.json` |
-| 在「添加插件」里直接安装 | 包名或地址 | 打开[最新稳定发行](https://github.com/kingcharleslzy-ai/dsh-purge/releases/latest)，复制 Assets 中带版本号的 `dsh-purge-community-版本号.tgz` 下载链接 |
-| 下载插件依赖（如 `yaml`） | 安装源（npm registry） | 通常保留原值；公共 npm 源是 `https://registry.npmjs.org/`，使用私有源的用户沿用有效配置 |
+| Tìm plugin trong mục "Khám phá" | Thêm nguồn chỉ mục | `https://kingcharleslzy-ai.github.io/dsh-purge/index.json` |
+| Cài trực tiếp trong mục "Thêm plugin" | Tên gói hoặc địa chỉ | Mở [Bản phát hành ổn định mới nhất](https://github.com/kingcharleslzy-ai/dsh-purge/releases/latest), sao chép liên kết tải `dsh-purge-community-phiên_bản.tgz` có số phiên bản trong phần Assets |
+| Tải phụ thuộc của plugin (như `yaml`) | Nguồn cài đặt (npm registry) | Thường giữ nguyên giá trị gốc; nguồn npm công cộng là `https://registry.npmjs.org/`, người dùng nguồn riêng giữ nguyên cấu hình đang hoạt động |
 
-从市场卡片点「安装」时，DSH 已经知道要装哪个插件，无需再填「包名或地址」。
+Khi bấm "Cài đặt" từ thẻ trên chợ plugin, DSH đã biết cần cài plugin nào nên không cần điền lại "Tên gói hoặc địa chỉ".
 
-**如果日志出现 `ERR_PNPM_FETCH_404` 且请求路径是 `github.com/…/yaml`**，说明 pnpm 正在向 GitHub 仓库查询 npm 依赖。即使市场卡片的仓库和版本都正确，DSH 仍可能沿用安装窗口上次选择的自定义源，或宿主配置的首选源。
+**Nếu nhật ký xuất hiện `ERR_PNPM_FETCH_404` và đường dẫn yêu cầu là `github.com/…/yaml`**, điều đó cho thấy pnpm đang truy vấn phụ thuộc npm tới kho GitHub. Ngay cả khi kho lưu trữ và phiên bản trên thẻ chợ đều đúng, DSH vẫn có thể dùng lại nguồn tùy chỉnh đã chọn ở lần cài đặt trước hoặc nguồn ưu tiên do máy chủ cấu hình.
 
-重试时，打开「插件 → 添加插件」，在「包名或地址」粘贴上表的 TGZ 下载链接，展开「安装源」，选择「npm 官方源」或有效的私有 npm 源，再提交。若仍失败，保留第一条失败请求的主机、路径和状态码供排查，隐去凭证。Git 仓库或 TGZ 本身下载失败要按对应地址查网络。
+Khi thử lại, mở **Plugin → Thêm plugin**, dán liên kết tải TGZ ở bảng trên vào ô "Tên gói hoặc địa chỉ", mở rộng mục "Nguồn cài đặt", chọn **Nguồn chính thức npm** hoặc nguồn npm riêng hợp lệ rồi gửi lại. Nếu vẫn thất bại, giữ lại host, đường dẫn và mã trạng thái của yêu cầu lỗi đầu tiên để kiểm tra, nhớ ẩn thông tin xác thực. Nếu bản thân kho Git hoặc tệp TGZ tải thất bại thì kiểm tra mạng theo đúng địa chỉ tương ứng.
 
-## 升级后显示 application: failed，提示缺少模块导出
+## Báo `application: failed` sau khi nâng cấp, nhắc thiếu module export
 
-从旧版升级到 1.7.27 时，如果日志出现 `failed to import`，并指出缺少 `resolveWithinRoots` 或 `manualApplyProfileError`，请分别检查安装和运行状态。插件列表中的 `installed=true` 和 `enabled=true` 只说明包已登记并选用。即使新进程能导入全部入口，正在运行的宿主也可能仍保留旧模块。
+Khi nâng cấp từ bản cũ lên 1.7.27, nếu nhật ký xuất hiện `failed to import` và chỉ ra thiếu `resolveWithinRoots` hoặc `manualApplyProfileError`, hãy kiểm tra riêng trạng thái cài đặt và trạng thái chạy. Các giá trị `installed=true` và `enabled=true` trong danh sách plugin chỉ cho biết gói đã được đăng ký và chọn dùng. Ngay cả khi tiến trình mới nhập được toàn bộ lối vào, máy chủ đang chạy vẫn có thể đang giữ module cũ.
 
-1. 等待安装命令结束，保留首次报错。若安装器报告下载、校验或写入失败，先处理对应错误。
-2. 安装完成后先保存任务。完全退出对应的 Desktop 或停止该 Web 实例，再用相同 profile 启动一次。仅刷新网页不会重新启动后台服务。
-3. 核对本次启动的宿主日志，确认没有重复的导入错误，且 Purge 面板能打开并读取状态。无需重新应用、删除 profile 或清空依赖目录。
-4. 若新进程仍失败，保留宿主版本、升级前后插件版本、安装入口以及第一条导入错误和文件位置。请对个人目录脱敏，勿提交密钥或完整配置。
+1. Đợi lệnh cài đặt kết thúc và giữ lại thông báo lỗi đầu tiên. Nếu trình cài đặt báo lỗi tải xuống, kiểm tra hoặc ghi tệp, hãy xử lý lỗi tương ứng trước.
+2. Sau khi cài đặt xong, lưu công việc lại trước. Thoát hoàn toàn bản Desktop tương ứng hoặc dừng thực thể Web đó, rồi khởi chạy lại một lần với đúng profile cũ. Chỉ làm mới trang web sẽ không khởi động lại dịch vụ nền.
+3. Kiểm tra nhật ký máy chủ của lần khởi động này, xác nhận không lặp lại lỗi import và bảng điều khiển Purge mở được, đọc được trạng thái. Không cần áp dụng lại, xóa profile hay xóa thư mục phụ thuộc.
+4. Nếu tiến trình mới vẫn lỗi, giữ lại phiên bản máy chủ, phiên bản plugin trước và sau khi nâng cấp, lối vào cài đặt cùng lỗi import đầu tiên và vị trí tệp. Vui lòng ẩn danh thư mục cá nhân, không gửi kèm khóa bí mật hoặc cấu hình đầy đủ.
 
-## 手动选择插件源码目录
+## Cài từ thư mục mã nguồn thủ công
 
-从 GitHub 下载 Source code ZIP 或 clone 后，进入同时含有插件的 `package.json` 和 `package-lock.json` 的目录。在该目录用 Node.js 和 npm 执行以下两条命令，两条均成功后再去 DSH 选择这个目录。下载 ZIP 的外层解压目录可能还有一层同名子目录。
+Sau khi tải Source code ZIP từ GitHub hoặc `git clone`, di chuyển vào thư mục chứa đồng thời `package.json` và `package-lock.json` của plugin. Dùng Node.js và npm chạy hai lệnh sau trong thư mục đó; đợi cả hai thành công rồi mới vào DSH chọn thư mục này. Thư mục giải nén ngoài cùng của tệp ZIP tải về có thể còn một thư mục con trùng tên bên trong.
 
 ```sh
 npm ci --omit=dev --ignore-scripts
-node --input-type=module -e "await import('./lib/index.js'); console.log('插件入口加载成功')"
+node --input-type=module -e "await import('./lib/index.js'); console.log('Tải lối vào plugin thành công')"
 ```
 
-源码归档不包含运行依赖。报错若点名缺少 `yaml`，先核对执行目录和 npm 的退出状态。其它模块或语法错误请保留原报错。通过官方 CLI 添加发行 TGZ 时由包管理器解析依赖。
+Bản lưu trữ mã nguồn không bao gồm phụ thuộc chạy. Nếu lỗi chỉ đích danh thiếu `yaml`, kiểm tra lại thư mục thực thi và trạng thái thoát của npm. Với các lỗi module hoặc cú pháp khác, giữ nguyên thông báo lỗi gốc. Khi thêm TGZ phát hành qua CLI chính thức, trình quản lý gói sẽ tự phân giải phụ thuộc.
 
-## pnpm 源码工作区的 Web 升级与回滚
+## Nâng cấp và hoàn tác Web trong workspace nguồn pnpm
 
-从工作区启动时，先核对运行进程的入口、`DSH_HOME` 和 profile。工作区包名应为 `@deepseek-ai/dsh`，读取它的 `package.json` 中声明的 `bin.dsh`。链接解析到 `apps/cli` 属于正常布局。修订版使用该包的入口进行升级和回滚。
+Khi khởi chạy từ workspace, trước tiên kiểm tra lối vào của tiến trình đang chạy, `DSH_HOME` và profile. Tên gói workspace phải là `@deepseek-ai/dsh`, đọc trường `bin.dsh` khai báo trong `package.json` của nó. Liên kết trỏ tới `apps/cli` là bố cục bình thường. Bản sửa đổi dùng lối vào của gói này để nâng cấp và hoàn tác.
 
-旧版若在面板中提示“无法定位当前 DSH 实例的 CLI”，可先从**同一工作区**运行官方 CLI，在当前 profile 上添加已验证 SHA256 的新版发行包。例如对于报告中的 rc.2 布局，在工作区根目录执行 `node ./apps/cli/lib/bin.js plugin --profile web add ./dsh-purge-community.tgz`。前提是该文件为已核验的本地发行包，且当前终端的 DSH_HOME 与运行服务一致；其它布局按实际 bin 和 profile 替换。等用户手动重开服务，再验收面板升级和回滚。
+Nếu bản cũ trên bảng điều khiển báo "Không thể định vị CLI của thực thể DSH hiện tại", có thể chạy CLI chính thức từ **cùng workspace đó**, thêm gói phát hành mới đã xác minh SHA256 vào profile hiện tại. Ví dụ với bố cục rc.2 được báo cáo, chạy tại thư mục gốc workspace: `node ./apps/cli/lib/bin.js plugin --profile web add ./dsh-purge-community.tgz`. Điều kiện là tệp đó phải là gói phát hành cục bộ đã kiểm tra, và `DSH_HOME` của terminal hiện tại khớp với dịch vụ đang chạy; với bố cục khác hãy thay bằng `bin` và `profile` thực tế. Đợi người dùng khởi động lại dịch vụ thủ công rồi mới nghiệm thu nâng cấp và hoàn tác trên bảng điều khiển.
 
-## 新桌面布局与更新镜像（1.6.75）
+## Bố cục Desktop mới và mirror cập nhật (1.6.75)
 
-Windows 的 `DSH Desktop.exe` 与旧 `DeepSeek Harness.exe` 都可作为候选；仍需核对包内 CLI 身份。新布局从 `@deepseek-ai/dsh/package.json` 的 `bin` 读取入口，沿用同一安装的 `harness-node-entry.mjs`、打包 pnpm 和锁恢复启动器。不要为了绕过“pnpm 找不到”安装全局 pnpm 或选另一份 DSH。若多个候选并存，用 `-DshExe` 明确指定。自定义 profile 始终用 `-Profile` / `--profile` 指定，缺少初始化时停止，不搬迁用户数据猜测匹配。
+Trên Windows, cả `DSH Desktop.exe` và `DeepSeek Harness.exe` cũ đều có thể làm ứng viên; vẫn cần đối chiếu danh tính CLI bên trong gói. Bố cục mới đọc lối vào từ `bin` trong `@deepseek-ai/dsh/package.json`, tiếp tục dùng `harness-node-entry.mjs`, pnpm đóng gói sẵn và trình khởi chạy khôi phục khóa của cùng bản cài đặt đó. Không cài pnpm toàn cục hoặc chọn một bản DSH khác chỉ để lách lỗi "không tìm thấy pnpm". Nếu có nhiều ứng viên cùng tồn tại, dùng `-DshExe` để chỉ định rõ. Profile tùy chỉnh luôn phải chỉ định bằng `-Profile` / `--profile`; nếu thiếu bước khởi tạo thì dừng lại, không di chuyển dữ liệu người dùng để đoán khớp.
 
-`sealed_host: true` 表示在 `app.asar` 中识别到宿主，尚不是可写解包目录。诊断不再把它当作“没有宿主”，也不会把虚拟归档路径交给直接文件写入。已有解包目录损坏时，继续报告缺失或读取失败。
+`sealed_host: true` nghĩa là đã nhận diện được máy chủ trong `app.asar`, chưa phải thư mục giải nén có thể ghi. Công cụ chẩn đoán không còn coi đó là "không có máy chủ", và cũng không giao đường dẫn lưu trữ ảo cho thao tác ghi tệp trực tiếp. Khi thư mục giải nén có sẵn bị hỏng, hệ thống vẫn tiếp tục báo thiếu hoặc lỗi đọc.
 
-插件的「更新通道」可保存可选 HTTPS 镜像前缀，如 `https://gh-proxy.org/`。镜像覆盖发行查询、raw 元数据与包传输；GitHub Token 不发给镜像，包括镜像发起的重定向。代理与镜像可同时使用，只影响插件更新请求，不改系统或模型代理。显式清空镜像后停用；旧配置未声明此字段时继续兼容 `PURGE_GH_MIRROR`。
+Mục **Kênh cập nhật** của plugin có thể lưu tiền tố mirror HTTPS tùy chọn, ví dụ `https://gh-proxy.org/`. Mirror bao phủ việc truy vấn bản phát hành, metadata raw và truyền tải gói; GitHub Token không bao giờ gửi tới mirror, kể cả các chuyển hướng do mirror khởi phát. Có thể dùng đồng thời proxy và mirror; chúng chỉ ảnh hưởng tới yêu cầu cập nhật plugin, không sửa proxy hệ thống hay proxy mô hình. Xóa trống ô mirror sẽ tắt tính năng này; cấu hình cũ chưa khai báo trường này vẫn tương thích tiếp với `PURGE_GH_MIRROR`.
 
-**镜像不是校验来源**：安装仍需经 GitHub 官方接口取得发行摘要，旧发行必要时读取官方 SHA256SUMS。可通过现有更新代理连接 GitHub。官方校验不可达时停止，不接受镜像自报摘要，不关闭 TLS 或 SHA256。首次安装脚本的下载路径与插件内更新通道分开，不能声称尚未安装的插件能读取其更新设置。
+**Mirror không phải nguồn xác thực**: Việc cài đặt vẫn phải lấy bản tóm tắt phát hành qua giao diện chính thức của GitHub, với bản phát hành cũ khi cần sẽ đọc `SHA256SUMS` chính thức. Có thể kết nối tới GitHub qua proxy cập nhật hiện có. Khi không thể truy cập nguồn xác thực chính thức thì dừng lại, không chấp nhận bản tóm tắt do mirror tự báo, không tắt TLS hay SHA256. Đường dẫn tải xuống của script cài đặt lần đầu tách biệt với kênh cập nhật bên trong plugin; không thể tuyên bố một plugin chưa được cài đặt lại đọc được cài đặt cập nhật của chính nó.
 
-## 先区分官方入口和社区安装器
+## Phân biệt lối vào chính thức và trình cài đặt cộng đồng
 
-- **DSH 官方方式**：插件界面的安装确认框，或 `dsh plugin --profile <实际名称> add <包来源>`。它管理 profile 依赖与 bundle；第三方市场提供目录，安装动作仍由宿主完成。
-- **Purge 社区安装器**：本仓库的 `scripts/install.sh` / `scripts/install.ps1` 与 bootstrap。它在官方 CLI 外增加 Release 下载/SHA256、持久归档、快照、旧包迁移和失败恢复，不是 DeepSeek 官方脚本。
-- 第一次安装可任选；原来已安装 `dsh-purge` 或拆分面板时用社区安装器迁移，避免重复入口。不要先卸载，也不要安装同名 npm 包。
+- **Cách chính thức của DSH**: Hộp thoại xác nhận cài đặt trên giao diện plugin, hoặc `dsh plugin --profile <tên_thực_tế> add <nguồn_gói>`. Cơ chế này quản lý phụ thuộc và bundle của profile; chợ bên thứ ba cung cấp danh mục, còn thao tác cài đặt vẫn do máy chủ thực hiện.
+- **Trình cài đặt cộng đồng Purge**: `scripts/install.sh` / `scripts/install.ps1` và bootstrap trong kho lưu trữ này. Bên cạnh CLI chính thức, nó bổ sung tải Release kèm SHA256, lưu trữ bền vững, chụp ảnh sao lưu, di chuyển gói cũ và khôi phục khi lỗi — không phải script chính thức của DeepSeek.
+- Cài lần đầu có thể chọn một trong hai; nếu trước đó đã cài `dsh-purge` hoặc bảng điều khiển tách rời, hãy dùng trình cài đặt cộng đồng để di chuyển, tránh trùng lặp lối vào. Không gỡ cài đặt trước, và không cài gói npm trùng tên.
 
-官方来源：[CLI 与 bundle](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.zh.md)、[插件市场](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/plugin-market.zh.md)。
+Nguồn chính thức: [CLI và bundle](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.zh.md), [Chợ plugin](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/plugin-market.zh.md).
 
-## 可复制命令与前提
+## Lệnh có thể sao chép và điều kiện tiên quyết
 
-[README 的安装章节](../README.md#安装)给出从下载开始的 macOS、Windows、Linux 命令和固定发行 TGZ 的官方 CLI 命令。它们不需要 clone 本仓库。不要把仓库内相对路径命令贴给没有源码目录的用户。
+[Mục Cài đặt trong README](../README.md#cài-đặt) cung cấp sẵn các lệnh macOS, Windows, Linux bắt đầu từ bước tải về và lệnh CLI chính thức cho gói TGZ phát hành cố định. Chúng không yêu cầu clone kho lưu trữ này. Không dán các lệnh dùng đường dẫn tương đối trong kho lưu trữ cho người dùng không có thư mục mã nguồn.
 
-macOS 默认要求 `/Applications/DeepSeek Harness.app`。自定义安装位置用 `DSH_APP`（指向 `.app`），自定义数据目录用 `DSH_HOME`；两次调用都传相同的 `--profile=实际名称`。Windows 支持 `-DshExe`（实际 exe 的完整路径）、`-DshHome`、`-Profile`、`-Version`。路径不唯一应停止并明确指定，不能猜测另一个副本。 macOS 安装器通过系统 `plutil` 读取 XML 或二进制 plist，要求 `CFBundleExecutable` 是包内有效的文件名；缺失、损坏、路径越界或符号链接会报错，不会回退到猜测的可执行文件。改名的应用可通过 `DSH_APP` 显式选择。应用身份依据 DSH 宿主包及 CLI 文件，不依据窗口名称或仅有 `app.asar`。这属于布局校验，不代表签名或发布者认证。
+macOS mặc định yêu cầu `/Applications/DeepSeek Harness.app`. Tùy chỉnh vị trí cài đặt bằng `DSH_APP` (trỏ tới `.app`), tùy chỉnh thư mục dữ liệu bằng `DSH_HOME`; cả hai lần gọi đều truyền cùng một `--profile=tên_thực_tế`. Windows hỗ trợ `-DshExe` (đường dẫn đầy đủ tới tệp exe thực tế), `-DshHome`, `-Profile`, `-Version`. Nếu đường dẫn không duy nhất cần dừng lại và chỉ định rõ, không được đoán sang bản sao khác. Trình cài đặt macOS dùng `plutil` của hệ thống để đọc plist XML hoặc nhị phân, yêu cầu `CFBundleExecutable` là tên tệp thực thi hợp lệ bên trong gói; nếu thiếu, hỏng, vượt ra ngoài đường dẫn hoặc là symlink sẽ báo lỗi chứ không lùi về tệp thực thi đoán mò. Ứng dụng đổi tên có thể chọn tường minh qua `DSH_APP`. Danh tính ứng dụng dựa trên gói máy chủ DSH và tệp CLI, không dựa vào tên cửa sổ hay chỉ mỗi `app.asar`. Đây là kiểm tra bố cục, không đại diện cho xác thực chữ ký hay nhà phát hành.
 
-`--dry-run` / `-DryRun` 会检查 profile、定位 CLI、下载发行包并核对 SHA256；**不会运行 pnpm、迁移、回滚或完整启动验证**。去掉该参数才正式安装。默认读取最新稳定 Release；要固定本次发行，为两次调用都指定同一个已发布的版本号（shell 参数 `--version=`，PowerShell 参数 `-Version`）。入口脚本及 bootstrap 仍来自本仓库 master，不应把版本参数解释为固定所有下载脚本。
+`--dry-run` / `-DryRun` sẽ kiểm tra profile, định vị CLI, tải gói phát hành và đối chiếu SHA256; **không chạy pnpm, di chuyển, hoàn tác hay xác minh khởi chạy đầy đủ**. Bỏ tham số này mới là cài đặt chính thức. Mặc định đọc Release ổn định mới nhất; muốn ghim phiên bản cho lần phát hành này, hãy chỉ định cùng một số phiên bản đã phát hành cho cả hai lần gọi (tham số shell `--version=`, tham số PowerShell `-Version`). Script đầu vào và bootstrap vẫn lấy từ nhánh `master` của kho lưu trữ này, không nên hiểu tham số phiên bản là cố định toàn bộ các script tải về.
 
-正式安装后检查退出码、返回版本、`backup_id`、目标 profile 的依赖/bundle 和包入口；已有进程继续运行旧代码不等于安装失败。保持进程不动，用户方便时手动重开再检查运行版本。
+Sau khi cài đặt chính thức, kiểm tra mã thoát, phiên bản trả về, `backup_id`, phụ thuộc/bundle của profile mục tiêu và lối vào gói; việc tiến trình cũ tiếp tục chạy mã cũ không có nghĩa cài đặt thất bại. Giữ nguyên tiến trình đó, để người dùng mở lại thủ công lúc thuận tiện rồi kiểm tra phiên bản đang chạy.
 
-### Linux CLI / Web
+### Linux · CLI / Web
 
-已在 CachyOS x86_64、DSH 0.2.1-rc.2 上验证。仓库内运行 `sh scripts/install.sh --dry-run`，核对来源与 SHA256 后去掉 `--dry-run` 安装。默认使用 PATH 中的 `node` / `dsh` 和 `web` profile；可设置 `DSH_NODE`、`PURGE_DSH_CLI`、`DSH_HOME`、`--profile=名称`，已有 Linux Electron 桌面程序可显式设置 `DSH_APP`，默认 profile 随之变为 `desktop`。
+Đã xác minh trên CachyOS x86_64, DSH 0.2.1-rc.2. Trong kho lưu trữ chạy `sh scripts/install.sh --dry-run`, đối chiếu nguồn và SHA256 xong thì bỏ `--dry-run` để cài. Mặc định dùng `node` / `dsh` trong `PATH` và profile `web`; có thể đặt `DSH_NODE`, `PURGE_DSH_CLI`, `DSH_HOME`, `--profile=tên`; nếu có sẵn chương trình Electron desktop trên Linux có thể đặt tường minh `DSH_APP`, khi đó profile mặc định chuyển thành `desktop`.
 
-安装本分支未发布的代码时，先打包，再使用 `--archive=/绝对路径/包.tgz --sha256=预期摘要`。本地包也验证包名、版本和仓库身份；依赖安装仍需要网络或缓存。完整命令见 [README 的 Linux 安装入口](../README.md#linux--cli--web)。
+Khi cài mã chưa phát hành của nhánh này, hãy đóng gói trước rồi dùng `--archive=/đường_dẫn_tuyệt_đối/gói.tgz --sha256=mã_băm_dự_kiến`. Gói cục bộ cũng được kiểm tra tên gói, phiên bản và danh tính kho lưu trữ; cài phụ thuộc vẫn cần mạng hoặc bộ nhớ đệm. Lệnh đầy đủ xem tại [Lối vào cài đặt Linux trong README](../README.md#linux--cli--web).
 
-系统 npm 目录不可写时，安装器保留原安装，将完整宿主复制到用户目录，插件迁移成功后才创建或切换 `~/.local/bin/dsh`。迁移失败保留原入口；未激活副本供重试复用。入口被并发修改则停止，不覆盖用户命令。退出旧服务、用该入口启动后再应用补丁；网页刷新不会切换入口。已有无关启动器不覆盖，dry run 不复制宿主；不修改 `/usr` 权限。更新系统 DSH 后，需显式选择新的系统 CLI 重新运行安装器以建立新副本。
+Khi thư mục npm hệ thống chỉ đọc, trình cài đặt giữ nguyên bản gốc, sao chép toàn bộ máy chủ sang thư mục người dùng, và chỉ tạo hoặc chuyển `~/.local/bin/dsh` sau khi di chuyển plugin thành công. Nếu di chuyển thất bại sẽ giữ nguyên lối vào cũ; bản sao chưa kích hoạt được giữ lại để dùng lại khi thử lần sau. Nếu lối vào bị sửa đổi đồng thời thì dừng lại, không ghi đè lệnh của người dùng. Thoát dịch vụ cũ, khởi chạy bằng lối vào mới này rồi mới áp dụng bản vá; làm mới trang web không chuyển đổi lối vào. Trình khởi chạy có sẵn không liên quan sẽ không bị ghi đè, `dry-run` không sao chép máy chủ; không sửa quyền của `/usr`. Sau khi cập nhật DSH hệ thống, cần chọn tường minh CLI hệ thống mới và chạy lại trình cài đặt để tạo bản sao mới.
 
-## 安装器承诺与边界
+## Cam kết và ranh giới của trình cài đặt
 
-1. 仅从本仓库稳定 GitHub Release 下载，限制跳转来源、下载大小和等待时间。
-2. SHA256 只匹配下载的版本包，不要求清单中的稳定别名也已下载；重复条目或校验不符停止。
-3. 正式安装解包前检查文件路径，核对 package name/version/repository，再调用发行包迁移器。dry-run 在 SHA256 校验后结束，不执行这些安装阶段。
-4. 迁移器先建快照，将包保存在持久目录后交给 DSH CLI，避免下次解析指向已清理的临时文件。
-5. 现有提示词、规则和其他插件配置不被重写；Purge 的依赖版本与启用入口会更新，profile 锁文件由 DSH 包管理器维护。
-6. 退出码非零就是失败，临时下载会清理，持久快照保留。不自动 apply、不重新启动 DSH。
-7. Windows 解包后会校验并修正桌面 CLI 的 runtime 路径，移除已核实指向同一安装的旧联接。macOS 和 Linux 继续使用相对链接。其他目标或不完整实体目录会报冲突。Linux 系统宿主只读时的用户副本/启动器行为见上节。不要承诺“安装器从不写宿主目录”。
-8. SHA256 对应 Release TGZ；入口脚本和 bootstrap 通过本仓库 HTTPS master 下载，不具备独立签名保证。
+1. Chỉ tải từ GitHub Release ổn định của kho lưu trữ này, giới hạn nguồn chuyển hướng, dung lượng tải và thời gian chờ.
+2. SHA256 chỉ đối chiếu với gói phiên bản đã tải về, không bắt buộc alias ổn định trong danh sách cũng phải tải; trùng mục hoặc sai lệch kiểm tra sẽ dừng ngay.
+3. Trước khi giải nén trong lần cài chính thức, kiểm tra đường dẫn tệp, đối chiếu `package name`/`version`/`repository` rồi mới gọi trình di chuyển gói phát hành. `dry-run` kết thúc ngay sau bước kiểm tra SHA256, không thực hiện các giai đoạn cài đặt này.
+4. Trình di chuyển tạo ảnh sao lưu trước, lưu gói vào thư mục bền vững rồi mới giao cho DSH CLI, tránh lần phân giải sau trỏ vào tệp tạm đã bị dọn.
+5. Không ghi đè prompt, quy tắc và cấu hình của các plugin khác hiện có; cập nhật phiên bản phụ thuộc và lối vào kích hoạt của Purge, tệp khóa profile do trình quản lý gói của DSH duy trì.
+6. Mã thoát khác 0 là thất bại, tệp tải tạm sẽ bị dọn, ảnh sao lưu bền vững được giữ lại. Không tự động `apply`, không khởi động lại DSH.
+7. Sau khi giải nén trên Windows sẽ kiểm tra và sửa đường dẫn `runtime` của Desktop CLI, gỡ bỏ các liên kết cũ đã xác minh trỏ tới cùng bản cài đặt. macOS và Linux tiếp tục dùng liên kết tương đối. Đích khác hoặc thư mục thực thể chưa hoàn chỉnh sẽ báo xung đột. Hành vi bản sao người dùng/trình khởi chạy khi máy chủ hệ thống Linux chỉ đọc xem mục trên. Không cam kết "trình cài đặt không bao giờ ghi vào thư mục máy chủ".
+8. SHA256 tương ứng với Release TGZ; script đầu vào và bootstrap tải qua HTTPS `master` của kho lưu trữ này, không có bảo đảm chữ ký độc lập.
 
-## Issue #7：镜像缺版本
+## Issue #7: Mirror thiếu phiên bản
 
-日志特征：`ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`，唯一失败项为 `@dsh-ops/bash-win32-x64@<版本>`，原因明确是 `version not present in registry manifest`。
+Dấu hiệu nhật ký: `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`, mục lỗi duy nhất là `@dsh-ops/bash-win32-x64@<phiên_bản>`, nguyên nhân rõ ràng là `version not present in registry manifest`.
 
-调查时 npm 官方源存在 0.2.1，npmmirror 元数据缺少这个版本。该状态会变化，不能永久假设镜像缺失；安装器每次遇到此错误才实时核对官方元数据。
+Tại thời điểm điều tra, nguồn chính thức npm có bản 0.2.1, còn metadata trên npmmirror thiếu phiên bản này. Trạng thái này có thể thay đổi, không thể mặc định vĩnh viễn rằng mirror luôn thiếu; trình cài đặt chỉ kiểm tra metadata chính thức theo thời gian thực mỗi khi gặp đúng lỗi này.
 
-恢复范围很窄：读取当前 profile 的生效源；只有该 scope 或默认源明确为 `https://registry.npmmirror.com/`，且官方响应的包名、版本、发布时间、SHA512 与 tarball 来源完整时，才给本次 CLI 增加 `--config.@dsh-ops:registry=https://registry.npmjs.org/`，重试一次。其他依赖沿用原源；不写 `.npmrc`。pnpm 仍自行检查发布时间、完整性和信任策略，官方有包不等于必然允许安装。
+Phạm vi khôi phục rất hẹp: đọc nguồn đang có hiệu lực của profile hiện tại; chỉ khi scope đó hoặc nguồn mặc định xác định rõ là `https://registry.npmmirror.com/`, và phản hồi chính thức có đầy đủ tên gói, phiên bản, thời gian phát hành, SHA512 cùng nguồn tarball hợp lệ, trình cài đặt mới thêm `--config.@dsh-ops:registry=https://registry.npmjs.org/` cho duy nhất lần gọi CLI đó và thử lại một lần. Các phụ thuộc khác giữ nguyên nguồn cũ; không ghi vào `.npmrc`. pnpm vẫn tự kiểm tra thời gian phát hành, tính toàn vẹn và chính sách tin cậy; việc nguồn chính thức có gói không đồng nghĩa chắc chắn được phép cài.
 
-私有/未知源不会回退；真实“发布时间不足”、integrity/trust 错误不会回退；官方查询失败或重试失败就停止，不继续猜测。
+Nguồn riêng/không xác định sẽ không lùi về nguồn chính thức; lỗi "thời gian phát hành chưa đủ" thật sự hoặc lỗi integrity/trust cũng không lùi; truy vấn chính thức thất bại hoặc thử lại thất bại sẽ dừng ngay, không đoán tiếp.
 
-市场 JSON 首次安装先执行 DSH 的包管理器，插件尚未加载，无法利用插件内修复。可在 DSH 安装对话框选择 npm 官方源重试，或使用本版独立安装器。直接换 tarball 仍可能在宿主依赖校验阶段失败。不要声称我们已经修改了官方 DSH 安装器。
+Khi cài lần đầu qua chợ JSON, trình quản lý gói của DSH chạy trước khi plugin kịp nạp nên không dùng được bản sửa bên trong plugin. Có thể chọn nguồn chính thức npm trong hộp thoại cài đặt của DSH để thử lại, hoặc dùng trình cài đặt độc lập phiên bản này. Việc đổi thẳng tarball vẫn có thể lỗi ở bước kiểm tra phụ thuộc của máy chủ. Không tuyên bố rằng chúng tôi đã sửa đổi trình cài đặt chính thức của DSH.
 
-`HEAD https://github.com/... UND_ERR_DESTROYED` 属 GitHub 网络问题。保留完整脱敏日志区分错误；切 npm 源不保证修复 GitHub 连接。
+`HEAD https://github.com/... UND_ERR_DESTROYED` là sự cố mạng GitHub. Giữ lại nhật ký đầy đủ đã ẩn danh để phân biệt lỗi; đổi nguồn npm không bảo đảm sửa được kết nối GitHub.
 
-## 启动告警：Cannot find package 'dsh-purge'
+## Cảnh báo khởi động: Cannot find package 'dsh-purge'
 
-宿主启动或面板报：
+Khi máy chủ khởi động hoặc bảng điều khiển báo:
 
 ```
 dsh: warning: 1 entry did not activate
@@ -142,15 +142,15 @@ dsh-purge (dsh-purge): failed to import
 Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'dsh-purge' imported from <profile>
 ```
 
-这条错误表示当前 profile 无法解析某个入口引用，**不能只凭错误文本认定是重复配置**。归档上游 README 的历史独立包示例若被照抄，可能留下指向旧包名的手工入口；依赖未安装、链接失效、选错 profile 或 bundle 未启用也可能造成导入失败。
+Lỗi này cho biết profile hiện tại không phân giải được một tham chiếu lối vào, **không thể chỉ dựa vào nội dung thông báo lỗi để kết luận là cấu hình trùng lặp**. Việc chép nguyên ví dụ gói độc lập cũ trong README thượng nguồn đã lưu trữ có thể để lại lối vào thủ công trỏ tới tên gói cũ; chưa cài phụ thuộc, liên kết hỏng, chọn nhầm profile hoặc chưa bật bundle cũng đều có thể gây lỗi import.
 
-按以下顺序排查，不要卸载重装或按名称前缀批量删除：
+Kiểm tra theo thứ tự sau, không gỡ cài đặt lại hay xóa hàng loạt theo tiền tố tên:
 
-1. 确认报错进程的 DSH、home、profile，以及实际启用的 bundle。检查该 profile 的依赖、实际包的 `package.json` 和链接目标是否存在。社区包名是 `dsh-purge-community`；历史依赖别名 `dsh-purge` 若实际解析到社区包，也受支持，**不能仅凭别名就删除**。
-2. 修改前备份该 profile 的 `cordis.patch.yml`、`package.json` 和现有锁文件。保留完整错误、入口 ID 和解析路径用于核对，分享日志前脱敏。
-3. 只有确认 bundle 已提供对应入口、profile 又手工插入了同一个入口时，才迁移这一个重复项。将原项的 **全部 `config`（包括提示词、未知字段和显式 false/空字符串）** 合并到同 ID 的 profile 配置覆盖项；出现同名字段冲突时，先让用户决定保留哪一值，不以默认值覆盖。若原项还有无法确认含义的入口字段，先保留并报告，不擅自丢弃。
-4. 核对配置保留后，只移除已确认重复的那个插入项。一个 `insert` 容器可能还有其他插件，必须保留；只有容器变空时才可移除空容器。`dsh-purge-redteam*` 等是 bundle 的合法入口，**不能按前缀删除**，也不要直接修改已安装包里的 bundle 源文件。
-5. 若入口仅存在于 bundle，可在 profile 按同一个 `id` 添加配置覆盖，不再添加 `insert` 或 `name`。下面只是结构示例；实际迁移须使用用户原来的完整配置，不要照抄示例值覆盖：
+1. Xác nhận DSH, home, profile của tiến trình báo lỗi, cũng như bundle thực tế đang bật. Kiểm tra xem phụ thuộc của profile đó, `package.json` của gói thực tế và đích liên kết có tồn tại không. Tên gói cộng đồng là `dsh-purge-community`; alias phụ thuộc cũ `dsh-purge` nếu thực tế phân giải tới gói cộng đồng vẫn được hỗ trợ, **không thể chỉ vì thấy alias mà xóa**.
+2. Trước khi sửa, sao lưu `cordis.patch.yml`, `package.json` và tệp khóa hiện tại của profile đó. Giữ lại lỗi đầy đủ, ID lối vào và đường dẫn phân giải để đối chiếu, ẩn danh trước khi chia sẻ nhật ký.
+3. Chỉ khi xác nhận bundle đã cung cấp lối vào tương ứng và profile lại chèn thủ công cùng một lối vào đó thì mới di chuyển duy nhất mục trùng lặp này. Hợp nhất **toàn bộ `config` của mục cũ (bao gồm prompt, các trường chưa biết và giá trị `false`/chuỗi rỗng tường minh)** vào mục ghi đè cấu hình của profile có cùng ID; nếu xảy ra xung đột trường trùng tên, để người dùng quyết định giữ giá trị nào trước, không lấy giá trị mặc định ghi đè. Nếu mục cũ còn trường lối vào chưa rõ ý nghĩa, giữ lại và báo cáo trước, không tự ý bỏ đi.
+4. Sau khi đối chiếu rằng cấu hình đã được giữ lại, chỉ gỡ bỏ mục chèn đã xác nhận bị trùng đó. Một vùng chứa `insert` có thể còn chứa plugin khác, bắt buộc phải giữ lại; chỉ khi vùng chứa trở nên rỗng mới được xóa vùng chứa rỗng. Các mục như `dsh-purge-redteam*` là lối vào hợp lệ của bundle, **không được xóa theo tiền tố**, và cũng không sửa trực tiếp tệp nguồn bundle trong gói đã cài.
+5. Nếu lối vào chỉ tồn tại trong bundle, có thể thêm mục ghi đè cấu hình theo đúng `id` đó trong profile, không thêm `insert` hoặc `name` nữa. Dưới đây chỉ là ví dụ cấu trúc; khi di chuyển thực tế phải dùng toàn bộ cấu hình gốc của người dùng, không chép giá trị ví dụ để ghi đè:
 
 ```yaml
 - id: dsh-purge
@@ -158,26 +158,26 @@ Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'dsh-purge' imported from <pro
     autoUpdateOnStart: false
 ```
 
-6. 核对最终有效入口、依赖解析和保留的配置后，由用户选择何时完整退出并重新打开 DSH，不自动重启。仍失败时，根据完整异常区分依赖、链接、profile 或服务故障，**不能认定还有重复入口而继续删除**。有歧义时停止迁移，保留备份和现场。
+6. Sau khi kiểm tra lối vào hiệu lực cuối cùng, phân giải phụ thuộc và cấu hình đã giữ lại, để người dùng chọn thời điểm thoát hoàn toàn và mở lại DSH, không tự động khởi động lại. Nếu vẫn lỗi, dựa vào ngoại lệ đầy đủ để phân biệt lỗi phụ thuộc, liên kết, profile hay dịch vụ, **không được mặc định là còn lối vào trùng lặp để tiếp tục xóa**. Khi có điểm mơ hồ thì dừng di chuyển, giữ nguyên bản sao lưu và hiện trường.
 
-安装器遇到不能安全判断的手工入口仍会拒绝迁移并保留配置；本文不增加自动删配置逻辑。更详细的配置合并说明见 [维护说明](maintenance-issue-53.md)。
+Trình cài đặt khi gặp lối vào thủ công không thể phán đoán an toàn vẫn sẽ từ chối di chuyển và giữ nguyên cấu hình; tài liệu này không bổ sung logic tự động xóa cấu hình. Xem hướng dẫn hợp nhất cấu hình chi tiết hơn tại [Hướng dẫn bảo trì](maintenance-issue-53.md).
 
-## 失败、备份与回滚
+## Thất bại, sao lưu và hoàn tác
 
-- 记录失败阶段、DSH/插件版本、profile、下载源与 backup_id；隐藏用户名、私有地址、token。
-- 下载/校验失败尚未执行迁移，不应有安装改动。迁移失败保留快照，不能先删备份。
-- `purge-community backup` 显式备份；`purge-community rollback <id>` 验证快照后回滚插件代码与入口，保留当前用户内容。原锁文件保存在快照供核对，不盲目覆盖其他插件的新依赖。
-- 如果失败导致插件无法启动，可用已验证发行包的 `bin/community.js rollback <id>` 配合明确的当前 CLI/home/profile。见 [维护文档](MAINTENANCE.md)。
-- 禁止通用“修复”动作：删全部锁文件、清空全局缓存、关闭 minimumReleaseAge/trust/integrity、全局换源、自动重启或自动重打宿主补丁。
+- Ghi nhận giai đoạn lỗi, phiên bản DSH/plugin, profile, nguồn tải và `backup_id`; ẩn tên người dùng, địa chỉ riêng tư, token.
+- Lỗi tải xuống/kiểm tra nghĩa là chưa thực hiện di chuyển, không được có thay đổi cài đặt nào. Khi di chuyển thất bại phải giữ nguyên ảnh sao lưu, không được xóa bản sao lưu trước.
+- `purge-community backup` tạo sao lưu tường minh; `purge-community rollback <id>` xác minh ảnh sao lưu xong sẽ hoàn tác mã nguồn và lối vào plugin, giữ lại nội dung người dùng hiện tại. Tệp khóa cũ được lưu trong ảnh sao lưu để đối chiếu, không ghi đè mù quáng phụ thuộc mới của plugin khác.
+- Nếu lỗi khiến plugin không thể khởi động, có thể dùng `bin/community.js rollback <id>` từ gói phát hành đã xác minh kèm CLI/home/profile hiện tại rõ ràng. Xem [Tài liệu bảo trì](MAINTENANCE.md).
+- Cấm các thao tác "sửa" chung chung: xóa toàn bộ tệp khóa, xóa bộ nhớ đệm toàn cục, tắt `minimumReleaseAge`/trust/integrity, đổi nguồn toàn cục, tự động khởi động lại hoặc tự động vá lại máy chủ.
 
 <a id="cli-rollback"></a>
-## CLI 回滚与命令定位
+## Hoàn tác qua CLI và định vị lệnh
 
-回滚恢复快照中的已有插件版本，不等于卸载。首次安装前的空快照没有可恢复的 Purge 包，CLI 会明确报错；不能把它写成“可一键回到未安装状态”。已有版本的升级/迁移快照才用于恢复旧版。
+Hoàn tác sẽ khôi phục phiên bản plugin đã có trong ảnh sao lưu, không đồng nghĩa với gỡ cài đặt. Ảnh sao lưu rỗng trước lần cài đặt đầu tiên không có gói Purge nào để khôi phục, CLI sẽ báo lỗi rõ ràng; không thể viết thành "có thể quay về trạng thái chưa cài chỉ với một chạm". Chỉ ảnh sao lưu khi nâng cấp/di chuyển từ phiên bản đã có mới dùng để khôi phục bản cũ.
 
-有面板时优先选择「Purge → 状态 → 本机备份」中的备份，确认记录对应本次安装。面板不可用时，使用下列方式运行当前 profile 安装的 CLI。`purge-community` 是 profile 内的 bin，不保证在全局 PATH；**不要 `npm install -g` 来补命令**。
+Khi có bảng điều khiển, ưu tiên chọn bản sao lưu trong **Purge → Trạng thái → Sao lưu cục bộ**, xác nhận bản ghi tương ứng với lần cài đặt này. Khi không dùng được bảng điều khiển, chạy CLI đã cài trong profile hiện tại theo các cách dưới đây. `purge-community` là bin nằm trong profile, không bảo đảm có trong `PATH` toàn cục; **không chạy `npm install -g` để bù lệnh**.
 
-CLI/Web（macOS、Linux；已有 Node ≥18 和该实例的 `dsh` 命令；红队工具另需 ≥22.5）：
+CLI/Web (macOS, Linux; đã có Node ≥18 và lệnh `dsh` của thực thể đó; công cụ red-team cần thêm ≥22.5):
 
 ```sh
 export DSH_HOME="${DSH_HOME:-$HOME/.dsh}"
@@ -186,9 +186,9 @@ export PURGE_DSH_CLI="$(command -v dsh)"
 node "$DSH_HOME/profiles/$DSH_PROFILE/node_modules/dsh-purge-community/bin/community.js" status
 ```
 
-`status` 返回维护状态中的 `backups` 数组。选定实际存在的 `id` 后，把同一命令末尾的 `status` 换成 `rollback "实际备份ID"`；不要使用示例/其他实例的 ID。回滚后核对版本和 bundle，保留回滚后新增的用户配置；旧进程仍需要用户手动重开。
+`status` trả về mảng `backups` trong trạng thái bảo trì. Sau khi chọn được `id` thực tế đang tồn tại, thay `status` ở cuối cùng một lệnh đó thành `rollback "ID_sao_lưu_thực_tế"`; không dùng ID ví dụ hoặc ID của thực thể khác. Sau khi hoàn tác, kiểm tra lại phiên bản và bundle, giữ nguyên cấu hình người dùng thêm mới sau khi hoàn tác; tiến trình cũ vẫn cần người dùng tự khởi động lại.
 
-macOS Desktop（下列示例用于可执行文件仍叫 `DeepSeek Harness` 的安装；自定义应用路径先修改 `DSH_APP`，改名的可执行文件须使用该应用 plist 中已核实的名称，不能猜测另一份安装）：
+macOS Desktop (ví dụ sau dùng cho bản cài có tệp thực thi vẫn tên là `DeepSeek Harness`; nếu tùy chỉnh đường dẫn ứng dụng hãy sửa `DSH_APP` trước, còn tệp thực thi đã đổi tên bắt buộc phải dùng tên đã xác minh trong plist của ứng dụng đó, không đoán sang bản cài khác):
 
 ```sh
 export DSH_APP="${DSH_APP:-/Applications/DeepSeek Harness.app}"
@@ -197,118 +197,118 @@ export DSH_PROFILE="${DSH_PROFILE:-desktop}"
 ELECTRON_RUN_AS_NODE=1 "$DSH_APP/Contents/MacOS/DeepSeek Harness" "$DSH_HOME/profiles/$DSH_PROFILE/node_modules/dsh-purge-community/bin/community.js" status
 ```
 
-选定该实例的备份后，将末尾的 `status` 换成 `rollback "实际备份ID"`。这里使用 Electron 的 Node 模式运行维护命令，不打开或重启 DSH 窗口。若原安装已损坏，先按 README 下载并校验发行包，将其解包到保留的恢复目录，再用其中的 `bin/community.js` 替换上面的插件脚本路径；不要指向另一个 home。
+Sau khi chọn bản sao lưu của thực thể đó, đổi `status` ở cuối thành `rollback "ID_sao_lưu_thực_tế"`. Lệnh này dùng chế độ Node của Electron để chạy lệnh bảo trì, không mở hay khởi động lại cửa sổ DSH. Nếu bản cài gốc đã hỏng, hãy tải và kiểm tra gói phát hành theo README trước, giải nén vào thư mục khôi phục riêng, rồi thay đường dẫn script plugin ở trên bằng `bin/community.js` trong đó; không trỏ sang một home khác.
 
-Windows Desktop：先按安装器错误提示或实际安装位置确定 exe，下面只需填写第一行真实路径。此处使用明确的进程等待，不能用 `& exe` 之后的 `$LASTEXITCODE` 判断 GUI 子系统程序已完成。
+Windows Desktop: Xác định trước tệp exe theo thông báo lỗi trình cài đặt hoặc vị trí cài đặt thực tế; bên dưới chỉ cần điền đường dẫn thật ở dòng đầu tiên. Đoạn này dùng cơ chế chờ tiến trình tường minh, không thể dùng `$LASTEXITCODE` ngay sau `& exe` để kết luận chương trình hệ thống con GUI đã chạy xong.
 
 ```powershell
-$DshExe = Read-Host '输入当前 DSH 的 exe 完整路径（不用加引号）'
-if (-not (Test-Path -LiteralPath $DshExe -PathType Leaf)) { throw 'DSH exe 不存在' }
+$DshExe = Read-Host 'Nhập đường dẫn đầy đủ của exe DSH hiện tại (không cần thêm ngoặc kép)'
+if (-not (Test-Path -LiteralPath $DshExe -PathType Leaf)) { throw 'Không tồn tại DSH exe' }
 $env:DSH_HOME = if ($env:DSH_HOME) { $env:DSH_HOME } else { Join-Path $env:USERPROFILE '.dsh' }
 $env:DSH_PROFILE = if ($env:DSH_PROFILE) { $env:DSH_PROFILE } else { 'desktop' }
 $PurgeCli = Join-Path $env:DSH_HOME "profiles\$env:DSH_PROFILE\node_modules\dsh-purge-community\bin\community.js"
-if (-not (Test-Path -LiteralPath $PurgeCli)) { throw '当前 profile 未找到社区版 CLI；按说明使用校验后的恢复包' }
+if (-not (Test-Path -LiteralPath $PurgeCli)) { throw 'Không tìm thấy CLI bản cộng đồng trong profile hiện tại; dùng gói khôi phục đã kiểm tra theo hướng dẫn' }
 $PurgeLog = Join-Path $env:TEMP ('purge-status-' + [guid]::NewGuid().ToString('N'))
 $PreviousElectronMode = $env:ELECTRON_RUN_AS_NODE
 try {
     $env:ELECTRON_RUN_AS_NODE = '1'
     $p = Start-Process -FilePath $DshExe -ArgumentList @(('"' + $PurgeCli + '"'), 'status') -Wait -PassThru -NoNewWindow -RedirectStandardOutput "$PurgeLog.out" -RedirectStandardError "$PurgeLog.err"
     Get-Content -LiteralPath "$PurgeLog.out", "$PurgeLog.err" -Encoding UTF8
-    if ($p.ExitCode -ne 0) { throw "维护命令失败：$($p.ExitCode)" }
+    if ($p.ExitCode -ne 0) { throw "Lệnh bảo trì thất bại: $($p.ExitCode)" }
 } finally { $env:ELECTRON_RUN_AS_NODE = $PreviousElectronMode }
 ```
 
-从输出选定备份 ID；将 `-ArgumentList` 中的 `'status'` 改成 `'rollback', '实际备份ID'` 后运行同一段。只接受输出中本实例的备份 ID，不照抄示例。CLI 损坏时使用校验后的恢复包 `bin/community.js`，仍沿用当前实例 exe、home、profile。不要代替用户重启。
+Chọn ID sao lưu từ kết quả đầu ra; đổi `'status'` trong `-ArgumentList` thành `'rollback', 'ID_sao_lưu_thực_tế'` rồi chạy lại đoạn đó. Chỉ chấp nhận ID sao lưu của chính thực thể này trong đầu ra, không chép ví dụ. Khi CLI bị hỏng, dùng `bin/community.js` từ gói khôi phục đã kiểm tra, vẫn giữ nguyên exe, home, profile của thực thể hiện tại. Không tự ý khởi động lại thay người dùng.
 
-## 开发验收
+## Nghiệm thu phát triển
 
-`node --test test/install-registry.test.mjs test/bootstrap-install.test.mjs` 覆盖正常安装、精确错误重试、私有源、混合错误、官方缺元数据、网络失败、SHA256 稳定别名、临时路径与子进程。`test/install-windows.ps1` 在 Windows PowerShell 5.1 和 PowerShell 7 验证入口参数、路径、退出状态和环境恢复。CI 在 Linux/macOS/Windows 执行安装器测试。真实 DSH 隔离 profile 的迁移/回滚另行记录；这些测试均不能替代完整 Windows DSH UI/宿主补丁验收。
+`node --test test/install-registry.test.mjs test/bootstrap-install.test.mjs` bao phủ cài đặt bình thường, thử lại đúng lỗi cụ thể, nguồn riêng, lỗi hỗn hợp, nguồn chính thức thiếu metadata, lỗi mạng, alias ổn định SHA256, đường dẫn tạm và tiến trình con. `test/install-windows.ps1` xác minh tham số đầu vào, đường dẫn, trạng thái thoát và khôi phục môi trường trên Windows PowerShell 5.1 và PowerShell 7. CI chạy kiểm thử trình cài đặt trên Linux/macOS/Windows. Việc di chuyển/hoàn tác trên profile DSH thật cô lập được ghi nhận riêng; các bài kiểm thử này không thể thay thế cho nghiệm thu đầy đủ giao diện/bản vá máy chủ DSH trên Windows.
 
-## Windows 历史真实运行时回归
+## Hồi quy runtime thật lịch sử trên Windows
 
-官方 Desktop 是 GUI 子系统 exe，PowerShell call operator 不足以证明安装结束。安装器通过 Start-Process 等待进程，读取实际退出码和 UTF-8 输出后才删除临时脚本。CI 增加延迟读取 bootstrap 的 GUI 子系统测试，防止再次出现假成功与 MODULE_NOT_FOUND。生产安装不需要 .NET 编译器；GUI 测试程序只由开发/CI 编译。
+Desktop chính thức là tệp exe thuộc hệ thống con GUI, toán tử gọi của PowerShell không đủ để chứng minh việc cài đặt đã kết thúc. Trình cài đặt dùng `Start-Process` để đợi tiến trình, đọc mã thoát thực tế và đầu ra UTF-8 rồi mới xóa script tạm. CI đã bổ sung kiểm thử hệ thống con GUI đọc trễ bootstrap để ngăn tái diễn tình trạng báo thành công giả và `MODULE_NOT_FOUND`. Cài đặt thực tế không cần trình biên dịch .NET; chương trình kiểm thử GUI chỉ được biên dịch bởi dev/CI.
 
-历史版本在真实 Windows 11 专业版（build 26300）使用签名有效的官方 Desktop 0.2.1-rc.2 运行时、独立应用副本、DSH_HOME 和 user-data-dir 验证下载校验、安装、快照、回滚及设置保留，PowerShell 5.1/7 回归通过。该证据不代表登录、完整 UI 或全部宿主补丁已经验收。详见 [1.6.10 记录](releases/1.6.10.md)。
+Phiên bản lịch sử đã xác minh việc kiểm tra tải xuống, cài đặt, chụp ảnh sao lưu, hoàn tác và giữ nguyên cài đặt trên Windows 11 Pro thật (build 26300) với runtime Desktop 0.2.1-rc.2 chính thức có chữ ký hợp lệ, bản sao ứng dụng độc lập, `DSH_HOME` và `user-data-dir`, vượt qua hồi quy PowerShell 5.1/7. Bằng chứng này không đại diện cho việc đã nghiệm thu đăng nhập, giao diện đầy đủ hay toàn bộ bản vá máy chủ. Xem chi tiết tại [Bản ghi 1.6.10](releases/1.6.10.md).
 
-1.6.14 修复 macOS CLI 执行位丢失，并增加只读 host-status。当前版本的测试范围见 [1.6.14 验收记录](releases/1.6.14.md)，不要将历史 Windows 桌面验收写成本版重新进行了完整界面验收。
+Bản 1.6.14 sửa lỗi mất quyền thực thi CLI trên macOS và bổ sung `host-status` chỉ đọc. Phạm vi kiểm thử của phiên bản hiện tại xem tại [Bản ghi nghiệm thu 1.6.14](releases/1.6.14.md), không viết nhầm nghiệm thu desktop Windows lịch sử thành phiên bản này đã kiểm thử lại toàn bộ giao diện.
 
-## 1.6.29：回滚与网络
+## 1.6.29: Hoàn tác và mạng
 
-面板回滚通过归档安装并校验新进程加载，失败恢复本轮前的依赖图。更新代理只作用于插件请求，不修改系统；token 仅发往 GitHub API。环境变量需由实际宿主进程继承。旧版本损坏 link 可用校验后的新版发行包通过独立入口恢复；不要删用户设置或全局缓存。限制及实测方法见 [维护说明](maintenance-issues-34-35.md)。
+Hoàn tác trên bảng điều khiển thực hiện cài đặt qua gói lưu trữ và kiểm tra nạp tiến trình mới; nếu thất bại sẽ khôi phục đồ thị phụ thuộc trước lượt này. Proxy cập nhật chỉ tác động tới yêu cầu của plugin, không sửa đổi hệ thống; token chỉ gửi tới GitHub API. Biến môi trường cần được tiến trình máy chủ thực tế kế thừa. Liên kết hỏng ở bản cũ có thể khôi phục bằng gói phát hành mới đã kiểm tra thông qua lối vào độc lập; không xóa cài đặt người dùng hoặc bộ nhớ đệm toàn cục. Giới hạn và phương pháp kiểm thử thực tế xem tại [Hướng dẫn bảo trì](maintenance-issues-34-35.md).
 
-## 1.6.39：慢网更新与审计属主
+## 1.6.39: Cập nhật khi mạng chậm và chủ sở hữu kiểm toán
 
-归档预算使用 `PURGE_DOWNLOAD_TIMEOUT_MS`（默认 180000，范围 30000–900000）；可选 `PURGE_GH_MIRROR` 仅传输社区 TGZ，官方摘要不可用就停止。容器 root home 需明确服务 UID/GID；不要扩大权限或改全局代理。完整步骤、变量及测试边界见 [维护说明](maintenance-issues-44-47.md)。不自动重启。
+Hạn mức thời gian tải gói lưu trữ dùng `PURGE_DOWNLOAD_TIMEOUT_MS` (mặc định 180000, phạm vi 30000–900000); tùy chọn `PURGE_GH_MIRROR` chỉ truyền tải TGZ cộng đồng, nếu bản tóm tắt chính thức không khả dụng thì dừng. Home root trong container cần chỉ định rõ UID/GID dịch vụ; không mở rộng quyền hay đổi proxy toàn cục. Toàn bộ các bước, biến và ranh giới kiểm thử xem tại [Hướng dẫn bảo trì](maintenance-issues-44-47.md). Không tự động khởi động lại.
 
-## #52：下载失败与备用通道
+## #52: Lỗi tải xuống và kênh dự phòng
 
-新版独立安装器会报告 `[download] stage=archive host=github.com transport=fetch attempt=1/3 code=…`。最多两次 fetch 和一次系统 curl；来源、证书与 SHA256 不会因此放宽。先重新下载入口脚本并执行 dry-run；保留失败阶段与错误码即可，不要粘贴代理密码、完整环境变量或签名下载 URL。详情见 [下载诊断](maintenance-issue-52.md)。
+Trình cài đặt độc lập bản mới sẽ báo `[download] stage=archive host=github.com transport=fetch attempt=1/3 code=…`. Tối đa hai lần `fetch` và một lần `curl` hệ thống; nguồn gốc, chứng chỉ và SHA256 sẽ không vì thế mà nới lỏng. Hãy tải lại script đầu vào và chạy `dry-run` trước; chỉ cần giữ lại giai đoạn lỗi và mã lỗi, không dán mật khẩu proxy, toàn bộ biến môi trường hay URL tải xuống có chữ ký. Xem chi tiết tại [Chẩn đoán tải xuống](maintenance-issue-52.md).
 
-## 1.6.41：更新状态核对
+## 1.6.41: Đối chiếu trạng thái cập nhật
 
-运行版本与当前 profile 磁盘版本分开核对；旧 pendingVersion 不代表当前安装。未知版本或读取失败继续告警，安装失败不会被成功检查掩盖。旧版已卡住时先手动安装新版，由用户手动退出重开一次；不要删除设置、改更新开关或自动重启。详见 [状态迁移与测试说明](maintenance-update-state.md)。
+Phiên bản đang chạy và phiên bản trên đĩa của profile hiện tại được đối chiếu riêng biệt; `pendingVersion` cũ không đại diện cho bản cài đặt hiện tại. Phiên bản không xác định hoặc lỗi đọc tiếp tục cảnh báo, lỗi cài đặt sẽ không bị che khuất bởi lần kiểm tra thành công. Khi bản cũ bị kẹt, hãy cài thủ công bản mới trước, để người dùng tự thoát và mở lại một lần; không xóa cài đặt, đổi công tắc cập nhật hay tự động khởi động lại. Xem chi tiết tại [Chuyển trạng thái và hướng dẫn kiểm thử](maintenance-update-state.md).
 
 <a id="isolated-acceptance"></a>
-## 安装命令的隔离验收（2026-10-23）
+## Nghiệm thu cô lập các lệnh cài đặt (2026-10-23)
 
-PR #78 的候选包增加了五条实际 CLI 生命周期验收：官方首装、社区引导器首装、原版迁移、社区版升级及旧别名升级；每条继续测试回滚、再次升级、失败恢复和用户后续修改保留。执行方式、候选包摘要与未覆盖范围见 [PR #78 安装完整性记录](pr78-runtime-integrity.md)。这些结果不能替代市场界面、冷缓存下载或宿主功能验收，也不能消除该 PR 尚未解决的目标识别问题。
+Gói ứng viên của PR #78 bổ sung năm kịch bản nghiệm thu vòng đời CLI thực tế: cài đặt lần đầu chính thức, cài đặt lần đầu bằng trình dẫn cộng đồng, di chuyển từ bản gốc, nâng cấp bản cộng đồng và nâng cấp alias cũ; mỗi kịch bản tiếp tục kiểm thử hoàn tác, nâng cấp lại, khôi phục khi lỗi và giữ lại các thay đổi sau đó của người dùng. Cách thực hiện, tóm tắt gói ứng viên và phạm vi chưa bao phủ xem tại [Bản ghi tính toàn vẹn cài đặt PR #78](pr78-runtime-integrity.md). Các kết quả này không thể thay thế cho nghiệm thu giao diện chợ, tải khi cache nguội hoặc tính năng máy chủ, và cũng không xóa bỏ vấn đề nhận diện mục tiêu mà PR đó chưa giải quyết.
 
-维护者使用 `scripts/check-install-instructions-runtime.mjs` 验证本文的安装协议。它要求显式的测试运行时、同一副本的官方 CLI、旧版归档、已校验发行归档与测试根目录；不接受正式应用作为 macOS 测试运行时。
+Người duy trì sử dụng `scripts/check-install-instructions-runtime.mjs` để xác minh giao thức cài đặt trong tài liệu này. Nó yêu cầu runtime kiểm thử tường minh, CLI chính thức của cùng bản sao đó, gói lưu trữ bản cũ, gói phát hành đã kiểm tra và thư mục gốc kiểm thử; không chấp nhận ứng dụng chính thức làm runtime kiểm thử trên macOS.
 
 ```sh
 node scripts/check-install-instructions-runtime.mjs "$TEST_RUNTIME" "$TEST_DSH_CLI" "$LEGACY_TGZ" "$RELEASE_TGZ" "$TEST_FIXTURE_ROOT"
 ```
 
-这是**开发验收命令**，变量必须是测试资源的真实路径，不是用户安装命令。Windows 使用独立 Desktop 副本，根目录需有 `.purge-install-test-fixture` 标记；测试不启动桌面窗口。macOS 先用 `node scripts/prepare-install-cli-fixture.mjs "/测试源/Contents"` 创建命令行副本，再使用输出的路径。源应为已经准备好的测试宿主，不对正式应用解包。
+Đây là **lệnh nghiệm thu phát triển**, các biến bắt buộc phải là đường dẫn thật của tài nguyên kiểm thử, không phải lệnh cài đặt cho người dùng. Windows sử dụng bản sao Desktop độc lập, thư mục gốc cần có dấu hiệu `.purge-install-test-fixture`; bài kiểm thử không mở cửa sổ desktop. macOS trước tiên dùng `node scripts/prepare-install-cli-fixture.mjs "/nguồn_kiểm_thử/Contents"` để tạo bản sao dòng lệnh, sau đó dùng đường dẫn đầu ra. Nguồn phải là máy chủ kiểm thử đã chuẩn bị sẵn, không giải nén ứng dụng chính thức.
 
-macOS 不复制顶层 `Info.plist`，不创建 `.app` 路径，不通过 Finder、`open` 或 LaunchServices 启动；只对新建的测试可执行文件使用独立标识的本地开发签名，不修改正式应用或系统安全策略。验收脚本通过操作系统沙箱禁止写入 `/Applications`、默认 `.dsh`、DSH 的 Application Support 与日志目录，所有安装子进程继承该限制。不得用“只读正式运行时”选项回退运行用户的 DSH。若测试被系统拦截，应停止检查测试副本，不能移除正式应用的隔离属性、重签正式应用或让用户重装。
+macOS không sao chép `Info.plist` tầng trên cùng, không tạo đường dẫn `.app`, không khởi chạy qua Finder, `open` hay LaunchServices; chỉ dùng chữ ký phát triển cục bộ có định danh độc lập cho tệp thực thi kiểm thử mới tạo, không sửa ứng dụng chính thức hay chính sách bảo mật hệ thống. Script nghiệm thu dùng sandbox của hệ điều hành để cấm ghi vào `/Applications`, `.dsh` mặc định, thư mục Application Support và nhật ký của DSH; mọi tiến trình con cài đặt đều kế thừa giới hạn này. Không được dùng tùy chọn "runtime chính thức chỉ đọc" để lùi về chạy DSH của người dùng. Nếu bài kiểm thử bị hệ thống chặn, phải dừng lại kiểm tra bản sao kiểm thử, không được gỡ thuộc tính cách ly của ứng dụng chính thức, ký lại ứng dụng chính thức hay bảo người dùng cài lại.
 
-本次实际验收：macOS / Windows 11，Electron 44.7.0，DSH CLI 0.2.1-rc.2，社区版 1.6.47，旧包 1.1.71。两平台覆盖官方 CLI 首装、下载的社区安装器 dry-run 与正式安装、旧包迁移、快照列表与回滚，核对包版本、bundle 和迁移前后的配置内容，并验证回滚保留安装后追加的用户配置。每个场景使用新建的 `DSH_HOME` 和可由 CLI 初始化的 `web` profile；这验证 Desktop 携带的 CLI/运行时及安装器路径，**不代表本轮测试了桌面登录、市场点击流程或宿主补丁功能**。真实用户的 Desktop profile 仍使用 `desktop`，不要照搬验收 profile。
+Lần nghiệm thu thực tế này: macOS / Windows 11, Electron 44.7.0, DSH CLI 0.2.1-rc.2, bản cộng đồng 1.6.47, gói cũ 1.1.71. Cả hai nền tảng bao phủ cài đặt lần đầu qua CLI chính thức, `dry-run` và cài chính thức của trình cài đặt cộng đồng đã tải về, di chuyển gói cũ, liệt kê ảnh sao lưu và hoàn tác, đối chiếu phiên bản gói, bundle và nội dung cấu hình trước/sau khi di chuyển, đồng thời xác minh việc hoàn tác vẫn giữ lại cấu hình người dùng bổ sung sau khi cài đặt. Mỗi kịch bản sử dụng một `DSH_HOME` mới tạo và profile `web` có thể khởi tạo bởi CLI; điều này xác minh đường dẫn CLI/runtime đi kèm Desktop và trình cài đặt, **không đại diện cho việc lượt này đã kiểm thử đăng nhập desktop, quy trình bấm chợ hay tính năng bản vá máy chủ**. Profile Desktop của người dùng thật vẫn dùng `desktop`, không sao chép nguyên xi profile nghiệm thu.
 
-### 应用定位边界（PR #78）
+### Ranh giới định vị ứng dụng (PR #78)
 
-明确指定 `DSH_APP` / `DSH_EXE` 的目标校验失败后即停止，不会自动换到另一份应用。维护代码不遍历挂载卷、工作目录或任意参数的父目录；自定义安装请提供实际路径。显式请求自动发现时，仍可查询已知默认位置和系统登记，但多个有效目标需要用户选择。
+Sau khi chỉ định rõ `DSH_APP` / `DSH_EXE` mà kiểm tra mục tiêu thất bại thì dừng ngay, không tự động chuyển sang một ứng dụng khác. Mã bảo trì không duyệt các ổ đĩa gắn ngoài, thư mục làm việc hay thư mục cha của tham số bất kỳ; khi cài đặt tùy chỉnh vui lòng cung cấp đường dẫn thực tế. Khi yêu cầu tự động phát hiện tường minh, hệ thống vẫn có thể truy vấn các vị trí mặc định đã biết và đăng ký hệ thống, nhưng nếu có nhiều mục tiêu hợp lệ thì cần người dùng tự chọn.
 
-架构分目录运行时按当前执行进程的 `process.arch` 选择，不跨架构猜测。Windows 解包后的 CLI 直接使用同一安装下的 `resources/runtime` 或其架构子目录。其他平台的相对链接直接指向有效的架构子目录。已有真实目录或指向其他有效目录的链接保留；冲突明确报错，不自动覆盖。实测范围和复现步骤见 [PR #78 验收记录](pr78-runtime-integrity.md)。
+Runtime chia thư mục theo kiến trúc được chọn theo `process.arch` của tiến trình đang thực thi, không đoán chéo kiến trúc. CLI đã giải nén trên Windows dùng trực tiếp `resources/runtime` hoặc thư mục con theo kiến trúc của cùng bản cài đặt đó. Liên kết tương đối trên các nền tảng khác trỏ thẳng tới thư mục con kiến trúc hợp lệ. Thư mục thật có sẵn hoặc liên kết trỏ tới thư mục hợp lệ khác được giữ nguyên; khi xung đột sẽ báo lỗi rõ ràng, không tự động ghi đè. Phạm vi thực nghiệm và các bước tái hiện xem tại [Bản ghi nghiệm thu PR #78](pr78-runtime-integrity.md).
 
-### Windows 原路径升级（#413）
+### Nâng cấp tại chỗ trên Windows (#413)
 
-**先迁移，再升级 DSH。** 在装有旧版 Purge 的解包桌面端，先更新到包含 [PR #416](https://github.com/kingcharleslzy-ai/dsh-purge/pull/416) 的版本，点一次「应用」，确认状态页没有旧联接或迁移错误，再按提示完整退出。仅更新插件文件不能保证旧联接已移除。使用官方安装器手动覆盖前也要核对这一点。
+**Di chuyển trước, nâng cấp DSH sau.** Trên bản desktop đã giải nén đang cài Purge cũ, trước tiên cập nhật lên phiên bản có chứa [PR #416](https://github.com/kingcharleslzy-ai/dsh-purge/pull/416), bấm "Áp dụng" một lần, xác nhận trang trạng thái không còn liên kết cũ hay lỗi di chuyển, rồi thoát hoàn toàn theo hướng dẫn. Chỉ cập nhật tệp plugin không bảo đảm các liên kết cũ đã được gỡ bỏ. Trước khi dùng trình cài đặt chính thức để cài đè thủ công cũng cần đối chiếu điểm này.
 
-旧的绝对目录联接在安装器移动旧目录后仍会指向新目录。托管 Windows x64 用官方签名安装器从 0.2.2-rc.5 同路径升级到 0.3.0-rc.1，保留旧联接的一组新 runtime 变空，迁移组与无联接组均保留 6200 个文件和 pnpm 入口。该对照使用安装器的更新参数，未操作应用内更新界面。
+Các liên kết thư mục tuyệt đối cũ vẫn sẽ trỏ vào thư mục mới sau khi trình cài đặt di chuyển thư mục cũ. Trên Windows x64 được quản lý, khi nâng cấp cùng đường dẫn từ 0.2.2-rc.5 lên 0.3.0-rc.1 bằng trình cài đặt có chữ ký chính thức, nhóm còn giữ liên kết cũ bị trống thư mục `runtime` mới, trong khi cả nhóm đã di chuyển và nhóm không có liên kết đều giữ nguyên 6200 tệp và lối vào pnpm. Đối chứng này dùng tham số cập nhật của trình cài đặt, không thao tác qua giao diện cập nhật trong ứng dụng.
 
-[#280](https://github.com/kingcharleslzy-ai/dsh-purge/issues/280) 和 [#345](https://github.com/kingcharleslzy-ai/dsh-purge/issues/345) 补充验证了 0.2.1-rc.2 → 0.2.2-rc.5。旧版 Purge 生成的绝对联接即使只留在带时间戳的备份目录中，也可能导致新版 pnpm 先出现、随后被清掉。已纳入检查的目录包括 `app.dshpurge-prev-<毫秒时间戳>` 和 `app.dshpurge-failed-<毫秒时间戳>`。迁移只解除能核实指向本安装 runtime 的旧联接，保留备份目录及其余文件。安装器返回后还会检查 Node 和 pnpm 入口。
+[#280](https://github.com/kingcharleslzy-ai/dsh-purge/issues/280) và [#345](https://github.com/kingcharleslzy-ai/dsh-purge/issues/345) xác minh bổ sung quá trình 0.2.1-rc.2 → 0.2.2-rc.5. Liên kết tuyệt đối do Purge bản cũ tạo ra, ngay cả khi chỉ nằm trong thư mục sao lưu có dấu thời gian, cũng có thể khiến pnpm bản mới xuất hiện trước rồi bị xóa sạch ngay sau đó. Các thư mục đã đưa vào diện kiểm tra bao gồm `app.dshpurge-prev-<mili_giây>` và `app.dshpurge-failed-<mili_giây>`. Quá trình di chuyển chỉ gỡ các liên kết cũ có thể xác minh đang trỏ tới `runtime` của bản cài đặt này, giữ nguyên thư mục sao lưu và các tệp còn lại. Sau khi trình cài đặt trả về còn kiểm tra thêm lối vào Node và pnpm.
 
-如果已出现空目录，在支持的 Windows x64 版本上进入「Purge → 状态」确认修复运行时，完成后再点「应用」。若连插件都无法安装，先核对旧联接，再使用同版本同架构的官方签名安装器恢复。用户缓存可能仍属上一个版本，勿将其联接到安装目录。
+Nếu đã xuất hiện thư mục rỗng, trên các phiên bản Windows x64 được hỗ trợ hãy vào **Purge → Trạng thái** xác nhận sửa chữa runtime, xong xuôi rồi bấm **Áp dụng**. Nếu ngay cả plugin cũng không cài được, kiểm tra lại liên kết cũ trước, rồi dùng trình cài đặt chính thức có chữ ký cùng phiên bản và kiến trúc để khôi phục. Bộ nhớ đệm người dùng có thể vẫn thuộc phiên bản trước đó, không tạo liên kết từ nó vào thư mục cài đặt.
 
-**先完整退出并重启 DSH，再发起桌面更新（#418）。** 如果本次启动期间已加载旧版安装器交接模块，热更新插件后该进程仍会使用旧代码。
+**Thoát hoàn toàn và khởi động lại DSH trước, rồi mới khởi chạy cập nhật desktop (#418).** Nếu trong lần khởi chạy này đã nạp module bàn giao trình cài đặt bản cũ, sau khi cập nhật nóng plugin thì tiến trình đó vẫn dùng mã cũ.
 
-**升级前也要检查 runtime 内部的联接。** 即使没有 `app/runtime` 联接，旧安装目录中的 `runtime/primary-runtime`、`dependencies/node` 或 `dependencies/pnpm` 也可能指向用户缓存。Purge 在向 Windows 官方更新器交接前检查安装目录、解包目录及其备份、`app.asar.unpacked` 和 `app.dshpurge-next*` 暂存目录中的 runtime 树。后两类目录只检查，不自动解除联接。发现内部链接、未知目标或读取失败时，会保留现场并阻止交接。请记录报错路径和版本，确认联接目标，切勿递归删除或直接覆盖安装。手动运行安装器不经过这项检查。
+**Trước khi nâng cấp cũng cần kiểm tra các liên kết bên trong runtime.** Ngay cả khi không có liên kết `app/runtime`, các mục `runtime/primary-runtime`, `dependencies/node` hoặc `dependencies/pnpm` trong thư mục cài đặt cũ cũng có thể đang trỏ tới bộ nhớ đệm người dùng. Trước khi bàn giao cho trình cập nhật chính thức của Windows, Purge kiểm tra cây `runtime` trong thư mục cài đặt, thư mục giải nén cùng các bản sao lưu của nó, `app.asar.unpacked` và thư mục tạm `app.dshpurge-next*`. Hai loại thư mục sau chỉ kiểm tra chứ không tự động gỡ liên kết. Khi phát hiện liên kết nội bộ, đích không xác định hoặc lỗi đọc, hệ thống giữ nguyên hiện trường và chặn bàn giao. Vui lòng ghi lại đường dẫn lỗi và phiên bản, xác nhận đích liên kết, tuyệt đối không xóa đệ quy hay cài đè trực tiếp. Việc chạy trình cài đặt thủ công không đi qua bước kiểm tra này.
 
-缺少 pnpm 时，只有所有待解除的旧联接都指向本安装内已核实的空实体目录（`resources/runtime` 或其当前架构子目录），交接才会解除这些联接。若中途失败，请按提示核对剩余路径，处理占用或权限问题后重试，无需重建已解除的联接。此步骤不会改写 CLI 或重建缓存。没有可用更新时，先确认旧联接已安全解除，再用对应版本和架构的官方签名安装器恢复运行时。
+Khi thiếu pnpm, chỉ khi toàn bộ các liên kết cũ cần gỡ đều trỏ tới thư mục thực thể rỗng đã xác minh bên trong bản cài đặt này (`resources/runtime` hoặc thư mục con kiến trúc hiện tại của nó), quá trình bàn giao mới gỡ bỏ các liên kết đó. Nếu lỗi giữa chừng, kiểm tra các đường dẫn còn lại theo nhắc nhở, xử lý xong vấn đề chiếm dụng tệp hoặc quyền rồi thử lại, không cần tạo lại các liên kết đã gỡ. Bước này không sửa đổi CLI hay dựng lại bộ nhớ đệm. Khi không có bản cập nhật khả dụng, xác nhận các liên kết cũ đã được gỡ an toàn trước, rồi dùng trình cài đặt chính thức có chữ ký cùng phiên bản và kiến trúc để khôi phục runtime.
 
-### 旧 profile 的浮动下载地址阻塞其他插件（#164）
+### Địa chỉ tải trôi nổi của profile cũ làm tắc các plugin khác (#164)
 
-症状是安装另一个插件时，pnpm 报错的地址却是 Purge 的 `releases/latest/download`。在插件页停用只会改变加载状态，profile 依赖仍会参与解析。
+Triệu chứng là khi cài một plugin khác, địa chỉ báo lỗi của pnpm lại là `releases/latest/download` của Purge. Việc tạm ngưng ở trang plugin chỉ đổi trạng thái nạp, phụ thuộc của profile vẫn tham gia vào quá trình phân giải.
 
-取得包含此修复的发行包并按上文核对 SHA256 后，用该包解出的 `bin/community.js migrate <已校验的本地 tgz 路径>` 对原 profile 执行迁移。保留原 DSH_HOME 和 DSH_PROFILE。迁移器会把本项目已识别的旧浮动地址替换为本机持久归档，已停用的插件继续停用。迁移失败会恢复原清单；发生错误时保留报错用于诊断。
+Sau khi lấy được gói phát hành có chứa bản sửa này và đối chiếu SHA256 như hướng dẫn trên, dùng `bin/community.js migrate <đường_dẫn_tgz_cục_bộ_đã_kiểm_tra>` giải nén từ gói đó để thực hiện di chuyển trên profile cũ. Giữ nguyên `DSH_HOME` và `DSH_PROFILE` gốc. Trình di chuyển sẽ thay thế địa chỉ trôi nổi cũ đã nhận diện của dự án này bằng gói lưu trữ bền vững cục bộ; các plugin đã tạm ngưng vẫn tiếp tục tạm ngưng. Nếu di chuyển thất bại sẽ khôi phục danh sách gốc; khi phát sinh lỗi cần giữ lại thông báo lỗi để chẩn đoán.
 
-### Windows 官方桌面更新交接（主分支）
+### Bàn giao cập nhật Desktop chính thức trên Windows (nhánh chính)
 
-从 DSH 确认安装官方桌面更新后，社区版会在 desktop 和 web profile 中查找交接助手，兼容两个包名 `dsh-purge-community` 和 `dsh-purge`。普通单文件更新会先比对官方更新器提供的 SHA512、目标版本和 DeepSeek 的 Authenticode 发布者，等待桌面正常退出，再运行安装器。整个过程不自动重写更新后的宿主。
+Sau khi xác nhận cài đặt bản cập nhật Desktop chính thức từ DSH, bản cộng đồng sẽ tìm trợ lý bàn giao trong cả hai profile `desktop` và `web`, tương thích với cả hai tên gói `dsh-purge-community` và `dsh-purge`. Bản cập nhật một tệp thông thường trước hết đối chiếu SHA512 do trình cập nhật chính thức cung cấp, phiên bản mục tiêu và nhà phát hành Authenticode của DeepSeek, đợi Desktop thoát bình thường rồi mới chạy trình cài đặt. Toàn bộ quá trình không tự động ghi đè máy chủ sau khi cập nhật.
 
-发行 TGZ 必须包含 Windows 构建任务生成的 `lib/official-installer.exe` 和匹配的 SHA256 清单。助手使用 .NET Framework 和 Windows PowerShell 5.1 的系统命令验签、等待安装完成，不加载 PowerShell 脚本文件，不修改执行策略。
+TGZ phát hành bắt buộc phải chứa `lib/official-installer.exe` do tác vụ build trên Windows tạo ra và danh sách SHA256 khớp nhau. Trợ lý sử dụng lệnh hệ thống của .NET Framework và Windows PowerShell 5.1 để xác minh chữ ký và đợi cài đặt hoàn tất, không nạp tệp script PowerShell và không sửa chính sách thực thi.
 
-只有保留 `lib/official-installer.source` 标记的未构建 Git 工作树或源码 ZIP 才能在清单摘要为 `null` 且没有 EXE 时使用原脚本助手，在 `Restricted` 下可能无法交接。`npm pack` 会排除该标记。手工发版时，先在 Windows 运行 `node scripts/build-official-installer.mjs`，再运行 `npm pack --ignore-scripts` 和 `node scripts/smoke.mjs --release` 校验最终 TGZ。普通开发用的 smoke 允许未构建的包，不能替代发版校验。
+Chỉ cây làm việc Git chưa build hoặc Source code ZIP còn giữ dấu hiệu `lib/official-installer.source` mới có thể dùng trợ lý script gốc khi giá trị tóm tắt trong danh sách là `null` và không có EXE, và có thể không bàn giao được dưới chế độ `Restricted`. `npm pack` sẽ loại trừ dấu hiệu này. Khi phát hành thủ công, chạy `node scripts/build-official-installer.mjs` trên Windows trước, rồi chạy `npm pack --ignore-scripts` và `node scripts/smoke.mjs --release` để kiểm tra TGZ cuối cùng. Lệnh `smoke` dùng cho phát triển thông thường cho phép gói chưa build, không thể thay thế cho kiểm tra phát hành.
 
-如果清单或助手缺失、摘要不符，或 Windows 应用控制阻止运行，交接会停止。请核对发行包完整性和安全软件记录，必要时按[原路径升级说明](#Windows-原路径升级413)核对旧联接，再使用对应的官方签名安装器或管理员认可的方式更新。
+Nếu thiếu danh sách hoặc trợ lý, sai lệch mã băm hoặc Windows App Control chặn chạy, quá trình bàn giao sẽ dừng lại. Hãy kiểm tra tính toàn vẹn của gói phát hành và nhật ký phần mềm bảo mật; khi cần thiết hãy đối chiếu lại liên kết cũ theo [Hướng dẫn nâng cấp tại chỗ](#nâng-cấp-tại-chỗ-trên-windows-413), rồi cập nhật bằng trình cài đặt chính thức có chữ ký tương ứng hoặc phương thức được quản trị viên cho phép.
 
-如果更新后版本未变，可查看 `<DSH_HOME>/logs/official-installer/update-*/result.jsonl` 的最后一条记录。`waiting-for-exit` 表示助手仍在等原桌面进程退出，`failed` 会记录失败原因，`installed` 表示安装器返回成功，目标 EXE 的 FileVersion 也符合预期。分包和需要提权的安装由 DSH 官方更新器直接处理，请查看官方安装器日志。
+Nếu sau khi cập nhật mà phiên bản vẫn không đổi, có thể xem bản ghi cuối cùng của `<DSH_HOME>/logs/official-installer/update-*/result.jsonl`. `waiting-for-exit` nghĩa là trợ lý vẫn đang đợi tiến trình desktop cũ thoát, `failed` ghi lại nguyên nhân thất bại, còn `installed` nghĩa là trình cài đặt trả về thành công và `FileVersion` của EXE mục tiêu cũng khớp kỳ vọng. Các bản cài chia gói và bản cài cần nâng quyền do trình cập nhật chính thức của DSH xử lý trực tiếp, vui lòng xem nhật ký của trình cài đặt chính thức.
 
-### 工作区与会话权限
+### Quyền workspace và phiên làm việc
 
-新会话沿用宿主和用户选择的权限。默认保留 DSH 的文件围栏、子进程沙箱以及与扩大权限有关的审批检查。此前显式选择的权限覆盖补丁仍由 `tuning.extraPatches` 决定。
+Phiên mới kế thừa quyền do máy chủ và người dùng lựa chọn. Mặc định giữ nguyên hàng rào tệp, sandbox tiến trình con và các bước kiểm tra phê duyệt liên quan tới mở rộng quyền của DSH. Các bản vá ghi đè quyền đã chọn tường minh trước đó vẫn do `tuning.extraPatches` quyết định.
 
-升级后点「应用」，再正常退出并手动打开 DSH。迁移以宿主文件旁的 `.dshpurge.bak` 为基线，重演旧补丁并比对当前内容，只撤回能证明属于插件的权限改动。保留其它已验证的补丁和用户 profile；不会重写历史会话中已保存的权限选择。遇到残缺备份、链接或无法归属的改动，查看补丁明细中的路径及错误，保留文件和备份进行比对。
+Sau khi nâng cấp bấm **Áp dụng**, rồi thoát bình thường và mở lại DSH thủ công. Quá trình di chuyển lấy `.dshpurge.bak` bên cạnh tệp máy chủ làm đường cơ sở, chạy lại các bản vá cũ và đối chiếu với nội dung hiện tại, chỉ rút lại những thay đổi quyền chứng minh được là thuộc về plugin. Giữ nguyên các bản vá đã xác minh khác và profile người dùng; không ghi đè lựa chọn quyền đã lưu trong các phiên lịch sử. Khi gặp bản sao lưu sứt mẻ, liên kết hoặc thay đổi không thể quy kết, xem đường dẫn và lỗi trong chi tiết bản vá, giữ lại tệp và bản sao lưu để đối chiếu.
 
-权限验收需同时检查文件工具和命令子进程。DSH 的「工作区写入」还允许宿主明确指定的额外可写目录以及平台临时目录，验证越界时请使用这些目录之外的位置。
+Nghiệm thu quyền cần kiểm tra đồng thời cả công cụ tệp và tiến trình con lệnh. Chế độ "Ghi trong workspace" của DSH còn cho phép các thư mục ghi bổ sung do máy chủ chỉ định rõ và thư mục tạm của nền tảng; khi xác minh vượt ranh giới hãy dùng vị trí nằm ngoài các thư mục này.

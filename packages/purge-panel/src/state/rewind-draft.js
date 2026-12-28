@@ -416,7 +416,7 @@ export function createRewindDraft(allowed = () => true, namespace = "") {
           } else if (typeof sessions?.open === "function") {
             sessions.open(sessionId);
           } else {
-            throw new Error("打不开回退后的会话");
+            throw new Error("Không thể mở phiên sau khi hoàn tác");
           }
           const selected = workspace?.selection?.getSnapshot?.()?.sessionId;
           if (!workspace || selected === sessionId) {
@@ -433,7 +433,9 @@ export function createRewindDraft(allowed = () => true, namespace = "") {
       }
       await waitMs(120);
     }
-    throw new Error((lastError && lastError.message) || "回退后的会话没有打开");
+    throw new Error(
+      (lastError && lastError.message) || "Phiên sau khi hoàn tác chưa được mở",
+    );
   }
 
   return {

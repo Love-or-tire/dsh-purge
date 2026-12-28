@@ -223,7 +223,9 @@ async function requestJson(p, init, timeout = apiTimeoutMs(p, init)) {
     const msg = String(e && e.message || e || "");
     if (!e?.status && /failed to fetch|networkerror|load failed/i.test(msg)) {
       throw Object.assign(
-        new Error("\u8FDE\u4E0D\u4E0A\u63A5\u53E3\uFF0C\u8BF7\u786E\u8BA4 dsh \u8FD8\u5728\u8DD1\u540E Ctrl+F5"),
+        new Error(
+          "Kh\xF4ng k\u1EBFt n\u1ED1i \u0111\u01B0\u1EE3c API, vui l\xF2ng ki\u1EC3m tra DSH c\xF2n \u0111ang ch\u1EA1y r\u1ED3i nh\u1EA5n Ctrl+F5"
+        ),
         { disconnected: true }
       );
     }
@@ -331,7 +333,7 @@ var h = import_react.default.createElement;
 var { useState, useEffect, useCallback, useRef, Component } = import_react.default;
 
 // src/styles/base.css
-var base_default = '.dshpp-root {\n  --dshpp-display:\n    "Songti SC", "Noto Serif SC", "Iowan Old Style", Palatino,\n    "Palatino Linotype", Georgia, serif;\n  --dshpp-sans:\n    "Yu Gothic UI", "Hiragino Sans GB", "Source Han Sans SC", system-ui,\n    sans-serif;\n  --dshpp-mono: "Cascadia Mono", "Sarasa Mono SC", ui-monospace, monospace;\n  --dshpp-ease: cubic-bezier(0.16, 1, 0.3, 1);\n  max-width: 920px;\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n  padding: 16px;\n  border-radius: 12px;\n  background: var(--dshpp-bg);\n  color: var(--dshpp-ink);\n  font-family: var(--dshpp-sans);\n}\n.dshpp-root {\n  --dshpp-bg: transparent;\n  --dshpp-paper: color-mix(\n    in srgb,\n    var(--dsw-alias-bg-layer-1, #f6f4ef) 74%,\n    transparent\n  );\n  --dshpp-ink: var(--dsw-alias-label-primary, #1a1916);\n  --dshpp-mute: color-mix(\n    in srgb,\n    var(--dsw-alias-label-primary, #1a1916) 74%,\n    var(--dsw-alias-label-secondary, #5c564c)\n  );\n  --dshpp-line: color-mix(\n    in srgb,\n    var(--dsw-alias-border-l1, #c8c2b6) 78%,\n    transparent\n  );\n  --dshpp-fill: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6d8f78) 14%,\n    transparent\n  );\n  --dshpp-accent: var(--dsw-alias-brand-primary, #3f6b52);\n  --dshpp-accent-soft: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6d8f78) 18%,\n    transparent\n  );\n  --dshpp-ok: #1f7a45;\n  --dshpp-warn: #8a5a12;\n  --dshpp-bad: #9a3434;\n}\n.dshpp-root[data-theme="white"] {\n  color-scheme: light;\n}\n.dshpp-root[data-theme="dusk"] {\n  color-scheme: dark;\n  --dshpp-ok: #8fd0a8;\n  --dshpp-warn: #e4c48a;\n  --dshpp-bad: #f0b4b4;\n}\n.dshpp-toolbar {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 8px;\n}\n.dshpp-switch {\n  display: inline-flex;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 999px;\n  overflow: hidden;\n  background: var(--dshpp-paper);\n}\n.dshpp-switch button {\n  appearance: none;\n  border: 0;\n  background: transparent;\n  color: var(--dshpp-mute);\n  font: 12px/1 var(--dshpp-sans);\n  padding: 6px 14px;\n  cursor: pointer;\n}\n.dshpp-switch button.is-on {\n  background: var(--dshpp-accent-soft);\n  color: var(--dshpp-ink);\n}\n.dshpp-switch button:focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: -2px;\n}\n.dshpp-panel {\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-paper);\n  border-radius: 10px;\n  padding: 18px 18px 16px;\n}\n.dshpp-kicker {\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  letter-spacing: 0.14em;\n  text-transform: uppercase;\n  color: var(--dshpp-mute);\n  margin: 0 0 4px;\n}\n.dshpp-title {\n  font-family: var(--dshpp-display);\n  font-size: 20px;\n  font-weight: 500;\n  letter-spacing: 0.02em;\n  line-height: 1.3;\n  margin: 0;\n  color: var(--dshpp-ink);\n}\n.dshpp-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  margin-bottom: 14px;\n  flex-wrap: wrap;\n}\n.dshpp-sub {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  margin: 20px 0 10px;\n}\n.dshpp-sub h4 {\n  margin: 0;\n  font-family: var(--dshpp-display);\n  font-size: 15px;\n  font-weight: 500;\n}\n.dshpp-metrics {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 8px;\n  margin-bottom: 14px;\n}\n.dshpp-metric {\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-bg);\n  padding: 12px;\n  min-height: 68px;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  border-radius: 8px;\n}\n.dshpp-metric b {\n  font-family: var(--dshpp-display);\n  font-size: 18px;\n  font-weight: 500;\n  line-height: 1.2;\n}\n.dshpp-metric span {\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n.dshpp-bar {\n  height: 3px;\n  border-radius: 99px;\n  background: var(--dshpp-line);\n  overflow: hidden;\n  margin: 8px 0 14px;\n}\n.dshpp-bar > i {\n  display: block;\n  height: 100%;\n  background: var(--dshpp-accent);\n  width: 0;\n  transition: width 0.4s var(--dshpp-ease);\n}\n.dshpp-group {\n  border: 1px solid var(--dshpp-line);\n  margin: 0 0 8px;\n  background: var(--dshpp-bg);\n  border-radius: 8px;\n  overflow: hidden;\n}\n.dshpp-group-h {\n  width: 100%;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 9px 12px;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n  font: inherit;\n  text-align: left;\n}\n.dshpp-group-h:hover {\n  background: var(--dshpp-fill);\n}\n.dshpp-group-h:focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: -2px;\n}\n.dshpp-group-h strong {\n  font-family: var(--dshpp-display);\n  font-size: 14px;\n  font-weight: 500;\n}\n.dshpp-group-h em {\n  font-style: normal;\n  font-size: 12px;\n  color: var(--dshpp-mute);\n  flex: 1;\n}\n.dshpp-count {\n  font-family: var(--dshpp-mono);\n  font-size: 12px;\n  color: var(--dshpp-mute);\n}\n.dshpp-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 12.5px;\n}\n.dshpp-table th {\n  text-align: left;\n  font-weight: 500;\n  font-size: 11px;\n  letter-spacing: 0.06em;\n  color: var(--dshpp-mute);\n  padding: 7px 12px;\n  border-bottom: 1px solid var(--dshpp-line);\n}\n.dshpp-table td {\n  padding: 8px 12px;\n  border-bottom: 1px solid var(--dshpp-line);\n  vertical-align: middle;\n}\n.dshpp-table tr:last-child td {\n  border-bottom: 0;\n}\n.dshpp-table tr.is-on td {\n  background: var(--dshpp-accent-soft);\n}\n.dshpp-id {\n  font-family: var(--dshpp-mono);\n  opacity: 0.75;\n  width: 42px;\n}\n.dshpp-actions {\n  text-align: right;\n  white-space: nowrap;\n}\n.dshpp-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.dshpp-row + .dshpp-row {\n  margin-top: 10px;\n}\n.dshpp-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  padding: 2px 8px;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 99px;\n  line-height: 1.6;\n  background: var(--dshpp-bg);\n}\n.dshpp-pill::before {\n  content: "";\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: currentColor;\n}\n.dshpp-pill.is-ok {\n  color: var(--dshpp-ok);\n  border-color: color-mix(in srgb, var(--dshpp-ok) 30%, var(--dshpp-line));\n}\n.dshpp-pill.is-wait {\n  color: var(--dshpp-warn);\n  border-color: color-mix(in srgb, var(--dshpp-warn) 30%, var(--dshpp-line));\n}\n.dshpp-pill.is-miss {\n  color: var(--dshpp-mute);\n}\n.dshpp-pill.is-bad {\n  color: var(--dshpp-bad);\n}\n.dshpp-btn {\n  appearance: none;\n  font-family: var(--dshpp-sans);\n  font-size: 13px;\n  font-weight: 500;\n  min-height: 34px;\n  padding: 0 14px;\n  border-radius: 8px;\n  border: 1px solid transparent;\n  cursor: pointer;\n  transition:\n    background 0.15s var(--dshpp-ease),\n    opacity 0.15s var(--dshpp-ease);\n}\n.dshpp-btn:disabled {\n  opacity: 0.45;\n  cursor: not-allowed;\n}\n.dshpp-btn:focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: 2px;\n}\n.dshpp-btn-primary {\n  background: var(--dshpp-accent-soft);\n  color: var(--dshpp-ink);\n  border-color: color-mix(in srgb, var(--dshpp-accent) 35%, var(--dshpp-line));\n}\n.dshpp-btn-primary:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dshpp-accent) 22%, var(--dshpp-bg));\n}\n.dshpp-btn-ghost {\n  background: transparent;\n  color: var(--dshpp-ink);\n  border-color: var(--dshpp-line);\n}\n.dshpp-btn-danger {\n  background: transparent;\n  color: var(--dshpp-bad);\n  border-color: color-mix(in srgb, var(--dshpp-bad) 40%, var(--dshpp-line));\n}\n.dshpp-btn-solid-danger {\n  background: color-mix(in srgb, var(--dshpp-bad) 16%, var(--dshpp-bg));\n  color: var(--dshpp-bad);\n  border-color: color-mix(in srgb, var(--dshpp-bad) 30%, var(--dshpp-line));\n}\n.dshpp-btn-tiny {\n  min-height: 28px;\n  padding: 0 10px;\n  font-size: 12px;\n}\n.dshpp-field,\n.dshpp-area {\n  width: 100%;\n  box-sizing: border-box;\n  font: 13px/1.55 var(--dshpp-mono);\n  padding: 8px 10px;\n  background: var(--dshpp-bg);\n  color: var(--dshpp-ink);\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n}\n.dshpp-field {\n  width: auto;\n  min-width: 140px;\n}\n.dshpp-cr-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-wrap: wrap;\n  margin: 8px 0 0;\n  font-size: 13px;\n}\n.dshpp-cr-row label {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--dshpp-ink);\n}\n.dshpp-cr-num {\n  width: 64px;\n  min-width: 64px;\n  height: 28px;\n  padding: 0 8px;\n}\n.dshpp-cr-text {\n  width: 120px;\n  min-width: 88px;\n  height: 28px;\n  padding: 0 8px;\n}\n.dshpp-ver {\n  width: 100%;\n  min-width: 0;\n  max-width: none;\n  height: 32px;\n  padding: 0 10px;\n  font-size: 12px;\n}\n.dshpp-rel {\n  margin: 0 0 14px;\n}\n.dshpp-now {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  flex-wrap: wrap;\n  margin: 0 0 4px;\n}\n.dshpp-now-label {\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n  color: var(--dshpp-mute);\n}\n.dshpp-now-ver {\n  font-family: var(--dshpp-display);\n  font-size: 20px;\n  font-weight: 500;\n  letter-spacing: 0.01em;\n}\n.dshpp-now-mark {\n  display: inline-flex;\n  align-items: center;\n  margin-left: 6px;\n  padding: 1px 7px;\n  border-radius: 99px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  font-style: normal;\n  font-weight: 500;\n  line-height: 1.5;\n  color: var(--dshpp-ok);\n  border: 1px solid color-mix(in srgb, var(--dshpp-ok) 38%, var(--dshpp-line));\n  background: color-mix(in srgb, var(--dshpp-ok) 14%, var(--dshpp-bg));\n}\n.dshpp-editions {\n  display: flex;\n  flex-direction: column;\n  margin: 10px 0 0;\n  border-top: 1px solid var(--dshpp-line);\n}\n.dshpp-edition {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  padding: 10px 0;\n  border-bottom: 1px solid var(--dshpp-line);\n}\n.dshpp-edition-name {\n  display: inline-flex;\n  align-items: center;\n  gap: 0;\n  font-family: var(--dshpp-display);\n  font-size: 15px;\n  font-weight: 500;\n  white-space: nowrap;\n}\n.dshpp-edition.is-on .dshpp-edition-name {\n  color: var(--dshpp-ink);\n}\n.dshpp-edition:not(.is-on) .dshpp-edition-name {\n  color: var(--dshpp-mute);\n}\n.dshpp-edition .dshpp-btn {\n  min-width: 118px;\n}\n.dshpp-rel .dshpp-notice {\n  display: block;\n  margin-top: 8px;\n  min-height: 16px;\n}\n@media (max-width: 560px) {\n  .dshpp-edition {\n    grid-template-columns: 1fr auto;\n    grid-template-areas: "name btn" "sel sel";\n  }\n  .dshpp-edition-name {\n    grid-area: name;\n  }\n  .dshpp-edition .dshpp-ver {\n    grid-area: sel;\n  }\n  .dshpp-edition .dshpp-btn {\n    grid-area: btn;\n  }\n}\n.dshpp-area {\n  min-height: 220px;\n  resize: vertical;\n}\n.dshpp-field:focus,\n.dshpp-area:focus {\n  outline: none;\n  border-color: var(--dshpp-accent);\n  box-shadow: 0 0 0 3px var(--dshpp-accent-soft);\n}\n.dshpp-field:disabled,\n.dshpp-area:disabled {\n  opacity: 0.5;\n}\n.dshpp-ask {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n  margin-top: 10px;\n  padding: 10px 12px;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  background: var(--dshpp-bg);\n  font-size: 13px;\n}\n.dshpp-modal-bg {\n  position: fixed;\n  inset: 0;\n  z-index: 80;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 20px;\n  background: color-mix(in srgb, var(--dshpp-ink) 28%, transparent);\n}\n.dshpp-modal {\n  width: min(420px, 100%);\n  background: var(--dshpp-paper);\n  color: var(--dshpp-ink);\n  border: 1px solid var(--dshpp-line);\n  border-radius: 12px;\n  padding: 20px 20px 16px;\n  box-shadow: 0 16px 40px color-mix(in srgb, var(--dshpp-ink) 18%, transparent);\n}\n.dshpp-modal h4 {\n  margin: 0 0 8px;\n  font-family: var(--dshpp-display);\n  font-size: 18px;\n  font-weight: 500;\n}\n.dshpp-modal p {\n  margin: 0 0 16px;\n  font-size: 13.5px;\n  line-height: 1.55;\n}\n.dshpp-modal-ops {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n}\n.dshpp-restart-mask {\n  position: fixed;\n  inset: 0;\n  z-index: 12000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 24px;\n  background: rgba(0, 0, 0, 0.62);\n  font-family:\n    "Yu Gothic UI", "Hiragino Sans GB", "Source Han Sans SC",\n    "Microsoft YaHei UI", system-ui, sans-serif;\n}\n.dshpp-restart-card {\n  width: min(420px, 100%);\n  box-sizing: border-box;\n  padding: 22px 22px 18px;\n  border-radius: 14px;\n  background: var(--dsw-alias-bg-layer-1, #fffcf7);\n  color: var(--dsw-alias-label-primary, #16140f);\n  border: 1px solid var(--dsw-alias-border-l1, #c9c3b6);\n  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);\n}\n.dshpp-restart-card h4 {\n  margin: 0 0 10px;\n  font-family: inherit;\n  font-size: 20px;\n  font-weight: 650;\n  line-height: 1.35;\n  color: inherit;\n}\n.dshpp-restart-card p {\n  margin: 0 0 18px;\n  font-size: 16px;\n  font-weight: 500;\n  line-height: 1.65;\n  color: inherit;\n}\n.dshpp-restart-card .dshpp-modal-ops {\n  display: flex;\n  justify-content: flex-end;\n  gap: 10px;\n}\n.dshpp-restart-card .dshpp-btn {\n  min-height: 38px;\n  padding: 0 16px;\n  font-size: 15px;\n  font-weight: 650;\n  color: var(--dsw-alias-label-primary, #16140f);\n  background: var(--dsw-alias-bg-layer-2, #fff);\n  border: 1px solid var(--dsw-alias-border-l1, #c9c3b6);\n}\n.dshpp-restart-card .dshpp-btn-primary,\n.dshpp-restart-card .dshpp-btn-primary:hover:not(:disabled) {\n  color: #fff;\n  background: #2f6b4f;\n  border-color: #2f6b4f;\n}\nbody[data-ds-dark-theme] .dshpp-restart-card,\n.dshpp-restart-mask[data-theme="dusk"] .dshpp-restart-card {\n  background: #1c1e24;\n  color: #f4f1ea;\n  border-color: #5a5e68;\n}\nbody[data-ds-dark-theme] .dshpp-restart-card .dshpp-btn,\n.dshpp-restart-mask[data-theme="dusk"] .dshpp-restart-card .dshpp-btn {\n  color: #f4f1ea;\n  background: #2a2d34;\n  border-color: #5a5e68;\n}\nbody[data-ds-dark-theme] .dshpp-restart-card .dshpp-btn-primary,\nbody[data-ds-dark-theme]\n  .dshpp-restart-card\n  .dshpp-btn-primary:hover:not(:disabled),\n.dshpp-restart-mask[data-theme="dusk"] .dshpp-restart-card .dshpp-btn-primary,\n.dshpp-restart-mask[data-theme="dusk"]\n  .dshpp-restart-card\n  .dshpp-btn-primary:hover:not(:disabled) {\n  color: #fff;\n  background: #3d8f68;\n  border-color: #3d8f68;\n}\n.dshpp-notice {\n  font-size: 12.5px;\n  line-height: 1.4;\n}\n.dshpp-notice.is-ok {\n  color: var(--dshpp-ok);\n}\n.dshpp-notice.is-bad {\n  color: var(--dshpp-bad);\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.dshpp-skel {\n  height: 12px;\n  border-radius: 6px;\n  background: linear-gradient(\n    90deg,\n    var(--dshpp-fill),\n    var(--dshpp-line),\n    var(--dshpp-fill)\n  );\n  background-size: 200% 100%;\n  animation: dshpp-pulse 1.2s ease-in-out infinite;\n}\n.dshpp-active {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-wrap: wrap;\n  padding: 10px 12px;\n  margin-bottom: 12px;\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-bg);\n  border-radius: 8px;\n}\n.dshpp-active b {\n  font-family: var(--dshpp-display);\n  font-weight: 500;\n}\n.dshpp-empty {\n  padding: 28px 12px;\n  font-size: 13px;\n  color: var(--dshpp-mute);\n  text-align: center;\n}\n.dshpp-split {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n.dshpp-rulelist {\n  display: flex;\n  flex-direction: column;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  background: var(--dshpp-bg);\n  overflow: hidden;\n}\n.dshpp-rulebody {\n  max-height: 240px;\n  overflow: auto;\n}\n.dshpp-ruleitem {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  width: 100%;\n  padding: 10px 12px;\n  border: 0;\n  border-bottom: 1px solid var(--dshpp-line);\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n.dshpp-ruleitem:hover {\n  background: var(--dshpp-fill);\n}\n.dshpp-ruleitem.is-edit {\n  background: var(--dshpp-accent-soft);\n}\n.dshpp-rule-main {\n  flex: 1;\n  min-width: 0;\n}\n.dshpp-rule-name {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-family: var(--dshpp-display);\n  font-size: 14px;\n  line-height: 1.35;\n}\n.dshpp-rule-meta {\n  display: block;\n  margin-top: 3px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n.dshpp-rule-ops {\n  display: flex;\n  flex-direction: row;\n  align-items: center;\n  gap: 6px;\n  flex-shrink: 0;\n}\n.dshpp-create {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 10px 12px;\n  border-top: 1px solid var(--dshpp-line);\n  background: var(--dshpp-paper);\n}\n.dshpp-create-row {\n  display: flex;\n  gap: 6px;\n  align-items: center;\n}\n.dshpp-create .dshpp-field {\n  flex: 1;\n  min-width: 0;\n  width: auto;\n}\n.dshpp-editor {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  min-width: 0;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  background: var(--dshpp-bg);\n  padding: 12px;\n  min-height: 320px;\n}\n.dshpp-editor .dshpp-area {\n  flex: 1;\n  min-height: 240px;\n}\n.dshpp-editor-empty {\n  flex: 1;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  color: var(--dshpp-mute);\n  font-size: 13px;\n  min-height: 160px;\n}\n.dshpp-block {\n  padding: 14px 0;\n  border-top: 1px solid var(--dshpp-line);\n}\n.dshpp-block-head {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  margin: 0 0 8px;\n}\n.dshpp-block-head h4 {\n  margin: 0;\n  font-family: var(--dshpp-display);\n  font-size: 14px;\n  font-weight: 500;\n  flex: 1;\n  color: var(--dshpp-ink);\n}\n.dshpp-block-hint {\n  margin: 8px 0 0;\n  font-size: 12px;\n  line-height: 1.55;\n  color: var(--dshpp-mute);\n}\n.dshpp-policy-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.dshpp-policy-row > label {\n  font-size: 12px;\n  color: var(--dshpp-mute);\n  flex: 0 0 auto;\n}\n.dshpp-cwd-path {\n  margin: 0 0 8px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  color: var(--dshpp-mute);\n  word-break: break-all;\n  line-height: 1.5;\n}\n.dshpp-cwd-list {\n  display: flex;\n  flex-direction: column;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  background: var(--dshpp-bg);\n  overflow: hidden;\n}\n.dshpp-cwd-item {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 10px 12px;\n  border-bottom: 1px solid var(--dshpp-line);\n  cursor: pointer;\n  margin: 0;\n}\n.dshpp-cwd-item:last-child {\n  border-bottom: 0;\n}\n.dshpp-cwd-item:hover {\n  background: var(--dshpp-fill);\n}\n.dshpp-cwd-item.is-on {\n  background: var(--dshpp-accent-soft);\n}\n.dshpp-cwd-item input {\n  margin: 3px 0 0;\n  flex: 0 0 auto;\n}\n.dshpp-cwd-main {\n  flex: 1;\n  min-width: 0;\n}\n.dshpp-cwd-name {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n  font-family: var(--dshpp-display);\n  font-size: 13.5px;\n  line-height: 1.35;\n  color: var(--dshpp-ink);\n}\n.dshpp-cwd-badge {\n  font-family: var(--dshpp-mono);\n  font-size: 10px;\n  letter-spacing: 0.04em;\n  text-transform: uppercase;\n  padding: 1px 7px;\n  border-radius: 99px;\n  border: 1px solid var(--dshpp-line);\n  color: var(--dshpp-mute);\n  line-height: 1.6;\n}\n.dshpp-cwd-size {\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n.dshpp-cwd-sub {\n  margin-top: 3px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  color: var(--dshpp-mute);\n  word-break: break-all;\n}\n.dshpp-cwd-prev {\n  margin-top: 4px;\n  font-size: 11px;\n  line-height: 1.5;\n  color: var(--dshpp-mute);\n  max-height: 34px;\n  overflow: hidden;\n}\n@keyframes dshpp-pulse {\n  0% {\n    background-position: 200% 0;\n  }\n  100% {\n    background-position: -200% 0;\n  }\n}\n@media (max-width: 640px) {\n  .dshpp-metrics {\n    grid-template-columns: 1fr;\n  }\n  .dshpp-ruleitem {\n    flex-wrap: wrap;\n  }\n  .dshpp-rule-ops {\n    width: 100%;\n    justify-content: flex-end;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .dshpp-btn,\n  .dshpp-bar > i {\n    transition: none;\n  }\n  .dshpp-skel {\n    animation: none;\n  }\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-modal {\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-bg-layer-1, #fffcf7) 92%,\n    transparent\n  );\n  color: var(--dsw-alias-label-primary, #1a1916);\n  border-color: color-mix(\n    in srgb,\n    var(--dsw-alias-border-l1, #c9c3b6) 80%,\n    transparent\n  );\n  backdrop-filter: blur(18px) saturate(1.3);\n  -webkit-backdrop-filter: blur(18px) saturate(1.3);\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-legal {\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-bg-layer-2, #f3f0e8) 90%,\n    transparent\n  );\n  color: var(--dsw-alias-label-primary, #1a1916);\n  border-color: color-mix(\n    in srgb,\n    var(--dsw-alias-border-l1, #c9c3b6) 80%,\n    transparent\n  );\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-warn {\n  background: color-mix(in srgb, #f5e6c8 88%, transparent);\n  color: #6b4a10;\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-ops button {\n  border-color: var(--dsw-alias-border-l1, #c9c3b6);\n  color: var(--dsw-alias-label-primary, #1a1916);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-bg-layer-1, #fff) 88%,\n    transparent\n  );\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-ops button.primary {\n  background: var(--dsw-alias-brand-primary, #3f6b52);\n  border-color: var(--dsw-alias-brand-primary, #3f6b52);\n  color: #fff;\n}\n.dshpp-env-dialog {\n  position: fixed;\n  inset: 0;\n  width: min(480px, calc(100% - 32px));\n  max-height: calc(100% - 32px);\n  margin: auto;\n  border: 0;\n  padding: 0;\n  border-radius: 12px;\n  background: transparent;\n}\n.dshpp-env-dialog::backdrop {\n  background: rgba(0, 0, 0, 0.55);\n}\n.dshpp-env-dialog .dshpp-auth-modal {\n  box-sizing: border-box;\n  width: 100%;\n  overflow: auto;\n}\n.dshpp-auth-mask {\n  position: fixed;\n  inset: 0;\n  z-index: 10100;\n  background: rgba(0, 0, 0, 0.62);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 20px;\n  pointer-events: auto;\n}\n.dshpp-auth-modal {\n  width: min(680px, 100%);\n  max-height: min(88vh, 820px);\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 16px;\n  border: 1px solid var(--dsw-alias-border-l1, #333);\n  border-radius: 12px;\n  background: var(--dsw-alias-bg-layer-1, #1a1a1a);\n  color: var(--dsw-alias-label-primary, #eee);\n}\n.dshpp-auth-modal h2 {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 600;\n}\n.dshpp-auth-warn {\n  padding: 8px 10px;\n  border-radius: 8px;\n  background: #3a2e18;\n  color: #f0d48a;\n  font-size: 13px;\n}\n.dshpp-auth-legal {\n  overflow: auto;\n  height: 300px;\n  margin: 0;\n  padding: 10px 12px;\n  border: 1px solid var(--dsw-alias-border-l1, #333);\n  border-radius: 8px;\n  background: #121212;\n  font-size: 13px;\n  line-height: 1.55;\n}\n.dshpp-auth-legal h3 {\n  margin: 14px 0 4px;\n  font-size: 13px;\n}\n.dshpp-auth-legal h3:first-child {\n  margin-top: 0;\n}\n.dshpp-auth-legal p {\n  margin: 0 0 8px;\n}\n.dshpp-auth-checks {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  font-size: 13px;\n}\n.dshpp-auth-checks label {\n  display: flex;\n  gap: 8px;\n  align-items: flex-start;\n}\n.dshpp-auth-checks label.locked {\n  opacity: 0.45;\n}\n.dshpp-auth-ops {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n}\n.dshpp-auth-ops button {\n  appearance: none;\n  border: 1px solid var(--dsw-alias-border-l1, #444);\n  background: transparent;\n  color: inherit;\n  border-radius: 8px;\n  padding: 6px 12px;\n  cursor: pointer;\n  font: inherit;\n}\n.dshpp-auth-ops button.primary {\n  background: #2a4033;\n  border-color: #8fbf9a;\n}\n.dshpp-auth-ops button:disabled {\n  opacity: 0.45;\n  cursor: default;\n}\n.dshpp-icon-btn {\n  appearance: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 32px;\n  padding: 0 10px;\n  border: 1px solid\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 45%, transparent);\n  border-radius: 8px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary, currentColor);\n  cursor: pointer;\n  font: 13px/1 inherit;\n  white-space: nowrap;\n  flex: 0 0 auto;\n}\n.dshpp-icon-btn:hover {\n  border-color: var(--dsw-alias-brand-primary, #6dbf8c);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6dbf8c) 12%,\n    transparent\n  );\n  color: var(--dsw-alias-label-primary, currentColor);\n}\n.dshpp-icon-btn.on {\n  border-color: var(--dsw-alias-brand-primary, #6dbf8c);\n  color: var(--dsw-alias-brand-primary, #6dbf8c);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6dbf8c) 16%,\n    transparent\n  );\n  box-shadow: 0 0 0 1px\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 28%, transparent);\n}\n.dshpp-hbtn {\n  appearance: none;\n  display: inline-flex;\n  flex: 0 0 auto;\n  align-items: center;\n  gap: 6px;\n  border: 1px solid\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 55%, transparent);\n  background: transparent;\n  color: var(--dsw-alias-label-secondary, currentColor);\n  cursor: pointer;\n  font: 12px/1 inherit;\n  padding: 5px 10px;\n  border-radius: 8px;\n  white-space: nowrap;\n}\n.dshpp-hbtn:hover {\n  border-color: var(--dsw-alias-brand-primary, #6dbf8c);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6dbf8c) 12%,\n    transparent\n  );\n  color: var(--dsw-alias-label-primary, currentColor);\n}\n.dshpp-hbtn.on {\n  border-color: var(--dsw-alias-brand-primary, #6dbf8c);\n  color: var(--dsw-alias-brand-primary, #6dbf8c);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6dbf8c) 18%,\n    transparent\n  );\n  box-shadow: 0 0 0 1px\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 32%, transparent);\n}\n.dshpp-live-dot {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  flex: none;\n  background: var(--dsw-alias-brand-primary, #6dbf8c);\n  box-shadow: 0 0 0 3px\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 28%, transparent);\n}\n/* \u73BB\u7483\u8DDF\u968F\u5BBF\u4E3B\u989C\u8272\u3002\u5B57\u91CD\u548C\u5E95\u7684\u4E0D\u900F\u660E\u5EA6\u5206\u5F00\uFF1A\u58F3\u900F\uFF0C\u5B57\u5750\u5728\u66F4\u5B9E\u7684\u4E00\u5C42\u4E0A\u3002 */\n\n/* Keep the historical IDs addressable by sessions. Collapse a healthy alias\n   in Settings only while a usable canonical child is in the same roster. */\nul:has(\n    > li[data-agent-preset-id^="unrestricted-child-"]\n      > button[aria-disabled="false"]\n      [title$=" \xB7 \u5B50\u4EFB\u52A1"]\n  )\n  > li[data-agent-preset-id^="unrestricted-child-"]:has(\n    > button[aria-disabled="false"][aria-pressed="false"]\n      [title*=" \xB7 \u5B50\u4EFB\u52A1\uFF08\u5386\u53F2\u517C\u5BB9 \xB7 "][title$="\uFF09"]\n  ) {\n  display: none;\n}\n\nbutton[data-purge-collapsed-alias] {\n  display: none !important;\n}\n';
+var base_default = '.dshpp-root {\n  --dshpp-display:\n    "Songti SC", "Noto Serif SC", "Iowan Old Style", Palatino,\n    "Palatino Linotype", Georgia, serif;\n  --dshpp-sans:\n    "Yu Gothic UI", "Hiragino Sans GB", "Source Han Sans SC", system-ui,\n    sans-serif;\n  --dshpp-mono: "Cascadia Mono", "Sarasa Mono SC", ui-monospace, monospace;\n  --dshpp-ease: cubic-bezier(0.16, 1, 0.3, 1);\n  max-width: 920px;\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n  padding: 16px;\n  border-radius: 12px;\n  background: var(--dshpp-bg);\n  color: var(--dshpp-ink);\n  font-family: var(--dshpp-sans);\n}\n.dshpp-root {\n  --dshpp-bg: transparent;\n  --dshpp-paper: color-mix(\n    in srgb,\n    var(--dsw-alias-bg-layer-1, #f6f4ef) 74%,\n    transparent\n  );\n  --dshpp-ink: var(--dsw-alias-label-primary, #1a1916);\n  --dshpp-mute: color-mix(\n    in srgb,\n    var(--dsw-alias-label-primary, #1a1916) 74%,\n    var(--dsw-alias-label-secondary, #5c564c)\n  );\n  --dshpp-line: color-mix(\n    in srgb,\n    var(--dsw-alias-border-l1, #c8c2b6) 78%,\n    transparent\n  );\n  --dshpp-fill: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6d8f78) 14%,\n    transparent\n  );\n  --dshpp-accent: var(--dsw-alias-brand-primary, #3f6b52);\n  --dshpp-accent-soft: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6d8f78) 18%,\n    transparent\n  );\n  --dshpp-ok: #1f7a45;\n  --dshpp-warn: #8a5a12;\n  --dshpp-bad: #9a3434;\n}\n.dshpp-root[data-theme="white"] {\n  color-scheme: light;\n}\n.dshpp-root[data-theme="dusk"] {\n  color-scheme: dark;\n  --dshpp-ok: #8fd0a8;\n  --dshpp-warn: #e4c48a;\n  --dshpp-bad: #f0b4b4;\n}\n.dshpp-toolbar {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 8px;\n}\n.dshpp-switch {\n  display: inline-flex;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 999px;\n  overflow: hidden;\n  background: var(--dshpp-paper);\n}\n.dshpp-switch button {\n  appearance: none;\n  border: 0;\n  background: transparent;\n  color: var(--dshpp-mute);\n  font: 12px/1 var(--dshpp-sans);\n  padding: 6px 14px;\n  cursor: pointer;\n}\n.dshpp-switch button.is-on {\n  background: var(--dshpp-accent-soft);\n  color: var(--dshpp-ink);\n}\n.dshpp-switch button:focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: -2px;\n}\n.dshpp-panel {\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-paper);\n  border-radius: 10px;\n  padding: 18px 18px 16px;\n}\n.dshpp-kicker {\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  letter-spacing: 0.14em;\n  text-transform: uppercase;\n  color: var(--dshpp-mute);\n  margin: 0 0 4px;\n}\n.dshpp-title {\n  font-family: var(--dshpp-display);\n  font-size: 20px;\n  font-weight: 500;\n  letter-spacing: 0.02em;\n  line-height: 1.3;\n  margin: 0;\n  color: var(--dshpp-ink);\n}\n.dshpp-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  margin-bottom: 14px;\n  flex-wrap: wrap;\n}\n.dshpp-sub {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  margin: 20px 0 10px;\n}\n.dshpp-sub h4 {\n  margin: 0;\n  font-family: var(--dshpp-display);\n  font-size: 15px;\n  font-weight: 500;\n}\n.dshpp-metrics {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 8px;\n  margin-bottom: 14px;\n}\n.dshpp-metric {\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-bg);\n  padding: 12px;\n  min-height: 68px;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  border-radius: 8px;\n}\n.dshpp-metric b {\n  font-family: var(--dshpp-display);\n  font-size: 18px;\n  font-weight: 500;\n  line-height: 1.2;\n}\n.dshpp-metric span {\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n.dshpp-bar {\n  height: 3px;\n  border-radius: 99px;\n  background: var(--dshpp-line);\n  overflow: hidden;\n  margin: 8px 0 14px;\n}\n.dshpp-bar > i {\n  display: block;\n  height: 100%;\n  background: var(--dshpp-accent);\n  width: 0;\n  transition: width 0.4s var(--dshpp-ease);\n}\n.dshpp-group {\n  border: 1px solid var(--dshpp-line);\n  margin: 0 0 8px;\n  background: var(--dshpp-bg);\n  border-radius: 8px;\n  overflow: hidden;\n}\n.dshpp-group-h {\n  width: 100%;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 9px 12px;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n  font: inherit;\n  text-align: left;\n}\n.dshpp-group-h:hover {\n  background: var(--dshpp-fill);\n}\n.dshpp-group-h:focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: -2px;\n}\n.dshpp-group-h strong {\n  font-family: var(--dshpp-display);\n  font-size: 14px;\n  font-weight: 500;\n}\n.dshpp-group-h em {\n  font-style: normal;\n  font-size: 12px;\n  color: var(--dshpp-mute);\n  flex: 1;\n}\n.dshpp-count {\n  font-family: var(--dshpp-mono);\n  font-size: 12px;\n  color: var(--dshpp-mute);\n}\n.dshpp-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 12.5px;\n}\n.dshpp-table th {\n  text-align: left;\n  font-weight: 500;\n  font-size: 11px;\n  letter-spacing: 0.06em;\n  color: var(--dshpp-mute);\n  padding: 7px 12px;\n  border-bottom: 1px solid var(--dshpp-line);\n}\n.dshpp-table td {\n  padding: 8px 12px;\n  border-bottom: 1px solid var(--dshpp-line);\n  vertical-align: middle;\n}\n.dshpp-table tr:last-child td {\n  border-bottom: 0;\n}\n.dshpp-table tr.is-on td {\n  background: var(--dshpp-accent-soft);\n}\n.dshpp-id {\n  font-family: var(--dshpp-mono);\n  opacity: 0.75;\n  width: 42px;\n}\n.dshpp-actions {\n  text-align: right;\n  white-space: nowrap;\n}\n.dshpp-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.dshpp-row + .dshpp-row {\n  margin-top: 10px;\n}\n.dshpp-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  padding: 2px 8px;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 99px;\n  line-height: 1.6;\n  background: var(--dshpp-bg);\n}\n.dshpp-pill::before {\n  content: "";\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: currentColor;\n}\n.dshpp-pill.is-ok {\n  color: var(--dshpp-ok);\n  border-color: color-mix(in srgb, var(--dshpp-ok) 30%, var(--dshpp-line));\n}\n.dshpp-pill.is-wait {\n  color: var(--dshpp-warn);\n  border-color: color-mix(in srgb, var(--dshpp-warn) 30%, var(--dshpp-line));\n}\n.dshpp-pill.is-miss {\n  color: var(--dshpp-mute);\n}\n.dshpp-pill.is-bad {\n  color: var(--dshpp-bad);\n}\n.dshpp-btn {\n  appearance: none;\n  font-family: var(--dshpp-sans);\n  font-size: 13px;\n  font-weight: 500;\n  min-height: 34px;\n  padding: 0 14px;\n  border-radius: 8px;\n  border: 1px solid transparent;\n  cursor: pointer;\n  transition:\n    background 0.15s var(--dshpp-ease),\n    opacity 0.15s var(--dshpp-ease);\n}\n.dshpp-btn:disabled {\n  opacity: 0.45;\n  cursor: not-allowed;\n}\n.dshpp-btn:focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: 2px;\n}\n.dshpp-btn-primary {\n  background: var(--dshpp-accent-soft);\n  color: var(--dshpp-ink);\n  border-color: color-mix(in srgb, var(--dshpp-accent) 35%, var(--dshpp-line));\n}\n.dshpp-btn-primary:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dshpp-accent) 22%, var(--dshpp-bg));\n}\n.dshpp-btn-ghost {\n  background: transparent;\n  color: var(--dshpp-ink);\n  border-color: var(--dshpp-line);\n}\n.dshpp-btn-danger {\n  background: transparent;\n  color: var(--dshpp-bad);\n  border-color: color-mix(in srgb, var(--dshpp-bad) 40%, var(--dshpp-line));\n}\n.dshpp-btn-solid-danger {\n  background: color-mix(in srgb, var(--dshpp-bad) 16%, var(--dshpp-bg));\n  color: var(--dshpp-bad);\n  border-color: color-mix(in srgb, var(--dshpp-bad) 30%, var(--dshpp-line));\n}\n.dshpp-btn-tiny {\n  min-height: 28px;\n  padding: 0 10px;\n  font-size: 12px;\n}\n.dshpp-field,\n.dshpp-area {\n  width: 100%;\n  box-sizing: border-box;\n  font: 13px/1.55 var(--dshpp-mono);\n  padding: 8px 10px;\n  background: var(--dshpp-bg);\n  color: var(--dshpp-ink);\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n}\n.dshpp-field {\n  width: auto;\n  min-width: 140px;\n}\n.dshpp-cr-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-wrap: wrap;\n  margin: 8px 0 0;\n  font-size: 13px;\n}\n.dshpp-cr-row label {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--dshpp-ink);\n}\n.dshpp-cr-num {\n  width: 64px;\n  min-width: 64px;\n  height: 28px;\n  padding: 0 8px;\n}\n.dshpp-cr-text {\n  width: 120px;\n  min-width: 88px;\n  height: 28px;\n  padding: 0 8px;\n}\n.dshpp-ver {\n  width: 100%;\n  min-width: 0;\n  max-width: none;\n  height: 32px;\n  padding: 0 10px;\n  font-size: 12px;\n}\n.dshpp-rel {\n  margin: 0 0 14px;\n}\n.dshpp-now {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  flex-wrap: wrap;\n  margin: 0 0 4px;\n}\n.dshpp-now-label {\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n  color: var(--dshpp-mute);\n}\n.dshpp-now-ver {\n  font-family: var(--dshpp-display);\n  font-size: 20px;\n  font-weight: 500;\n  letter-spacing: 0.01em;\n}\n.dshpp-now-mark {\n  display: inline-flex;\n  align-items: center;\n  margin-left: 6px;\n  padding: 1px 7px;\n  border-radius: 99px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  font-style: normal;\n  font-weight: 500;\n  line-height: 1.5;\n  color: var(--dshpp-ok);\n  border: 1px solid color-mix(in srgb, var(--dshpp-ok) 38%, var(--dshpp-line));\n  background: color-mix(in srgb, var(--dshpp-ok) 14%, var(--dshpp-bg));\n}\n.dshpp-editions {\n  display: flex;\n  flex-direction: column;\n  margin: 10px 0 0;\n  border-top: 1px solid var(--dshpp-line);\n}\n.dshpp-edition {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  padding: 10px 0;\n  border-bottom: 1px solid var(--dshpp-line);\n}\n.dshpp-edition-name {\n  display: inline-flex;\n  align-items: center;\n  gap: 0;\n  font-family: var(--dshpp-display);\n  font-size: 15px;\n  font-weight: 500;\n  white-space: nowrap;\n}\n.dshpp-edition.is-on .dshpp-edition-name {\n  color: var(--dshpp-ink);\n}\n.dshpp-edition:not(.is-on) .dshpp-edition-name {\n  color: var(--dshpp-mute);\n}\n.dshpp-edition .dshpp-btn {\n  min-width: 118px;\n}\n.dshpp-rel .dshpp-notice {\n  display: block;\n  margin-top: 8px;\n  min-height: 16px;\n}\n@media (max-width: 560px) {\n  .dshpp-edition {\n    grid-template-columns: 1fr auto;\n    grid-template-areas: "name btn" "sel sel";\n  }\n  .dshpp-edition-name {\n    grid-area: name;\n  }\n  .dshpp-edition .dshpp-ver {\n    grid-area: sel;\n  }\n  .dshpp-edition .dshpp-btn {\n    grid-area: btn;\n  }\n}\n.dshpp-area {\n  min-height: 220px;\n  resize: vertical;\n}\n.dshpp-field:focus,\n.dshpp-area:focus {\n  outline: none;\n  border-color: var(--dshpp-accent);\n  box-shadow: 0 0 0 3px var(--dshpp-accent-soft);\n}\n.dshpp-field:disabled,\n.dshpp-area:disabled {\n  opacity: 0.5;\n}\n.dshpp-ask {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n  margin-top: 10px;\n  padding: 10px 12px;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  background: var(--dshpp-bg);\n  font-size: 13px;\n}\n.dshpp-modal-bg {\n  position: fixed;\n  inset: 0;\n  z-index: 80;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 20px;\n  background: color-mix(in srgb, var(--dshpp-ink) 28%, transparent);\n}\n.dshpp-modal {\n  width: min(420px, 100%);\n  background: var(--dshpp-paper);\n  color: var(--dshpp-ink);\n  border: 1px solid var(--dshpp-line);\n  border-radius: 12px;\n  padding: 20px 20px 16px;\n  box-shadow: 0 16px 40px color-mix(in srgb, var(--dshpp-ink) 18%, transparent);\n}\n.dshpp-modal h4 {\n  margin: 0 0 8px;\n  font-family: var(--dshpp-display);\n  font-size: 18px;\n  font-weight: 500;\n}\n.dshpp-modal p {\n  margin: 0 0 16px;\n  font-size: 13.5px;\n  line-height: 1.55;\n}\n.dshpp-modal-ops {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n}\n.dshpp-restart-mask {\n  position: fixed;\n  inset: 0;\n  z-index: 12000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 24px;\n  background: rgba(0, 0, 0, 0.62);\n  font-family:\n    "Yu Gothic UI", "Hiragino Sans GB", "Source Han Sans SC",\n    "Microsoft YaHei UI", system-ui, sans-serif;\n}\n.dshpp-restart-card {\n  width: min(420px, 100%);\n  box-sizing: border-box;\n  padding: 22px 22px 18px;\n  border-radius: 14px;\n  background: var(--dsw-alias-bg-layer-1, #fffcf7);\n  color: var(--dsw-alias-label-primary, #16140f);\n  border: 1px solid var(--dsw-alias-border-l1, #c9c3b6);\n  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);\n}\n.dshpp-restart-card h4 {\n  margin: 0 0 10px;\n  font-family: inherit;\n  font-size: 20px;\n  font-weight: 650;\n  line-height: 1.35;\n  color: inherit;\n}\n.dshpp-restart-card p {\n  margin: 0 0 18px;\n  font-size: 16px;\n  font-weight: 500;\n  line-height: 1.65;\n  color: inherit;\n}\n.dshpp-restart-card .dshpp-modal-ops {\n  display: flex;\n  justify-content: flex-end;\n  gap: 10px;\n}\n.dshpp-restart-card .dshpp-btn {\n  min-height: 38px;\n  padding: 0 16px;\n  font-size: 15px;\n  font-weight: 650;\n  color: var(--dsw-alias-label-primary, #16140f);\n  background: var(--dsw-alias-bg-layer-2, #fff);\n  border: 1px solid var(--dsw-alias-border-l1, #c9c3b6);\n}\n.dshpp-restart-card .dshpp-btn-primary,\n.dshpp-restart-card .dshpp-btn-primary:hover:not(:disabled) {\n  color: #fff;\n  background: #2f6b4f;\n  border-color: #2f6b4f;\n}\nbody[data-ds-dark-theme] .dshpp-restart-card,\n.dshpp-restart-mask[data-theme="dusk"] .dshpp-restart-card {\n  background: #1c1e24;\n  color: #f4f1ea;\n  border-color: #5a5e68;\n}\nbody[data-ds-dark-theme] .dshpp-restart-card .dshpp-btn,\n.dshpp-restart-mask[data-theme="dusk"] .dshpp-restart-card .dshpp-btn {\n  color: #f4f1ea;\n  background: #2a2d34;\n  border-color: #5a5e68;\n}\nbody[data-ds-dark-theme] .dshpp-restart-card .dshpp-btn-primary,\nbody[data-ds-dark-theme]\n  .dshpp-restart-card\n  .dshpp-btn-primary:hover:not(:disabled),\n.dshpp-restart-mask[data-theme="dusk"] .dshpp-restart-card .dshpp-btn-primary,\n.dshpp-restart-mask[data-theme="dusk"]\n  .dshpp-restart-card\n  .dshpp-btn-primary:hover:not(:disabled) {\n  color: #fff;\n  background: #3d8f68;\n  border-color: #3d8f68;\n}\n.dshpp-notice {\n  font-size: 12.5px;\n  line-height: 1.4;\n}\n.dshpp-notice.is-ok {\n  color: var(--dshpp-ok);\n}\n.dshpp-notice.is-bad {\n  color: var(--dshpp-bad);\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.dshpp-skel {\n  height: 12px;\n  border-radius: 6px;\n  background: linear-gradient(\n    90deg,\n    var(--dshpp-fill),\n    var(--dshpp-line),\n    var(--dshpp-fill)\n  );\n  background-size: 200% 100%;\n  animation: dshpp-pulse 1.2s ease-in-out infinite;\n}\n.dshpp-active {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-wrap: wrap;\n  padding: 10px 12px;\n  margin-bottom: 12px;\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-bg);\n  border-radius: 8px;\n}\n.dshpp-active b {\n  font-family: var(--dshpp-display);\n  font-weight: 500;\n}\n.dshpp-empty {\n  padding: 28px 12px;\n  font-size: 13px;\n  color: var(--dshpp-mute);\n  text-align: center;\n}\n.dshpp-split {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n.dshpp-rulelist {\n  display: flex;\n  flex-direction: column;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  background: var(--dshpp-bg);\n  overflow: hidden;\n}\n.dshpp-rulebody {\n  max-height: 240px;\n  overflow: auto;\n}\n.dshpp-ruleitem {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  width: 100%;\n  padding: 10px 12px;\n  border: 0;\n  border-bottom: 1px solid var(--dshpp-line);\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n.dshpp-ruleitem:hover {\n  background: var(--dshpp-fill);\n}\n.dshpp-ruleitem.is-edit {\n  background: var(--dshpp-accent-soft);\n}\n.dshpp-rule-main {\n  flex: 1;\n  min-width: 0;\n}\n.dshpp-rule-name {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-family: var(--dshpp-display);\n  font-size: 14px;\n  line-height: 1.35;\n}\n.dshpp-rule-meta {\n  display: block;\n  margin-top: 3px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n.dshpp-rule-ops {\n  display: flex;\n  flex-direction: row;\n  align-items: center;\n  gap: 6px;\n  flex-shrink: 0;\n}\n.dshpp-create {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 10px 12px;\n  border-top: 1px solid var(--dshpp-line);\n  background: var(--dshpp-paper);\n}\n.dshpp-create-row {\n  display: flex;\n  gap: 6px;\n  align-items: center;\n}\n.dshpp-create .dshpp-field {\n  flex: 1;\n  min-width: 0;\n  width: auto;\n}\n.dshpp-editor {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  min-width: 0;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  background: var(--dshpp-bg);\n  padding: 12px;\n  min-height: 320px;\n}\n.dshpp-editor .dshpp-area {\n  flex: 1;\n  min-height: 240px;\n}\n.dshpp-editor-empty {\n  flex: 1;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  color: var(--dshpp-mute);\n  font-size: 13px;\n  min-height: 160px;\n}\n.dshpp-block {\n  padding: 14px 0;\n  border-top: 1px solid var(--dshpp-line);\n}\n.dshpp-block-head {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  margin: 0 0 8px;\n}\n.dshpp-block-head h4 {\n  margin: 0;\n  font-family: var(--dshpp-display);\n  font-size: 14px;\n  font-weight: 500;\n  flex: 1;\n  color: var(--dshpp-ink);\n}\n.dshpp-block-hint {\n  margin: 8px 0 0;\n  font-size: 12px;\n  line-height: 1.55;\n  color: var(--dshpp-mute);\n}\n.dshpp-policy-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.dshpp-policy-row > label {\n  font-size: 12px;\n  color: var(--dshpp-mute);\n  flex: 0 0 auto;\n}\n.dshpp-cwd-path {\n  margin: 0 0 8px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  color: var(--dshpp-mute);\n  word-break: break-all;\n  line-height: 1.5;\n}\n.dshpp-cwd-list {\n  display: flex;\n  flex-direction: column;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  background: var(--dshpp-bg);\n  overflow: hidden;\n}\n.dshpp-cwd-item {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 10px 12px;\n  border-bottom: 1px solid var(--dshpp-line);\n  cursor: pointer;\n  margin: 0;\n}\n.dshpp-cwd-item:last-child {\n  border-bottom: 0;\n}\n.dshpp-cwd-item:hover {\n  background: var(--dshpp-fill);\n}\n.dshpp-cwd-item.is-on {\n  background: var(--dshpp-accent-soft);\n}\n.dshpp-cwd-item input {\n  margin: 3px 0 0;\n  flex: 0 0 auto;\n}\n.dshpp-cwd-main {\n  flex: 1;\n  min-width: 0;\n}\n.dshpp-cwd-name {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n  font-family: var(--dshpp-display);\n  font-size: 13.5px;\n  line-height: 1.35;\n  color: var(--dshpp-ink);\n}\n.dshpp-cwd-badge {\n  font-family: var(--dshpp-mono);\n  font-size: 10px;\n  letter-spacing: 0.04em;\n  text-transform: uppercase;\n  padding: 1px 7px;\n  border-radius: 99px;\n  border: 1px solid var(--dshpp-line);\n  color: var(--dshpp-mute);\n  line-height: 1.6;\n}\n.dshpp-cwd-size {\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n.dshpp-cwd-sub {\n  margin-top: 3px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  color: var(--dshpp-mute);\n  word-break: break-all;\n}\n.dshpp-cwd-prev {\n  margin-top: 4px;\n  font-size: 11px;\n  line-height: 1.5;\n  color: var(--dshpp-mute);\n  max-height: 34px;\n  overflow: hidden;\n}\n@keyframes dshpp-pulse {\n  0% {\n    background-position: 200% 0;\n  }\n  100% {\n    background-position: -200% 0;\n  }\n}\n@media (max-width: 640px) {\n  .dshpp-metrics {\n    grid-template-columns: 1fr;\n  }\n  .dshpp-ruleitem {\n    flex-wrap: wrap;\n  }\n  .dshpp-rule-ops {\n    width: 100%;\n    justify-content: flex-end;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .dshpp-btn,\n  .dshpp-bar > i {\n    transition: none;\n  }\n  .dshpp-skel {\n    animation: none;\n  }\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-modal {\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-bg-layer-1, #fffcf7) 92%,\n    transparent\n  );\n  color: var(--dsw-alias-label-primary, #1a1916);\n  border-color: color-mix(\n    in srgb,\n    var(--dsw-alias-border-l1, #c9c3b6) 80%,\n    transparent\n  );\n  backdrop-filter: blur(18px) saturate(1.3);\n  -webkit-backdrop-filter: blur(18px) saturate(1.3);\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-legal {\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-bg-layer-2, #f3f0e8) 90%,\n    transparent\n  );\n  color: var(--dsw-alias-label-primary, #1a1916);\n  border-color: color-mix(\n    in srgb,\n    var(--dsw-alias-border-l1, #c9c3b6) 80%,\n    transparent\n  );\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-warn {\n  background: color-mix(in srgb, #f5e6c8 88%, transparent);\n  color: #6b4a10;\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-ops button {\n  border-color: var(--dsw-alias-border-l1, #c9c3b6);\n  color: var(--dsw-alias-label-primary, #1a1916);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-bg-layer-1, #fff) 88%,\n    transparent\n  );\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-ops button.primary {\n  background: var(--dsw-alias-brand-primary, #3f6b52);\n  border-color: var(--dsw-alias-brand-primary, #3f6b52);\n  color: #fff;\n}\n.dshpp-env-dialog {\n  position: fixed;\n  inset: 0;\n  width: min(480px, calc(100% - 32px));\n  max-height: calc(100% - 32px);\n  margin: auto;\n  border: 0;\n  padding: 0;\n  border-radius: 12px;\n  background: transparent;\n}\n.dshpp-env-dialog::backdrop {\n  background: rgba(0, 0, 0, 0.55);\n}\n.dshpp-env-dialog .dshpp-auth-modal {\n  box-sizing: border-box;\n  width: 100%;\n  overflow: auto;\n}\n.dshpp-auth-mask {\n  position: fixed;\n  inset: 0;\n  z-index: 10100;\n  background: rgba(0, 0, 0, 0.62);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 20px;\n  pointer-events: auto;\n}\n.dshpp-auth-modal {\n  width: min(680px, 100%);\n  max-height: min(88vh, 820px);\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 16px;\n  border: 1px solid var(--dsw-alias-border-l1, #333);\n  border-radius: 12px;\n  background: var(--dsw-alias-bg-layer-1, #1a1a1a);\n  color: var(--dsw-alias-label-primary, #eee);\n}\n.dshpp-auth-modal h2 {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 600;\n}\n.dshpp-auth-warn {\n  padding: 8px 10px;\n  border-radius: 8px;\n  background: #3a2e18;\n  color: #f0d48a;\n  font-size: 13px;\n}\n.dshpp-auth-legal {\n  overflow: auto;\n  height: 300px;\n  margin: 0;\n  padding: 10px 12px;\n  border: 1px solid var(--dsw-alias-border-l1, #333);\n  border-radius: 8px;\n  background: #121212;\n  font-size: 13px;\n  line-height: 1.55;\n}\n.dshpp-auth-legal h3 {\n  margin: 14px 0 4px;\n  font-size: 13px;\n}\n.dshpp-auth-legal h3:first-child {\n  margin-top: 0;\n}\n.dshpp-auth-legal p {\n  margin: 0 0 8px;\n}\n.dshpp-auth-checks {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  font-size: 13px;\n}\n.dshpp-auth-checks label {\n  display: flex;\n  gap: 8px;\n  align-items: flex-start;\n}\n.dshpp-auth-checks label.locked {\n  opacity: 0.45;\n}\n.dshpp-auth-ops {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n}\n.dshpp-auth-ops button {\n  appearance: none;\n  border: 1px solid var(--dsw-alias-border-l1, #444);\n  background: transparent;\n  color: inherit;\n  border-radius: 8px;\n  padding: 6px 12px;\n  cursor: pointer;\n  font: inherit;\n}\n.dshpp-auth-ops button.primary {\n  background: #2a4033;\n  border-color: #8fbf9a;\n}\n.dshpp-auth-ops button:disabled {\n  opacity: 0.45;\n  cursor: default;\n}\n.dshpp-icon-btn {\n  appearance: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 32px;\n  padding: 0 10px;\n  border: 1px solid\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 45%, transparent);\n  border-radius: 8px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary, currentColor);\n  cursor: pointer;\n  font: 13px/1 inherit;\n  white-space: nowrap;\n  flex: 0 0 auto;\n}\n.dshpp-icon-btn:hover {\n  border-color: var(--dsw-alias-brand-primary, #6dbf8c);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6dbf8c) 12%,\n    transparent\n  );\n  color: var(--dsw-alias-label-primary, currentColor);\n}\n.dshpp-icon-btn.on {\n  border-color: var(--dsw-alias-brand-primary, #6dbf8c);\n  color: var(--dsw-alias-brand-primary, #6dbf8c);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6dbf8c) 16%,\n    transparent\n  );\n  box-shadow: 0 0 0 1px\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 28%, transparent);\n}\n.dshpp-hbtn {\n  appearance: none;\n  display: inline-flex;\n  flex: 0 0 auto;\n  align-items: center;\n  gap: 6px;\n  border: 1px solid\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 55%, transparent);\n  background: transparent;\n  color: var(--dsw-alias-label-secondary, currentColor);\n  cursor: pointer;\n  font: 12px/1 inherit;\n  padding: 5px 10px;\n  border-radius: 8px;\n  white-space: nowrap;\n}\n.dshpp-hbtn:hover {\n  border-color: var(--dsw-alias-brand-primary, #6dbf8c);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6dbf8c) 12%,\n    transparent\n  );\n  color: var(--dsw-alias-label-primary, currentColor);\n}\n.dshpp-hbtn.on {\n  border-color: var(--dsw-alias-brand-primary, #6dbf8c);\n  color: var(--dsw-alias-brand-primary, #6dbf8c);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6dbf8c) 18%,\n    transparent\n  );\n  box-shadow: 0 0 0 1px\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 32%, transparent);\n}\n.dshpp-live-dot {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  flex: none;\n  background: var(--dsw-alias-brand-primary, #6dbf8c);\n  box-shadow: 0 0 0 3px\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 28%, transparent);\n}\n/* \u73BB\u7483\u8DDF\u968F\u5BBF\u4E3B\u989C\u8272\u3002\u5B57\u91CD\u548C\u5E95\u7684\u4E0D\u900F\u660E\u5EA6\u5206\u5F00\uFF1A\u58F3\u900F\uFF0C\u5B57\u5750\u5728\u66F4\u5B9E\u7684\u4E00\u5C42\u4E0A\u3002 */\n\n/* Keep the historical IDs addressable by sessions. Collapse a healthy alias\n   in Settings only while a usable canonical child is in the same roster. */\nul:has(\n    > li[data-agent-preset-id^="unrestricted-child-"]\n      > button[aria-disabled="false"]\n      :is([title$=" \xB7 \u5B50\u4EFB\u52A1"], [title$=" \xB7 T\xE1c v\u1EE5 con"])\n  )\n  > li[data-agent-preset-id^="unrestricted-child-"]:has(\n    > button[aria-disabled="false"][aria-pressed="false"]\n      :is(\n        [title*=" \xB7 \u5B50\u4EFB\u52A1\uFF08\u5386\u53F2\u517C\u5BB9 \xB7 "][title$="\uFF09"],\n        [title*=" \xB7 T\xE1c v\u1EE5 con (t\u01B0\u01A1ng th\xEDch c\u0169 \xB7 "][title$=")"]\n      )\n  ) {\n  display: none;\n}\n\nbutton[data-purge-collapsed-alias] {\n  display: none !important;\n}\n';
 
 // src/styles/compaction-guard.css
 var compaction_guard_default = "/* Compaction guard notice (global shell overlay) and status-page section. */\n.dshpp-cg-notice {\n  position: fixed;\n  top: 12px;\n  left: 50%;\n  transform: translateX(-50%);\n  z-index: 2147482900;\n  width: min(680px, calc(100vw - 24px));\n  box-sizing: border-box;\n  color: var(--dsw-alias-label-primary, #171717);\n  font-family: inherit;\n  font-size: 13px;\n  line-height: 1.55;\n  text-align: left;\n}\n.dshpp-cg-notice .dshpp-cg-card {\n  max-height: 82vh;\n  overflow: auto;\n  padding: 14px 16px;\n  border: 1px solid\n    color-mix(in srgb, var(--dshpp-warn, #8a5a12) 45%, var(--dshpp-line, #ddd));\n  border-radius: 12px;\n  background: var(--dsw-alias-bg-layer-1, #fff);\n  box-shadow: 0 12px 40px rgb(0 0 0 / 22%);\n}\n.dshpp-cg-section {\n  margin-top: 12px;\n}\n.dshpp-cg-section > details {\n  margin-top: 10px;\n}\n.dshpp-cg-diagnostics,\n.dshpp-cg-row {\n  padding: 10px 0;\n}\n.dshpp-cg-row {\n  border-top: 1px solid var(--dshpp-line);\n  margin-top: 8px;\n}\n.dshpp-cg-error {\n  color: var(--dshpp-warn);\n}\n.dshpp-cg-note {\n  color: var(--dshpp-mute);\n  margin: 6px 0;\n  font-size: 13px;\n  overflow-wrap: anywhere;\n}\n";
@@ -9590,7 +9592,7 @@ function translate(key, params) {
   if (errorNotice) params = { ...params, error: diagnosticText(params.error) };
   const hit = bound?.(key, params);
   if (!errorNotice && !Object.hasOwn(panelZh, key)) return hit ?? key;
-  const text = hit && hit !== key ? hit : zh[key];
+  const text = hit && hit !== key ? hit : vi[key] ?? zh[key];
   if (!params || !text.includes("{") || hit && hit !== key && hit !== bound(key))
     return text;
   return text.replace(
@@ -9607,7 +9609,7 @@ function useT() {
 function compatibilityLevelText(t, level) {
   const key = "compat.level." + (level || "unknown");
   const hit = t(key);
-  return hit && hit !== key ? hit : zh[key] || level || t("unknown");
+  return hit && hit !== key ? hit : vi[key] || zh[key] || level || t("unknown");
 }
 var panelZh = {
   "file.waitingFor": "\u7B49\u5F85\u524D\u7F6E\u8865\u4E01 #{id}",
@@ -10927,6 +10929,965 @@ var panelEn = {
   "maint.partialList": " \xB7 ",
   "maint.cleanupSeparator": ", "
 };
+var vi = {
+  "file.waitingFor": "\u0110ang ch\u1EDD patch tr\u01B0\u1EDBc #{id}",
+  "overview.patchUnverified": "Tr\u1EA1ng th\xE1i patch ch\u01B0a \u0111\u01B0\u1EE3c x\xE1c minh",
+  "overview.diskOnly": "Ch\u1EC9 hi\u1EC3n th\u1ECB tr\u1EA1ng th\xE1i tr\xEAn \u1ED5 \u0111\u0129a",
+  "overview.scope": "Ph\u1EA1m vi prompt ch\xEDnh",
+  "overview.scopeHelp": "M\u1EE5c n\xE0y hi\u1EC3n th\u1ECB \u0111i\u1EC1u ki\u1EC7n \xE1p d\u1EE5ng cho prompt ch\xEDnh. C\xE1c patch host v\xE0 l\u1EDBp prompt kh\xE1c c\xF3 quy t\u1EAFc ri\xEAng.",
+  "overview.all": "T\u1EA5t c\u1EA3 preset",
+  "overview.exclude": "Lo\u1EA1i tr\u1EEB {n} preset",
+  "overview.allowlist": "Allowlist \xB7 \u0110\xE3 ch\u1ECDn {n}",
+  "overview.invalid": "C\u1EA5u h\xECnh preset kh\xF4ng h\u1EE3p l\u1EC7",
+  "overview.policyOff": "Prompt ch\xEDnh \u0111\xE3 t\u1EAFt",
+  "overview.session": "Session hi\u1EC7n t\u1EA1i",
+  "overview.matched": "\u0110\u1EE7 \u0111i\u1EC1u ki\u1EC7n",
+  "overview.excluded": "\u0110\xE3 lo\u1EA1i tr\u1EEB",
+  "overview.noMatch": "Kh\xF4ng kh\u1EDBp",
+  "overview.unselected": "Host ch\u01B0a ch\u1ECDn session hi\u1EC7n t\u1EA1i",
+  "overview.unverified": "Ch\u01B0a x\xE1c minh",
+  "overview.preset": "Preset",
+  "overview.model": "Model ho\u1EB7c tuy\u1EBFn (route)",
+  "overview.noModelLimit": "T\u1EA5t c\u1EA3 model",
+  "overview.modelFilter": "M\u1EABu model cho ph\xE9p \xB7 {include} \xB7 Model lo\u1EA1i tr\u1EEB \xB7 {exclude} \xB7 Nh\xE0 cung c\u1EA5p lo\u1EA1i tr\u1EEB \xB7 {providers}",
+  "overview.badModels": "Allowlist model kh\xF4ng h\u1EE3p l\u1EC7",
+  "overview.excludeSessions": "Lo\u1EA1i tr\u1EEB {n} session",
+  "overview.anySession": "T\u1EA5t c\u1EA3 session",
+  "overview.copy": "Sao ch\xE9p ch\u1EA9n \u0111o\xE1n an to\xE0n",
+  "overview.copied": "\u0110\xE3 sao ch\xE9p ch\u1EA9n \u0111o\xE1n",
+  "overview.copyHelp": "Ch\u1EC9 bao g\u1ED3m phi\xEAn b\u1EA3n, n\u1EC1n t\u1EA3ng, m\u1EE9c t\u01B0\u01A1ng th\xEDch, ch\u1EBF \u0111\u1ED9 ph\u1EA1m vi, s\u1ED1 l\u01B0\u1EE3ng v\xE0 ID patch l\u1ED7i.",
+  "overview.copyBlocked": "Kh\xF4ng th\u1EC3 truy c\u1EADp clipboard. Vui l\xF2ng sao ch\xE9p th\u1EE7 c\xF4ng th\xF4ng tin ch\u1EA9n \u0111o\xE1n sau.",
+  "overview.installed": "\u0110\xE3 c\xE0i \u0111\u1EB7t",
+  "overview.loaded": "\u0110\xE3 n\u1EA1p",
+  "overview.update": "C\xF3 b\u1EA3n m\u1EDBi",
+  "overview.upToDate": "Kh\xF4ng c\xF3 c\u1EADp nh\u1EADt \u1EDF l\u1EA7n ki\u1EC3m tra tr\u01B0\u1EDBc",
+  "overview.unchecked": "Ch\u01B0a c\xF3 k\u1EBFt qu\u1EA3 c\u1EADp nh\u1EADt",
+  "overview.checkError": "Kh\xF4ng th\u1EC3 \u0111\u1ECDc l\u1ECBch s\u1EED c\u1EADp nh\u1EADt",
+  "overview.notFound": "Kh\xF4ng t\xECm th\u1EA5y g\xF3i c\xE0i \u0111\u1EB7t",
+  "overview.identical": "\u0110\xE3 c\xE0i \u0111\u1EB7t v\xE0 \u0111\xE3 n\u1EA1p",
+  "overview.checkFailed": "Kh\xF4ng th\u1EC3 \u0111\u1ECDc t\u1EF1 ki\u1EC3m tra",
+  "overview.scanning": "\u0110ang ki\u1EC3m tra host\u2026",
+  "overview.unknown": "Tr\u1EA1ng th\xE1i kh\xF4ng x\xE1c \u0111\u1ECBnh",
+  "overview.incomplete": "Qu\xE1 tr\xECnh chuy\u1EC3n \u0111\u1ED5i ch\u01B0a ho\xE0n t\u1EA5t",
+  "overview.restart": "C\u1EA7n kh\u1EDFi \u0111\u1ED9ng l\u1EA1i",
+  "overview.restartHint.web": "H\xE3y kh\u1EDFi \u0111\u1ED9ng l\u1EA1i d\u1ECBch v\u1EE5 DSH n\xE0y, sau \u0111\xF3 l\xE0m m\u1EDBi \u0111\u1EC3 x\xE1c minh. Ch\u1EC9 m\u1EDF l\u1EA1i b\u1EA3ng \u0111i\u1EC1u khi\u1EC3n s\u1EBD kh\xF4ng n\u1EA1p thay \u0111\u1ED5i.",
+  "overview.restartHint": "H\xE3y tho\xE1t ho\xE0n to\xE0n v\xE0 m\u1EDF l\u1EA1i DSH, sau \u0111\xF3 l\xE0m m\u1EDBi \u0111\u1EC3 x\xE1c minh.",
+  "overview.paused": "\u0110\xE3 t\u1EAFt",
+  "overview.disabled": "Ch\xE8n prompt \u0111ang t\u1EAFt",
+  "overview.issues": "C\u1EA7n ch\xFA \xFD",
+  "overview.issuesHint": "H\xE3y xem c\xE1c v\u1EA5n \u0111\u1EC1 b\xEAn d\u01B0\u1EDBi tr\u01B0\u1EDBc khi \xE1p d\u1EE5ng l\u1EA1i.",
+  "overview.working": "\u0110ang thao t\xE1c tr\xEAn t\u1EC7p host",
+  "overview.scoped": "Allowlist preset",
+  "overview.sealed": "Host v\u1EABn \u0111ang ch\u1EA1y t\u1EEB archive",
+  "overview.missing": "Kh\xF4ng t\xECm th\u1EA5y host",
+  "overview.pending": "C\xF3 patch \u0111ang ch\u1EDD \xE1p d\u1EE5ng",
+  "overview.pendingHint.web": "Sau khi \xE1p d\u1EE5ng, h\xE3y kh\u1EDFi \u0111\u1ED9ng l\u1EA1i d\u1ECBch v\u1EE5 DSH n\xE0y v\xE0 l\xE0m m\u1EDBi \u0111\u1EC3 x\xE1c minh.",
+  "overview.pendingHint": "Sau khi \xE1p d\u1EE5ng, c\u1EA7n tho\xE1t ho\xE0n to\xE0n v\xE0 m\u1EDF l\u1EA1i DSH.",
+  "overview.running": "Patch host \u0111\xE3 n\u1EA1p",
+  "overview.runningHint": "\u0110\xE3 x\xE1c minh khi kh\u1EDFi \u0111\u1ED9ng. Ghi \u1ED5 \u0111\u0129a ho\xE0n t\u1EA5t.",
+  "overview.written": "Ghi \u1ED5 \u0111\u0129a ho\xE0n t\u1EA5t",
+  "overview.writtenHint": "Ch\u01B0a x\xE1c minh \u0111\u01B0\u1EE3c ti\u1EBFn tr\xECnh hi\u1EC7n t\u1EA1i \u0111\xE3 n\u1EA1p patch.",
+  "overview.advanced": "Thao t\xE1c n\xE2ng cao",
+  "overview.adminHint": "Kh\xF4i ph\u1EE5c s\u1EBD ho\xE0n t\xE1c patch host v\xE0 gi\u1EEF Purge b\u1EADt. G\u1EE1 c\xE0i \u0111\u1EB7t s\u1EBD x\xF3a d\u1EEF li\u1EC7u plugin.",
+  "overview.diagnostics": "Ch\u1EA9n \u0111o\xE1n chi ti\u1EBFt",
+  "overview.maintenance": "C\u1EADp nh\u1EADt v\xE0 backup",
+  "diagnostic.invalidJson": "package.json kh\xF4ng h\u1EE3p l\u1EC7",
+  "diagnostic.readFailed": "\u0110\u1ECDc th\u1EA5t b\u1EA1i",
+  "diagnostic.network": "Kh\xF4ng th\u1EC3 k\u1EBFt n\u1ED1i API. Ki\u1EC3m tra xem DSH c\xF3 \u0111ang ch\u1EA1y kh\xF4ng, r\u1ED3i nh\u1EA5n Ctrl+F5",
+  "diagnostic.changed": "Tr\u1EA1ng th\xE1i t\u1EA1m d\u1EEBng \u0111\xE3 thay \u0111\u1ED5i. H\xE3y l\xE0m m\u1EDBi v\xE0 th\u1EED l\u1EA1i.",
+  "diagnostic.unfinished": "L\u1EA7n t\u1EA1m d\u1EEBng tr\u01B0\u1EDBc ch\u01B0a ho\xE0n t\u1EA5t. H\xE3y th\u1EED l\u1EA1i thao t\xE1c t\u1EA1m d\u1EEBng ho\xE0n to\xE0n tr\u01B0\u1EDBc.",
+  "diagnostic.session": "ID session kh\xF4ng h\u1EE3p l\u1EC7.",
+  "diagnostic.mode": "C\xE1c mode h\u1EE3p l\u1EC7 l\xE0 {modes}.",
+  "diagnostic.setting": "C\xE0i \u0111\u1EB7t compaction kh\xF4ng \u0111\u01B0\u1EE3c h\u1ED7 tr\u1EE3.",
+  "diagnostic.paused": "Purge \u0111ang t\u1EA1m d\u1EEBng. Ki\u1EC3m tra tr\u1EA1ng th\xE1i trong b\u1EA3ng \u0111i\u1EC1u khi\u1EC3n.",
+  "diagnostic.mixed": "Phi\xEAn b\u1EA3n agent-loop v\xE0 system-prompt kh\xE1c nhau. H\xE3y s\u1EEDa c\xE0i \u0111\u1EB7t DSH tr\u01B0\u1EDBc khi \xE1p d\u1EE5ng patch.",
+  "diagnostic.missing": "Kh\xF4ng t\xECm th\u1EA5y th\u01B0 m\u1EE5c c\xE0i \u0111\u1EB7t DSH. Ki\u1EC3m tra \u0111\u01B0\u1EDDng d\u1EABn kh\u1EDFi ch\u1EA1y v\xE0 profile \u0111ang d\xF9ng trong ch\u1EA9n \u0111o\xE1n host.",
+  "diagnostic.unknown": "Ch\u01B0a x\xE1c minh \u0111\u01B0\u1EE3c phi\xEAn b\u1EA3n th\xE0nh ph\u1EA7n host. Ki\u1EC3m tra t\u1EEBng phi\xEAn b\u1EA3n agent-loop v\xE0 system-prompt.",
+  "diagnostic.qualified": "DSH {version} \u0111\xE3 v\u01B0\u1EE3t qua ki\u1EC3m th\u1EED h\u1ED3i quy cho t\u1EEBng \u0111i\u1EC3m neo patch. B\u1EA1n c\xF3 th\u1EC3 \xE1p d\u1EE5ng ngay; h\u1EC7 th\u1ED1ng t\u1EF1 \u0111\u1ED9ng t\u1EA1o backup tr\u01B0\u1EDBc khi ghi.",
+  "diagnostic.kernel": "Nh\xE2n DSH {version} \u0111\xE3 v\u01B0\u1EE3t qua ki\u1EC3m th\u1EED h\u1ED3i quy. Vi\u1EC7c c\xE0i \u0111\u1EB7t v\xE0 thay archive cho {family} ch\u01B0a \u0111\u01B0\u1EE3c x\xE1c minh. V\u1EABn c\xF3 th\u1EC3 \xE1p d\u1EE5ng k\xE8m backup t\u1EF1 \u0111\u1ED9ng; h\xE3y ki\u1EC3m tra t\u1EEBng k\u1EBFt qu\u1EA3 ch\u1EA9n \u0111o\xE1n.",
+  "diagnostic.untested": "DSH {version} ch\u01B0a \u0111\u01B0\u1EE3c ki\u1EC3m th\u1EED. \xC1p d\u1EE5ng s\u1EBD t\u1EA1o backup tr\u01B0\u1EDBc. H\xE3y ki\u1EC3m tra chi ti\u1EBFt patch sau khi ho\xE0n t\u1EA5t.",
+  "diagnostic.cliError": "Kh\xF4ng th\u1EC3 x\xE1c minh phi\xEAn b\u1EA3n Web CLI cho DSH {version} ({reason}). Ki\u1EC3m tra g\xF3i @deepseek-ai/dsh trong th\u01B0 m\u1EE5c kh\u1EDFi ch\u1EA1y.",
+  "diagnostic.cliMismatch": "Web CLI {cli} kh\xF4ng kh\u1EDBp v\u1EDBi c\xE1c th\xE0nh ph\u1EA7n DSH {version}. Ki\u1EC3m tra g\xF3i @deepseek-ai/dsh trong th\u01B0 m\u1EE5c kh\u1EDFi ch\u1EA1y.",
+  "diagnostic.wrongPackage": "T\xEAn g\xF3i kh\xF4ng kh\u1EDBp",
+  "diagnostic.noVersion": "Thi\u1EBFu s\u1ED1 phi\xEAn b\u1EA3n",
+  "diagnostic.incomplete": "G\xF3i dsh ngang h\xE0ng kh\xF4ng \u0111\u1EA7y \u0111\u1EE7",
+  "diagnostic.unknownVersion": "thi\u1EBFu ho\u1EB7c kh\xF4ng r\xF5",
+  "diagnostic.sealedMixed": "\u0110\xE3 t\xECm th\u1EA5y host trong archive. Phi\xEAn b\u1EA3n kh\xE1c nhau gi\u1EEFa agent-loop {agent} v\xE0 system-prompt {prompt}. C\u1EA7n gi\u1EA3i n\xE9n archive tr\u01B0\u1EDBc khi ghi; c\xE0i \u0111\u1EB7t plugin kh\xF4ng \u0111\u1ED3ng ngh\u0129a thay \u0111\u1ED5i host \u0111\xE3 c\xF3 hi\u1EC7u l\u1EF1c.",
+  "diagnostic.sealed": "\u0110\xE3 t\xECm th\u1EA5y host trong archive v\u1EDBi agent-loop {agent} v\xE0 system-prompt {prompt}. C\u1EA7n gi\u1EA3i n\xE9n archive tr\u01B0\u1EDBc khi ghi; c\xE0i \u0111\u1EB7t plugin kh\xF4ng \u0111\u1ED3ng ngh\u0129a thay \u0111\u1ED5i host \u0111\xE3 c\xF3 hi\u1EC7u l\u1EF1c.",
+  "diagnostic.directory": "app.asar l\xE0 m\u1ED9t th\u01B0 m\u1EE5c. Kh\xF4ng th\u1EC3 x\xE1c minh shell Desktop. Ki\u1EC3m tra \u0111\u01B0\u1EDDng d\u1EABn c\xE0i \u0111\u1EB7t DSH v\xE0 g\xF3i t\u1EA1i {path}",
+  "diagnostic.unreadable": "Kh\xF4ng th\u1EC3 \u0111\u1ECDc b\u1ED1 c\u1EE5c \u1ED5 \u0111\u0129a ho\u1EB7c x\xE1c minh phi\xEAn b\u1EA3n \u0111ang ch\u1EA1y.",
+  "diagnostic.different": "D\u1ECBch v\u1EE5 \u0111ang ch\u1EA1y d\xF9ng b\u1EA3n c\xE0i \u0111\u1EB7t kh\xE1c. Ti\u1EBFn tr\xECnh n\xE0y kh\xF4ng th\u1EC3 x\xE1c nh\u1EADn b\u1EA3n c\xE0i \u0111\u1EB7t \u0111\xE3 ch\u1ECDn \u0111\xE3 \u0111\u01B0\u1EE3c n\u1EA1p.",
+  "diagnostic.target": "\u0110\xE3 bi\u1EBFt \u0111i\u1EC3m v\xE0o d\u1ECBch v\u1EE5, nh\u01B0ng kh\xF4ng t\xECm th\u1EA5y b\u1EA3n c\xE0i \u0111\u1EB7t m\u1EE5c ti\xEAu. Kh\xF4ng th\u1EC3 x\xE1c \u0111\u1ECBnh c\xF3 kh\u1EDBp instance hay kh\xF4ng.",
+  "diagnostic.runtime": "Kh\xF4ng r\xF5 \u0111i\u1EC3m v\xE0o Desktop. S\u1EF1 t\u1ED3n t\u1EA1i c\u1EE7a archive hay s\u1ED1 l\u01B0\u1EE3t ghi \u1ED5 \u0111\u0129a \u0111\u1EC1u kh\xF4ng x\xE1c nh\u1EADn \u0111\u01B0\u1EE3c n\u1ED9i dung \u0111\xE3 n\u1EA1p.",
+  "diagnostic.archive": "D\u1ECBch v\u1EE5 kh\u1EDFi ch\u1EA1y t\u1EEB app.asar. \u0110i\u1EC1u n\xE0y kh\xF4ng x\xE1c nh\u1EADn r\u1EB1ng c\xE1c t\u1EC7p t\u1EEB th\u01B0 m\u1EE5c \u0111\xE3 gi\u1EA3i n\xE9n \u0111\xE3 \u0111\u01B0\u1EE3c n\u1EA1p.",
+  "diagnostic.unpacked": "D\u1ECBch v\u1EE5 kh\u1EDFi ch\u1EA1y t\u1EEB th\u01B0 m\u1EE5c \u0111\xE3 gi\u1EA3i n\xE9n. \u0110i\u1EC1u n\xE0y kh\xF4ng x\xE1c nh\u1EADn r\u1EB1ng c\xE1c thay \u0111\u1ED5i ghi sau \u0111\xF3 \u0111\xE3 \u0111\u01B0\u1EE3c n\u1EA1p l\u1EA1i.",
+  "diagnostic.junction": "Ph\xE1t hi\u1EC7n li\xEAn k\u1EBFt app/runtime c\u0169. H\xE3y \xE1p d\u1EE5ng l\u1EA1i v\xE0 x\xE1c nh\u1EADn \u0111\xE3 g\u1EE1 b\u1ECF tr\u01B0\u1EDBc khi n\xE2ng c\u1EA5p Windows Desktop \u0111\u1EC3 tr\xE1nh m\u1EA5t runtime m\u1EDBi.",
+  "diagnostic.junctionError": "Kh\xF4ng th\u1EC3 ki\u1EC3m tra li\xEAn k\u1EBFt app/runtime ({detail}).",
+  "diagnostic.notDir": "{dir} kh\xF4ng ph\u1EA3i l\xE0 th\u01B0 m\u1EE5c.",
+  "diagnostic.notFound": "Kh\xF4ng t\xECm th\u1EA5y {dir}.",
+  "diagnostic.read": "Kh\xF4ng th\u1EC3 \u0111\u1ECDc {dir} ({code}).",
+  "diagnostic.tauriCli": "Tauri Desktop: Kh\xF4ng th\u1EC3 x\xE1c minh DSH CLI trong archive. Ki\u1EC3m tra l\u1ED7i ch\u1EA9n \u0111o\xE1n. Ki\u1EC3m tra ch\u1EC9 \u0111\u1ECDc n\xE0y xem x\xE9t \u0111i\u1EC3m v\xE0o hi\u1EC7n t\u1EA1i v\xE0 kh\xF4ng thay th\u1EBF archive.",
+  "diagnostic.tauriRead": "Tauri Desktop: Kh\xF4ng th\u1EC3 \u0111\u1ECDc archive. Ki\u1EC3m tra ch\u1EC9 \u0111\u1ECDc n\xE0y xem x\xE9t \u0111i\u1EC3m v\xE0o hi\u1EC7n t\u1EA1i v\xE0 kh\xF4ng thay th\u1EBF archive.",
+  "diagnostic.tauriMissing": "Tauri Desktop: Kh\xF4ng t\xECm th\u1EA5y archive cho \u0111i\u1EC3m v\xE0o n\xE0y. Ki\u1EC3m tra ch\u1EC9 \u0111\u1ECDc n\xE0y xem x\xE9t \u0111i\u1EC3m v\xE0o hi\u1EC7n t\u1EA1i v\xE0 kh\xF4ng thay th\u1EBF archive.",
+  "diagnostic.tauriDifferent": "Tauri Desktop: Host \u0111\xE3 ch\u1ECDn kh\xE1c v\u1EDBi \u0111i\u1EC3m v\xE0o ti\u1EBFn tr\xECnh hi\u1EC7n t\u1EA1i. Ki\u1EC3m tra ch\u1EC9 \u0111\u1ECDc n\xE0y xem x\xE9t \u0111i\u1EC3m v\xE0o hi\u1EC7n t\u1EA1i v\xE0 kh\xF4ng thay th\u1EBF archive.",
+  "diagnostic.tauriVerified": "Tauri Desktop: \u0110\xE3 x\xE1c minh DSH {version} v\xE0 \u0111i\u1EC3m v\xE0o CLI trong archive \u0111\u01B0\u1EE3c qu\u1EA3n l\xFD. Ki\u1EC3m tra ch\u1EC9 \u0111\u1ECDc n\xE0y xem x\xE9t \u0111i\u1EC3m v\xE0o hi\u1EC7n t\u1EA1i v\xE0 kh\xF4ng thay th\u1EBF archive.",
+  "page.tab.status": "Tr\u1EA1ng th\xE1i",
+  "page.description.status": "T\u01B0\u01A1ng th\xEDch host, patch v\xE0 t\u1EF1 ki\u1EC3m tra",
+  "page.tab.presets": "Preset",
+  "page.description.presets": "Ch\u1ECDn preset Agent s\u1EED d\u1EE5ng Purge",
+  "page.tab.prompt": "Prompt",
+  "page.description.prompt": "N\u1ED9i dung prompt v\xE0 \u0111o\u1EA1n t\u0103ng c\u01B0\u1EDDng",
+  "page.tab.rules": "Quy t\u1EAFc",
+  "page.description.rules": "B\u1ED9 quy t\u1EAFc v\xE0 ch\xEDnh s\xE1ch workspace",
+  "page.tab.skills": "K\u1EF9 n\u0103ng",
+  "page.description.skills": "Th\u01B0 vi\u1EC7n k\u1EF9 n\u0103ng DSH",
+  "page.tab.drill": "Ph\xF2ng t\u1EADp",
+  "page.description.drill": "Di\u1EC5n t\u1EADp RedTeam v\xE0 m\xF4i tr\u01B0\u1EDDng",
+  "page.tab.more": "Th\xEAm",
+  "page.description.more": "Giao di\u1EC7n chat v\xE0 c\xE0i \u0111\u1EB7t m\xE1y ch\u1EE7",
+  "page.compatibility": "\u0110\u1ED9 t\u01B0\u01A1ng th\xEDch ",
+  "page.readError": "\u0110\u1ECDc th\u1EA5t b\u1EA1i",
+  "page.checking": "\u0110ang ki\u1EC3m tra\u2026",
+  "page.compatHelp": "\u0110\u1ED9 t\u01B0\u01A1ng th\xEDch",
+  "page.compatHint": "D\u1EF1a tr\xEAn c\xE1c th\xE0nh ph\u1EA7n host \u0111\xE3 c\xE0i. \u0110\xE3 ki\u1EC3m th\u1EED h\u1ED3i quy ngh\u0129a l\xE0 c\xE1c m\u1EE5c ti\xEAu patch \u0111\xE3 \u0111\u01B0\u1EE3c ki\u1EC3m tra cho phi\xEAn b\u1EA3n DSH n\xE0y.",
+  "page.written": "\u0110\xE3 ghi v\xE0o \u1ED5 \u0111\u0129a ",
+  "page.hostPatches": "Patch host",
+  "page.writtenHint": "Ch\u1EC9 t\xEDnh c\xE1c l\u01B0\u1EE3t ghi \u0111\xE3 x\xE1c minh. Thay \u0111\u1ED5i m\u1ED9t ph\u1EA7n v\xE0 t\u1EC7p thi\u1EBFu ho\u1EB7c kh\xF4ng \u0111\u1ECDc \u0111\u01B0\u1EE3c s\u1EBD b\u1ECB lo\u1EA1i tr\u1EEB.",
+  "page.plugin": "Plugin ",
+  "page.filterApplied": "\u0110\xE3 ghi v\xE0o \u1ED5 \u0111\u0129a. Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i \u0111\u1EC3 s\u1EED d\u1EE5ng.",
+  "page.filterPending": "\u0110ang ch\u1EDD. B\u1ED9 l\u1ECDc hi\u1EC7n t\u1EA1i c\xF3 th\u1EC3 lo\u1EA1i b\u1ECF n\u1ED9i dung Purge.",
+  "page.filterMiss": "B\u1ED9 l\u1ECDc kh\xF4ng kh\u1EDBp",
+  "page.filterError": "Ki\u1EC3m tra t\u1EC7p th\u1EA5t b\u1EA1i",
+  "page.filter": "B\u1ED9 l\u1ECDc prompt Liangshen \xB7 ",
+  "page.archiveUnknown": "M\u1EE5c ti\xEAu v\u1EABn c\xF2n app.asar. Kh\xF4ng r\xF5 ngu\u1ED3n c\u1EE7a ti\u1EBFn tr\xECnh hi\u1EC7n t\u1EA1i.",
+  "page.checkHost": "Ki\u1EC3m tra ch\u1EA9n \u0111o\xE1n host tr\u01B0\u1EDBc",
+  "page.retry": "X\xE1c minh b\u1EA3n c\xE0i \u0111\u1EB7t Desktop, sau \u0111\xF3 ch\u1ECDn \xC1p d\u1EE5ng \u0111\u1EC3 th\u1EED l\u1EA1i",
+  "page.notScheduled": "Ch\u1ECDn \xC1p d\u1EE5ng \u0111\u1EC3 x\xE1c minh c\xE1c t\u1EC7p \u0111\xE3 gi\u1EA3i n\xE9n v\xE0 l\xEAn l\u1ECBch chuy\u1EC3n \u0111\u1ED5i archive",
+  "page.reappeared": "Archive \u0111\xE3 xu\u1EA5t hi\u1EC7n l\u1EA1i. L\u1EA7n chuy\u1EC3n \u0111\u1ED5i tr\u01B0\u1EDBc kh\xF4ng c\xF2n x\xE1c nh\u1EADn tr\u1EA1ng th\xE1i hi\u1EC7n t\u1EA1i",
+  "page.backupMissing": "Thi\u1EBFu b\u1EA3n backup archive g\u1ED1c. Ki\u1EC3m tra ch\u1EA9n \u0111o\xE1n",
+  "page.unknownTarget": "Kh\xF4ng r\xF5 b\u1EA3n c\xE0i \u0111\u1EB7t m\u1EE5c ti\xEAu",
+  "page.unreadable": "Kh\xF4ng th\u1EC3 \u0111\u1ECDc b\u1EA3n ghi chuy\u1EC3n \u0111\u1ED5i. Ki\u1EC3m tra ch\u1EA9n \u0111o\xE1n",
+  "page.starting": "\u0110ang ch\u1EDD tr\xECnh tr\u1EE3 gi\xFAp kh\u1EDFi \u0111\u1ED9ng. H\xE3y gi\u1EEF DSH m\u1EDF",
+  "page.ready": "Tr\xECnh tr\u1EE3 gi\xFAp \u0111ang ki\u1EC3m tra archive. H\xE3y gi\u1EEF DSH m\u1EDF",
+  "page.waiting": "Tho\xE1t DSH ho\xE0n to\xE0n (\u2318Q tr\xEAn macOS ho\u1EB7c tho\xE1t t\u1EEB khay h\u1EC7 th\u1ED1ng tr\xEAn Windows). Tr\xE1nh kh\u1EDFi \u0111\u1ED9ng l\u1EA1i trong \u1EE9ng d\u1EE5ng. M\u1EDF l\u1EA1i DSH th\u1EE7 c\xF4ng sau khi chuy\u1EC3n \u0111\u1ED5i xong",
+  "page.locked": "\u0110ang ch\u1EDD archive \u0111\u01B0\u1EE3c m\u1EDF kh\xF3a. Gi\u1EEF DSH \u0111\xF3ng",
+  "page.moving": "\u0110ang backup archive g\u1ED1c. Gi\u1EEF DSH \u0111\xF3ng",
+  "page.complete": "Chuy\u1EC3n \u0111\u1ED5i archive ho\xE0n t\u1EA5t. H\xE3y m\u1EDF DSH th\u1EE7 c\xF4ng",
+  "page.unsealed": "Archive \u0111\xE3 \u0111\u01B0\u1EE3c di chuy\u1EC3n. H\xE3y m\u1EDF DSH th\u1EE7 c\xF4ng",
+  "page.failed": "Chuy\u1EC3n \u0111\u1ED5i th\u1EA5t b\u1EA1i. Ki\u1EC3m tra chi ti\u1EBFt b\xEAn d\u01B0\u1EDBi v\xE0 ch\u1EA9n \u0111o\xE1n host",
+  "page.expired": "L\u1EA7n chuy\u1EC3n \u0111\u1ED5i \u0111\xE3 h\u1EBFt h\u1EA1n. ",
+  "page.stopped": "Tr\xECnh tr\u1EE3 gi\xFAp \u0111\xE3 d\u1EEBng ho\u1EB7c ch\u01B0a x\xE1c nh\u1EADn kh\u1EDFi \u0111\u1ED9ng. Ki\u1EC3m tra nh\u1EADt k\xFD kh\u1EDFi \u0111\u1ED9ng. ",
+  "page.web": "Chuy\u1EC3n \u0111\u1ED5i archive kh\xF4ng \xE1p d\u1EE5ng cho Web host",
+  "page.webDetail": "Web host kh\xF4ng chuy\u1EC3n \u0111\u1ED5i archive Desktop. M\xE3 ch\u1EA9n \u0111o\xE1n ",
+  "page.onDisk": " M\u1EE5c ti\xEAu v\u1EABn c\xF2n app.asar.",
+  "page.stillArchive": " Chuy\u1EC3n \u0111\u1ED5i ch\u01B0a ho\xE0n t\u1EA5t. DSH \u0111\xE3 kh\u1EDFi ch\u1EA1y t\u1EEB app.asar. C\xE1c l\u01B0\u1EE3t ghi v\xE0o app/ kh\xF4ng x\xE1c nh\u1EADn r\u1EB1ng thay \u0111\u1ED5i \u0111\xE3 \u0111\u01B0\u1EE3c n\u1EA1p.",
+  "page.unconfirmed": " Chuy\u1EC3n \u0111\u1ED5i ch\u01B0a ho\xE0n t\u1EA5t. Ghi \u1ED5 \u0111\u0129a kh\xF4ng th\u1EC3 x\xE1c nh\u1EADn c\xE1c thay \u0111\u1ED5i trong app/ \u0111\xE3 \u0111\u01B0\u1EE3c n\u1EA1p.",
+  "page.unpacked": "\u2713 \u0110\xE3 kh\u1EDFi ch\u1EA1y t\u1EEB th\u01B0 m\u1EE5c gi\u1EA3i n\xE9n",
+  "page.community": "C\u1ED9ng \u0111\u1ED3ng ",
+  "page.authRequired": "C\u1EA7n c\u1EA5p quy\u1EC1n ph\xF2ng t\u1EADp tr\u01B0\u1EDBc l\u1EA7n s\u1EED d\u1EE5ng \u0111\u1EA7u ti\xEAn.",
+  "page.auth": "Xem c\u1EA5p quy\u1EC1n",
+  "page.credit": "Duy tr\xEC \u0111\u1ED9c l\u1EADp. D\u1EF1a tr\xEAn YuJunZhiXue/dsh-purge 1.1.71 theo gi\u1EA5y ph\xE9p MIT, gi\u1EEF nguy\xEAn ghi nh\u1EADn t\xE1c gi\u1EA3 g\u1ED1c.",
+  "page.panelCredit": "Giao di\u1EC7n duy tr\xEC \u0111\u1ED9c l\u1EADp d\u1EF1a tr\xEAn YuJunZhiXue/dsh-purge 1.1.71 (MIT)",
+  "page.notApplicable": " \xB7 {n} m\u1EE5c kh\xF4ng \xE1p d\u1EE5ng t\u1EA1i \u0111\xE2y",
+  "page.handoff": " Chuy\u1EC3n \u0111\u1ED5i archive \xB7 {action}. ",
+  "page.windowsError": " (L\u1ED7i Windows {code})",
+  "page.detail": " Chi ti\u1EBFt \xB7 ",
+  "page.unavailable": "D\u1ECBch v\u1EE5 kh\xF4ng kh\u1EA3 d\u1EE5ng",
+  "page.error": "Kh\xF4ng th\u1EC3 \u0111\u1ECDc tr\u1EA1ng th\xE1i. {error}. Tr\u1EA1ng th\xE1i host v\xE0 patch kh\xF4ng x\xE1c \u0111\u1ECBnh. Ch\u1ECDn L\xE0m m\u1EDBi. N\u1EBFu v\u1EABn l\u1ED7i, h\xE3y b\xE1o c\xE1o l\u1ED7i n\xE0y, h\u1EC7 \u0111i\u1EC1u h\xE0nh c\xF9ng phi\xEAn b\u1EA3n DSH v\xE0 plugin.",
+  "page.mismatch": "Backend {backend} v\xE0 b\u1EA3ng \u0111i\u1EC1u khi\u1EC3n {panel} kh\xE1c phi\xEAn b\u1EA3n. C\xE0i \u0111\u1EB7t c\xF3 th\u1EC3 kh\xF4ng c\xF3 hi\u1EC7u l\u1EF1c. C\u1EADp nh\u1EADt c\u1EA3 hai l\xEAn c\xF9ng phi\xEAn b\u1EA3n v\xE0 kh\u1EDFi \u0111\u1ED9ng l\u1EA1i DSH.",
+  "panel.switchCheck": "\u0110\xE3 ghi t\u1EC7p. \u0110ang ki\u1EC3m tra chuy\u1EC3n \u0111\u1ED5i archive. H\xE3y gi\u1EEF DSH m\u1EDF.",
+  "panel.saveError": "L\u01B0u th\u1EA5t b\u1EA1i",
+  "panel.editsPending": "\u0110\xE3 l\u01B0u phi\xEAn b\u1EA3n \u0111\xE3 g\u1EEDi. C\xE1c ch\u1EC9nh s\u1EEDa m\u1EDBi h\u01A1n ch\u01B0a \u0111\u01B0\u1EE3c l\u01B0u.",
+  "panel.resetPending": "\u0110\xE3 kh\xF4i ph\u1EE5c m\u1EB7c \u0111\u1ECBnh. C\xE1c ch\u1EC9nh s\u1EEDa hi\u1EC7n t\u1EA1i ch\u01B0a \u0111\u01B0\u1EE3c l\u01B0u.",
+  "panel.sealed": "Host v\u1EABn \u0111ang \u0111\xF3ng g\xF3i. Ch\u1ECDn \xC1p d\u1EE5ng.",
+  "panel.invalidScope": "C\xE0i \u0111\u1EB7t preset kh\xF4ng h\u1EE3p l\u1EC7. \u0110\xE3 t\u1EA1m d\u1EEBng t\xEDnh n\u0103ng session.",
+  "panel.legacy": "Ph\xE1t hi\u1EC7n patch d\xF9ng chung. Ch\u1ECDn L\u01B0u v\xE0 \xE1p d\u1EE5ng tr\xEAn tab Preset, r\u1ED3i l\xE0m theo h\u01B0\u1EDBng d\u1EABn kh\u1EDFi \u0111\u1ED9ng l\u1EA1i.",
+  "panel.restart.web": "\u0110\xE3 l\u01B0u. Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i d\u1ECBch v\u1EE5 DSH n\xE0y \u0111\u1EC3 ng\u1EEBng s\u1EED d\u1EE5ng c\xE1c patch tr\u01B0\u1EDBc \u0111\xF3.",
+  "panel.restart": "\u0110\xE3 l\u01B0u. Tho\xE1t v\xE0 m\u1EDF l\u1EA1i DSH. Ti\u1EBFn tr\xECnh hi\u1EC7n t\u1EA1i c\xF3 th\u1EC3 v\u1EABn \u0111ang d\xF9ng patch tr\u01B0\u1EDBc \u0111\xF3.",
+  "panel.native.web": "C\xE1c preset kh\xF4ng \u0111\u01B0\u1EE3c ch\u1ECDn d\xF9ng h\xE0nh vi session DSH g\u1ED1c. Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i d\u1ECBch v\u1EE5 DSH n\xE0y \u0111\u1EC3 n\u1EA1p c\xE1c t\u1EC7p \u0111\xE3 kh\xF4i ph\u1EE5c.",
+  "panel.native": "C\xE1c preset kh\xF4ng \u0111\u01B0\u1EE3c ch\u1ECDn d\xF9ng h\xE0nh vi session DSH g\u1ED1c. Tho\xE1t v\xE0 m\u1EDF l\u1EA1i DSH \u0111\u1EC3 c\xE1c t\u1EC7p \u0111\xE3 kh\xF4i ph\u1EE5c c\xF3 hi\u1EC7u l\u1EF1c.",
+  "panel.logs": "Nh\u1EADt k\xFD session \u0111\u01B0\u1EE3c lo\u1EA1i tr\u1EEB cho c\xE1c y\xEAu c\u1EA7u trong allowlist. C\xE1c y\xEAu c\u1EA7u kh\xE1c tu\xE2n theo c\xE0i \u0111\u1EB7t DSH.",
+  "panel.noLogs": "Kh\xF4ng t\xECm th\u1EA5y d\u1ECBch v\u1EE5 lo\u1EA1i tr\u1EEB nh\u1EADt k\xFD session. Ki\u1EC3m tra c\xE0i \u0111\u1EB7t t\u1EA3i l\xEAn nh\u1EADt k\xFD c\u1EE7a DSH.",
+  "panel.content": "N\u1ED9i dung prompt",
+  "panel.servers": "Danh s\xE1ch m\xE1y ch\u1EE7",
+  "overview.isolation": "C\xF4 l\u1EADp preset v\xE0 patch d\xF9ng chung",
+  "panel.shell": "B\u1EA3n s\u1EEDa Desktop d\xF9ng chung cho m\u1ECDi preset \xB7 {patches}",
+  "scope.all": "T\u1EA5t c\u1EA3 preset",
+  "scope.allHint": "S\u1EED d\u1EE5ng Purge cho m\u1ECDi preset, bao g\u1ED3m c\u1EA3 preset t\u1EA1o m\u1EDBi.",
+  "scope.allow": "Allowlist",
+  "scope.allowHint": "Ch\u1EC9 c\xE1c preset \u0111\u01B0\u1EE3c ch\u1ECDn m\u1EDBi d\xF9ng Purge. Preset m\u1EDBi, ch\u01B0a ch\u1ECDn ho\u1EB7c kh\xF4ng x\xE1c \u0111\u1ECBnh s\u1EBD v\u1EABn t\u1EAFt.",
+  "scope.exclude": "Lo\u1EA1i tr\u1EEB m\u1EE5c \u0111\xE3 ch\u1ECDn",
+  "scope.excludeHint": "T\u1EAFt t\xEDnh n\u0103ng session c\u1EE7a Purge cho c\xE1c preset \u0111\xE3 ch\u1ECDn. Preset m\u1EDBi b\u1EADt m\u1EB7c \u0111\u1ECBnh. Patch d\xF9ng chung v\u1EABn \u1EA3nh h\u01B0\u1EDFng to\xE0n b\u1ED9 host.",
+  "scope.restartTitle": "\u0110\xE3 l\u01B0u. H\xE3y kh\u1EDFi \u0111\u1ED9ng l\u1EA1i DSH.",
+  "scope.desktop": "L\u01B0u c\xF4ng vi\u1EC7c c\u1EE7a b\u1EA1n, tho\xE1t ho\xE0n to\xE0n DSH v\xE0 m\u1EDF l\u1EA1i. D\xF9ng \u2318Q tr\xEAn macOS ho\u1EB7c tho\xE1t t\u1EEB khay h\u1EC7 th\u1ED1ng tr\xEAn Windows.",
+  "scope.web": "L\u01B0u c\xF4ng vi\u1EC7c v\xE0 kh\u1EDFi \u0111\u1ED9ng l\u1EA1i d\u1ECBch v\u1EE5 DSH n\xE0y. Ch\u1EC9 l\xE0m m\u1EDBi trang s\u1EBD kh\xF4ng n\u1EA1p l\u1EA1i t\u1EC7p. Trong dsh-go, h\xE3y kh\u1EDFi \u0111\u1ED9ng l\u1EA1i engine c\u1EE5c b\u1ED9 cho \u0110i\u1EC7n tho\u1EA1i n\xE0y ho\u1EB7c d\u1ECBch v\u1EE5 DSH t\u1EEB xa cho SSH.",
+  "scope.later": "Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i sau",
+  "scope.invalidList": "Danh s\xE1ch preset kh\xF4ng h\u1EE3p l\u1EC7",
+  "scope.mismatch": "Ph\u1EA1m vi tr\u1EA3 v\u1EC1 kh\xE1c v\u1EDBi l\u1EF1a ch\u1ECDn c\u1EE7a b\u1EA1n. L\xE0m m\u1EDBi \u0111\u1EC3 x\xE1c minh.",
+  "scope.unconfirmed": "DSH ch\u01B0a x\xE1c nh\u1EADn c\xE1c t\u1EC7p. Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i DSH v\xE0 ki\u1EC3m tra l\u1EA1i.",
+  "scope.waiting": "\u0110\xE3 l\u01B0u. \u0110ang ch\u1EDD DSH kh\u1EDFi \u0111\u1ED9ng l\u1EA1i.",
+  "scope.saved": "\u0110\xE3 l\u01B0u ph\u1EA1m vi. Kh\xF4ng c\u1EA7n kh\u1EDFi \u0111\u1ED9ng l\u1EA1i.",
+  "scope.saveError": "Kh\xF4ng th\u1EC3 l\u01B0u \xB7 ",
+  "scope.readError": "Kh\xF4ng th\u1EC3 \u0111\u1ECDc \xB7 ",
+  "scope.confirmRefresh": "L\xE0m m\u1EDBi s\u1EBD h\u1EE7y c\xE1c l\u1EF1a ch\u1ECDn ch\u01B0a l\u01B0u. Ti\u1EBFp t\u1EE5c?",
+  "scope.removed": "Kh\xF4ng c\xF2n trong danh s\xE1ch c\u1EE7a DSH",
+  "scope.agents": "Preset Agent",
+  "scope.title": "Ph\u1EA1m vi preset",
+  "scope.unsaved": "Ch\u01B0a l\u01B0u",
+  "scope.refresh": "L\xE0m m\u1EDBi preset",
+  "scope.busy": "\u0110ang x\u1EED l\xFD\u2026",
+  "scope.apply": "L\u01B0u v\xE0 \xE1p d\u1EE5ng",
+  "scope.save": "L\u01B0u ph\u1EA1m vi",
+  "scope.loading": "\u0110ang t\u1EA3i preset Agent t\u1EEB DSH\u2026",
+  "scope.mode": "Ch\u1EBF \u0111\u1ED9 preset",
+  "scope.invalid": "C\xE0i \u0111\u1EB7t kh\xF4ng h\u1EE3p l\u1EC7. T\u1EA5t c\u1EA3 preset \u0111\xE3 t\u1EAFt. Ch\u1ECDn ch\u1EBF \u0111\u1ED9 h\u1EE3p l\u1EC7 v\xE0 l\u01B0u.",
+  "scope.disabled": "T\xEDnh n\u0103ng ch\xE8n \u0111ang t\u1EAFt tr\xEAn tab Prompt. L\u01B0u ph\u1EA1m vi s\u1EBD gi\u1EEF nguy\xEAn tr\u1EA1ng th\xE1i t\u1EAFt.",
+  "scope.enable": "B\u1EADt t\xEDnh n\u0103ng session theo preset",
+  "scope.shared": "L\u01B0u s\u1EBD gi\u1EEF c\xE1c b\u1EA3n s\u1EEDa Desktop hi\u1EC7n c\xF3 v\xE0 kh\xF4i ph\u1EE5c c\xE1c thay \u0111\u1ED5i d\xF9ng chung \u0111\xE3 x\xE1c minh kh\xE1c. DSH ki\u1EC3m so\xE1t ph\xEA duy\u1EC7t, sandbox v\xE0 c\xF4ng c\u1EE5 d\xF9ng chung. Preset c\xF3 prompt \u0111\u1ED9c quy\u1EC1n (complete) gi\u1EEF nguy\xEAn prompt ri\xEAng.",
+  "scope.logs": "Vi\u1EC7c t\u1EA3i l\xEAn nh\u1EADt k\xFD cho session ch\u01B0a ch\u1ECDn tu\xE2n theo c\xE0i \u0111\u1EB7t DSH. Tin nh\u1EAFn c\u0169 \u0111\u01B0\u1EE3c gi\u1EEF nguy\xEAn. H\xE3y b\u1EAFt \u0111\u1EA7u session m\u1EDBi sau khi \u0111\u1ED5i ph\u1EA1m vi.",
+  "scope.disk": "Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i ti\u1EBFn tr\xECnh DSH hi\u1EC7n t\u1EA1i \u0111\u1EC3 c\xE1c thay \u0111\u1ED5i tr\xEAn \u1ED5 \u0111\u0129a c\xF3 hi\u1EC7u l\u1EF1c.",
+  "scope.status": "Xem tr\u1EA1ng th\xE1i host",
+  "scope.selected": "\u0110\xE3 ch\u1ECDn ",
+  "scope.excluded": "\u0110\xE3 lo\u1EA1i tr\u1EEB ",
+  "scope.search": "T\xECm theo t\xEAn ho\u1EB7c ID",
+  "scope.searchLabel": "T\xECm ki\u1EBFm preset",
+  "scope.exclusive": "L\u1EA7n ch\u1EA1y n\xE0y \u0111\xE3 d\xF9ng prompt \u0111\u1ED9c quy\u1EC1n. DSH ch\u1EC9 g\u1EEDi v\u0103n b\u1EA3n preset g\u1ED1c.",
+  "scope.default": "M\u1EB7c \u0111\u1ECBnh",
+  "scope.noMatch": "Kh\xF4ng c\xF3 preset n\xE0o kh\u1EDBp",
+  "scope.empty": "DSH ch\u01B0a tr\u1EA3 v\u1EC1 preset n\xE0o.",
+  "scope.noneAllowed": "Ch\u01B0a ch\u1ECDn preset n\xE0o. Purge \u0111ang t\u1EAFt cho m\u1ECDi session.",
+  "scope.noneExcluded": "Kh\xF4ng c\xF3 preset n\xE0o b\u1ECB lo\u1EA1i tr\u1EEB.",
+  "scope.restored": "\u0110\xE3 kh\xF4i ph\u1EE5c t\u1EC7p host \xB7 {n}. \u0110\xE3 l\u01B0u allowlist. Ti\u1EBFn tr\xECnh hi\u1EC7n t\u1EA1i c\xF3 th\u1EC3 v\u1EABn d\xF9ng patch tr\u01B0\u1EDBc \u0111\xF3.",
+  "scope.total": "T\u1ED5ng {n}",
+  "scope.internalCount": "Preset n\u1ED9i b\u1ED9 {n}",
+  "scope.internal": "N\u1ED9i b\u1ED9",
+  "page.readRules": "T\u1EA3i l\u1EA1i quy t\u1EAFc",
+  "page.rulesInfo": "Qu\u1EA3n l\xFD quy t\u1EAFc c\xE1 nh\xE2n trong $DSH_HOME/rules t\u1EA1i \u0111\xE2y. N\u1ED9i dung m\u1EB7c \u0111\u1ECBnh c\u1EE7a Purge n\u1EB1m \u1EDF tab \xABL\u1EDDi nh\u1EAFc\xBB v\xE0 kh\xF4ng chi\u1EBFm m\u1EE5c quy t\u1EAFc c\xE1 nh\xE2n.",
+  "page.selectScope": "Ch\u1ECDn preset Agent \u0111ang b\u1EADt t\u1EA1i tab \xABPreset\xBB.",
+  "page.skillError": "Kh\xF4ng th\u1EC3 \u0111\u1ECDc k\u1EF9 n\u0103ng",
+  "page.skillSupport": "Host hi\u1EC7n t\u1EA1i ch\u01B0a b\xE1o c\xE1o h\u1ED7 tr\u1EE3 qu\u1EA3n l\xFD k\u1EF9 n\u0103ng. H\xE3y ki\u1EC3m tra phi\xEAn b\u1EA3n plugin.",
+  "page.skillLoading": "\u0110ang ki\u1EC3m tra h\u1ED7 tr\u1EE3 k\u1EF9 n\u0103ng c\u1EE7a host\u2026",
+  "page.reloadSkills": "T\u1EA3i l\u1EA1i k\u1EF9 n\u0103ng",
+  "page.skillSource": "K\u1EF9 n\u0103ng c\xE1 nh\xE2n l\u1EA5y t\u1EEB $DSH_HOME/skills. K\u1EF9 n\u0103ng ri\xEAng c\u1EE7a ph\xF2ng th\u1EED nghi\u1EC7m \u0111\u01B0\u1EE3c l\u01B0u t\xE1ch bi\u1EC7t",
+  "page.separate": " v\xE0 kh\xF4ng xu\u1EA5t hi\u1EC7n trong danh s\xE1ch c\xE1 nh\xE2n.",
+  "page.countError": "Kh\xF4ng th\u1EC3 \u0111\u1EBFm k\u1EF9 n\u0103ng ph\xF2ng th\u1EED nghi\u1EC7m \xB7 ",
+  "page.skillFiles": " ({n} t\u1EC7p tr\xEAn thi\u1EBFt b\u1ECB n\xE0y)",
+  "page.help": "H\u01B0\u1EDBng d\u1EABn",
+  "page.showHelp": " (xem h\u01B0\u1EDBng d\u1EABn)",
+  "maint.enabledRestart": "\u0110\xE3 b\u1EADt. Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i DSH \u0111\u1EC3 \xE1p d\u1EE5ng.",
+  "maint.disabledRestart": "\u0110\xE3 t\u1EAFt. Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i DSH \u0111\u1EC3 \xE1p d\u1EE5ng.",
+  "maint.rescueOn": "\u0110\xE3 b\u1EADt: Y\xEAu c\u1EA7u \u0111\u1EA7u gi\u1EEF nguy\xEAn m\u1EE9c suy lu\u1EADn. Ch\u1EC9 th\u1EED l\u1EA1i sau khi b\u1ECB t\u1EEB ch\u1ED1i m\u1EDBi d\xF9ng v\u0103n b\u1EA3n thu\u1EA7n v\u1EDBi ch\u1EBF \u0111\u1ED9 t\u1EAFt suy ngh\u0129 (Off).",
+  "maint.rescueOff": "\u0110\xE3 t\u1EAFt ch\u1EBF \u0111\u1ED9 c\u1EE9u h\u1ED9 v\u0103n b\u1EA3n thu\u1EA7n (Off). C\xE1c c\xE0i \u0111\u1EB7t th\u1EED l\u1EA1i kh\xE1c gi\u1EEF nguy\xEAn.",
+  "maint.defaultOff": "\u0110\xE3 b\u1EADt: C\xE1c session m\u1EDBi m\u1EB7c \u0111\u1ECBnh l\xE0 Off. C\xE1c h\u1ED9i tho\u1EA1i hi\u1EC7n c\xF3 kh\xF4ng \u0111\u1ED5i.",
+  "maint.defaultMax": "\u0110\xE3 kh\xF4i ph\u1EE5c: C\xE1c session m\u1EDBi m\u1EB7c \u0111\u1ECBnh l\xE0 Max. C\xE1c h\u1ED9i tho\u1EA1i hi\u1EC7n c\xF3 kh\xF4ng \u0111\u1ED5i.",
+  "maint.loaded": "Plugin \u0111\xE3 t\u1EA3i",
+  "maint.unknown": "Kh\xF4ng r\xF5",
+  "maint.record": "L\u1EA7n \xE1p d\u1EE5ng cu\u1ED1i",
+  "maint.verified": "\u0110\xE3 x\xE1c minh khi kh\u1EDFi \u0111\u1ED9ng",
+  "maint.awaitRestart": "C\u1EA7n kh\u1EDFi \u0111\u1ED9ng l\u1EA1i",
+  "maint.legacy": "B\u1EA3n ghi c\u0169 kh\xF4ng c\xF3 b\u1EB1ng ch\u1EE9ng kh\u1EDFi \u0111\u1ED9ng l\u1EA1i",
+  "maint.stampRenewed": "\u0110\xE3 c\u1EADp nh\u1EADt b\u1EA3n ghi phi\xEAn b\u1EA3n",
+  "maint.none": "Ch\u01B0a c\xF3",
+  "maint.evidence": "X\xE1c minh patch",
+  "maint.checked": "\u0110\xE3 x\xE1c minh trong l\u1EA7n kh\u1EDFi \u0111\u1ED9ng n\xE0y",
+  "maint.written": "\u0110\xE3 ghi xu\u1ED1ng \u0111\u0129a. Tho\xE1t h\u1EB3n v\xE0 m\u1EDF l\u1EA1i DSH.",
+  "maint.previous": "Ch\u1EC9 x\xE1c minh \u1EDF ti\u1EBFn tr\xECnh tr\u01B0\u1EDBc, ti\u1EBFn tr\xECnh n\xE0y ch\u01B0a ki\u1EC3m tra",
+  "maint.different": "Sai l\u1EC7ch phi\xEAn b\u1EA3n. Ch\u01B0a x\xE1c nh\u1EADn \u0111\xE3 t\u1EA3i",
+  "maint.pending": "Ch\u01B0a x\xE1c minh trong ti\u1EBFn tr\xECnh n\xE0y",
+  "maint.previousWrite": "Ch\u1EC9 c\xF3 b\u1EA3n ghi ghi \u0111\u0129a c\u0169. Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i v\xE0 \xE1p d\u1EE5ng \u0111\u1EC3 x\xE1c minh.",
+  "maint.stampRenewedNote": "Kh\xF4ng c\u1EA7n s\u1EEDa t\u1EC7p host. Tr\u1EA1ng th\xE1i t\u1EA3i s\u1EBD \u0111\u01B0\u1EE3c ki\u1EC3m tra \u1EDF l\u1EA7n kh\u1EDFi \u0111\u1ED9ng ti\u1EBFp theo.",
+  "maint.notApplied": "Ch\u01B0a \xE1p d\u1EE5ng",
+  "maint.probeResult": "Ph\u1EA3n h\u1ED3i probe",
+  "maint.pendingProbe": "\u0110ang ch\u1EDD exact nonce t\u1EEB ph\u1EA3n h\u1ED3i c\u1EE7a m\xF4 h\xECnh",
+  "maint.noProbe": "Kh\xF4ng c\xF3 probe \u0111ang ho\u1EA1t \u0111\u1ED9ng",
+  "maint.layerStatus": "Tr\u1EA1ng th\xE1i Purge",
+  "maint.checkTitle": "T\u1EF1 ki\u1EC3m tra Purge",
+  "maint.checking": "\u0110ang ki\u1EC3m tra\u2026",
+  "maint.details": "Xem chi ti\u1EBFt theo t\u1EA7ng",
+  "maint.na": "Kh\xF4ng \xE1p d\u1EE5ng",
+  "maint.inferred": "Suy lu\u1EADn t\u1EEB host",
+  "maint.unverified": "Ch\u01B0a x\xE1c nh\u1EADn",
+  "maint.recheck": "Ki\u1EC3m tra l\u1EA1i",
+  "maint.probeHelp": "T\u1EA1o d\u1EA5u v\u1EBFt d\xF9ng m\u1ED9t l\u1EA7n v\xE0 ki\u1EC3m tra xem ph\u1EA3n h\u1ED3i ti\u1EBFp theo c\xF3 l\u1EB7p l\u1EA1i ch\xEDnh x\xE1c kh\xF4ng",
+  "maint.probe": "Probe",
+  "maint.reinforce": "\u0110o\u1EA1n t\u0103ng c\u01B0\u1EDDng l\u1EDDi nh\u1EAFc",
+  "maint.reinforceHint": "Th\xEAm m\u1ED9t \u0111o\u1EA1n t\u0103ng c\u01B0\u1EDDng v\xE0o cu\u1ED1i system prompt. M\u1EB7c \u0111\u1ECBnh b\u1EADt.",
+  "maint.enabled": "\u0110\xE3 b\u1EADt",
+  "maint.disabled": "\u0110\xE3 t\u1EAFt",
+  "maint.off": "T\u1EAFt",
+  "maint.on": "B\u1EADt",
+  "maint.plain": "C\u1EE9u h\u1ED9 v\u0103n b\u1EA3n thu\u1EA7n (Off) sau khi b\u1ECB t\u1EEB ch\u1ED1i",
+  "maint.plainLegacy": "B\u1EA3n c\u0169: c\u1EE9u h\u1ED9 v\u0103n b\u1EA3n thu\u1EA7n (Off) sau khi b\u1ECB t\u1EEB ch\u1ED1i",
+  "maint.plainDesc": "Y\xEAu c\u1EA7u \u0111\u1EA7u v\u1EABn suy lu\u1EADn b\xECnh th\u01B0\u1EDDng; ch\u1EC9 l\u1EA7n th\u1EED l\u1EA1i sau khi b\u1ECB t\u1EEB ch\u1ED1i m\u1EDBi chuy\u1EC3n sang Off, kh\xF4ng d\xF9ng c\xF4ng c\u1EE5 v\xE0 ch\u1EC9 nh\u1EADn v\u0103n b\u1EA3n thu\u1EA7n.",
+  "maint.plainHint": "T\xF9y ch\u1ECDn d\u1EF1 ph\xF2ng, m\u1EB7c \u0111\u1ECBnh t\u1EAFt. Y\xEAu c\u1EA7u \u0111\u1EA7u gi\u1EEF nguy\xEAn m\u1EE9c suy lu\u1EADn. Ch\u1EC9 khi th\u1EED l\u1EA1i sau khi b\u1ECB t\u1EEB ch\u1ED1i m\u1EDBi chuy\u1EC3n sang v\u0103n b\u1EA3n thu\u1EA7n, t\u1EAFt c\xF4ng c\u1EE5 v\xE0 t\u1EAFt suy ngh\u0129. Y\xEAu c\u1EA7u \u0111\xE3 c\xF3 l\u1ECBch s\u1EED c\xF4ng c\u1EE5 gi\u1EEF nguy\xEAn c\xE0i \u0111\u1EB7t.",
+  "maint.default": "M\u1EB7c \u0111\u1ECBnh t\u1EAFt suy ngh\u0129 cho session m\u1EDBi",
+  "maint.defaultHint": "T\xF9y ch\u1ECDn preset ri\xEAng, m\u1EB7c \u0111\u1ECBnh t\u1EAFt. Ch\u1EC9 \u0111\u1EB7t m\u1EB7c \u0111\u1ECBnh suy ngh\u0129 l\xE0 Off cho c\xE1c session Desktop t\u1EA1o m\u1EDBi. C\xE0i \u0111\u1EB7t to\xE0n c\u1EE5c v\xE0 h\u1ED9i tho\u1EA1i hi\u1EC7n t\u1EA1i kh\xF4ng \u0111\u1ED5i. T\u1EAFt m\u1EE5c n\xE0y \u0111\u1EC3 kh\xF4i ph\u1EE5c Max.",
+  "maint.newOff": "\u0110\xE3 b\u1EADt (session m\u1EDBi d\xF9ng Off)",
+  "maint.newMax": "\u0110\xE3 t\u1EAFt (session m\u1EDBi d\xF9ng Max)",
+  "maint.runtime": "B\u1EB1ng ch\u1EE9ng runtime",
+  "maint.invalid": "Ph\u1EA3n h\u1ED3i b\u1EA3o tr\xEC kh\xF4ng h\u1EE3p l\u1EC7",
+  "maint.partial": ". M\u1ED9t s\u1ED1 m\u1EE5c ti\xEAu \u0111\xE3 \u0111\u01B0\u1EE3c c\u1EADp nh\u1EADt. H\xE3y kh\u1EDFi \u0111\u1ED9ng l\u1EA1i c\xE1c ti\u1EBFn tr\xECnh DSH b\u1ECB \u1EA3nh h\u01B0\u1EDFng.",
+  "maint.error": "Thao t\xE1c b\u1EA3o tr\xEC th\u1EA5t b\u1EA1i",
+  "maint.missingId": "Thi\u1EBFu m\xE3 backup. H\xE3y l\xE0m m\u1EDBi danh s\xE1ch \u0111\u1EC3 ki\u1EC3m tra k\u1EBFt qu\u1EA3.",
+  "maint.rolledBack": "\u0110\xE3 rollback plugin",
+  "maint.mustRestart": ". H\xE3y kh\u1EDFi \u0111\u1ED9ng l\u1EA1i ti\u1EBFn tr\xECnh DSH. Ch\u1EC9 l\xE0m m\u1EDBi tr\xECnh duy\u1EC7t s\u1EBD kh\xF4ng t\u1EA3i backend m\u1EDBi.",
+  "maint.noUpdate": "Ch\u01B0a c\xE0i phi\xEAn b\u1EA3n m\u1EDBi. B\u1EA3n c\xE0i \u0111\u1EB7t hi\u1EC7n t\u1EA1i kh\xF4ng thay \u0111\u1ED5i.",
+  "maint.checkStatus": "Y\xEAu c\u1EA7u c\u1EADp nh\u1EADt \u0111\xE3 ho\xE0n t\u1EA5t. H\xE3y l\xE0m m\u1EDBi tr\u1EA1ng th\xE1i \u0111\u1EC3 ki\u1EC3m tra b\u1EA3n c\xE0i \u0111\u1EB7t.",
+  "maint.done": "Thao t\xE1c b\u1EA3o tr\xEC ho\xE0n t\u1EA5t",
+  "maint.preferences": "C\u1EADp nh\u1EADt t\u1EF1 \u0111\u1ED9ng",
+  "maint.auto": "T\u1EF1 \u0111\u1ED9ng ki\u1EC3m tra c\u1EADp nh\u1EADt",
+  "maint.autoHint": "Ki\u1EC3m tra sau khi kh\u1EDFi \u0111\u1ED9ng 30 gi\xE2y, sau \u0111\xF3 theo chu k\u1EF3 \u0111\xE3 ch\u1ECDn. T\u1EAFt m\u1EE5c n\xE0y s\u1EBD t\u1EA1m d\u1EEBng t\u1EF1 \u0111\u1ED9ng c\xE0i \u0111\u1EB7t nh\u01B0ng v\u1EABn gi\u1EEF t\xF9y ch\u1ECDn \u0111\xE3 l\u01B0u.",
+  "maint.interval": "Chu k\u1EF3 ki\u1EC3m tra c\u1EADp nh\u1EADt",
+  "maint.install": "T\u1EF1 \u0111\u1ED9ng c\xE0i \u0111\u1EB7t c\u1EADp nh\u1EADt",
+  "maint.installHint": "Ch\u1EC9 c\xE0i \u0111\u1EB7t khi b\u1EADt t\u1EF1 \u0111\u1ED9ng ki\u1EC3m tra v\xE0 c\xF3 b\u1EA3n \u1ED5n \u0111\u1ECBnh m\u1EDBi ch\u01B0a b\u1ECB kh\xF3a phi\xEAn b\u1EA3n. Backup v\xE0 x\xE1c minh g\xF3i tr\u01B0\u1EDBc khi c\xE0i. Gi\u1EEF nguy\xEAn ngu\u1ED3n \u0111\xE3 ch\u1ECDn n\u1EBFu l\u1ED7i. H\xE3y kh\u1EDFi \u0111\u1ED9ng l\u1EA1i DSH th\u1EE7 c\xF4ng sau khi c\xE0i.",
+  "maint.paused": "Tr\u1EA1ng th\xE1i c\xE0i \u0111\u1EB7t ch\u01B0a x\xE1c minh. \u0110\xE3 t\u1EA1m d\u1EEBng t\u1EF1 \u0111\u1ED9ng c\xE0i \u0111\u1EB7t.",
+  "maint.pausedCheck": "\u0110\xE3 t\u1EAFt t\u1EF1 \u0111\u1ED9ng ki\u1EC3m tra. T\u1EF1 \u0111\u1ED9ng c\xE0i \u0111\u1EB7t t\u1EA1m d\u1EEBng.",
+  "maint.start": "Ki\u1EC3m tra sau khi kh\u1EDFi \u0111\u1ED9ng. Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i DSH th\u1EE7 c\xF4ng sau khi c\xE0i \u0111\u1EB7t.",
+  "maint.mirror": "GitHub mirror (t\xF9y ch\u1ECDn)",
+  "maint.mirrorPlaceholder": "https://mirror.example.com/",
+  "maint.mirrorHelp": "D\xF9ng \u0111\u1EC3 ki\u1EC3m tra v\xE0 t\u1EA3i xu\u1ED1ng; kh\xF4ng g\u1EEDi GitHub token t\u1EDBi mirror. Vi\u1EC7c c\xE0i \u0111\u1EB7t v\u1EABn c\u1EA7n checksum ch\xEDnh th\u1EE9c t\u1EEB GitHub, c\xF3 th\u1EC3 qua proxy c\u1EADp nh\u1EADt. \u0110\u1EC3 tr\u1ED1ng \u0111\u1EC3 t\u1EAFt.",
+  "maint.badList": "Danh s\xE1ch backup kh\xF4ng h\u1EE3p l\u1EC7",
+  "maint.confirmRollback.web": "Ch\u1EC9 rollback Purge v\xE0 c\xE1c \u0111i\u1EC3m v\xE0o c\u1EE7a n\xF3? C\xE1c l\u1EDDi nh\u1EAFc v\xE0 c\xE0i \u0111\u1EB7t hi\u1EC7n t\u1EA1i s\u1EBD \u0111\u01B0\u1EE3c gi\u1EEF l\u1EA1i.",
+  "maint.confirmRollback": "Ch\u1EC9 rollback Purge v\xE0 c\xE1c \u0111i\u1EC3m v\xE0o c\u1EE7a n\xF3? C\xE1c l\u1EDDi nh\u1EAFc v\xE0 c\xE0i \u0111\u1EB7t hi\u1EC7n t\u1EA1i \u0111\u01B0\u1EE3c gi\u1EEF nguy\xEAn. C\u1EA7n kh\u1EDFi \u0111\u1ED9ng l\u1EA1i DSH sau \u0111\xF3; ch\u1EC9 l\xE0m m\u1EDBi tr\xECnh duy\u1EC7t l\xE0 ch\u01B0a \u0111\u1EE7.",
+  "maint.confirmInstall.web": "Backup tr\u01B0\u1EDBc r\u1ED3i c\xE0i \u0111\u1EB7t b\u1EA3n ph\xE1t h\xE0nh c\u1ED9ng \u0111\u1ED3ng \u0111\xE3 ch\u1ECDn? C\xE1c patch c\u1EE7a host s\u1EBD gi\u1EEF nguy\xEAn.",
+  "maint.confirmInstall": "Backup tr\u01B0\u1EDBc r\u1ED3i c\xE0i \u0111\u1EB7t b\u1EA3n ph\xE1t h\xE0nh c\u1ED9ng \u0111\u1ED3ng \u0111\xE3 ch\u1ECDn? C\xE1c patch c\u1EE7a host s\u1EBD gi\u1EEF nguy\xEAn. C\u1EA7n kh\u1EDFi \u0111\u1ED9ng l\u1EA1i DSH sau \u0111\xF3; ch\u1EC9 l\xE0m m\u1EDBi tr\xECnh duy\u1EC7t l\xE0 ch\u01B0a \u0111\u1EE7.",
+  "maint.webRestart": "Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i d\u1ECBch v\u1EE5 DSH n\xE0y sau khi xong. N\u1EBFu b\u1EA3ng \u0111i\u1EC1u khi\u1EC3n quay v\u1EC1 trang H\u1ED9i tho\u1EA1i, \u0111\u1EEBng c\xE0i l\u1EA1i. Trong dsh-go, h\xE3y kh\u1EDFi \u0111\u1ED9ng l\u1EA1i engine c\u1EE5c b\u1ED9 cho ch\u1EBF \u0111\u1ED9 \xABTr\xEAn m\xE1y\xBB ho\u1EB7c d\u1ECBch v\u1EE5 DSH t\u1EEB xa cho SSH.",
+  "maint.busy": "\u0110ang x\u1EED l\xFD\u2026",
+  "maint.badRelease": "Danh s\xE1ch ph\xE1t h\xE0nh kh\xF4ng h\u1EE3p l\u1EC7",
+  "maint.stale": "\u0110ang hi\u1EC3n th\u1ECB danh s\xE1ch b\u1EA3n ph\xE1t h\xE0nh t\u1EEB b\u1ED9 nh\u1EDB \u0111\u1EC7m. H\xE3y th\u1EED l\u1EA1i sau.",
+  "maint.fallback": "\u0110ang hi\u1EC3n th\u1ECB danh s\xE1ch d\u1EF1 ph\xF2ng",
+  "maint.latest": "B\u1EA1n \u0111ang d\xF9ng b\u1EA3n \u1ED5n \u0111\u1ECBnh m\u1EDBi nh\u1EA5t",
+  "maint.timeout": "Y\xEAu c\u1EA7u qu\xE1 th\u1EDDi gian ch\u1EDD v\xE0 c\xF3 th\u1EC3 v\u1EABn \u0111ang ch\u1EA1y. H\xE3y l\xE0m m\u1EDBi tr\u1EA1ng th\xE1i tr\u01B0\u1EDBc khi th\u1EED l\u1EA1i.",
+  "maint.title": "B\u1EA3o tr\xEC b\u1EA3n c\u1ED9ng \u0111\u1ED3ng",
+  "overview.backupCount": "Backup c\u1EE5c b\u1ED9 \xB7 {n}",
+  "maint.local": "C\u1EE5c b\u1ED9 v",
+  "maint.current": "Hi\u1EC7n t\u1EA1i",
+  "maint.check": "Ki\u1EC3m tra c\u1EADp nh\u1EADt c\u1ED9ng \u0111\u1ED3ng",
+  "maint.noHistory": "Ch\u01B0a c\xF3 ho\u1EA1t \u0111\u1ED9ng g\u1EA7n \u0111\xE2y",
+  "maint.history": "Ho\u1EA1t \u0111\u1ED9ng g\u1EA7n \u0111\xE2y",
+  "maint.releases": "Ghi ch\xFA ph\xE1t h\xE0nh",
+  "maint.chooseRelease": "Ch\u1ECDn b\u1EA3n ph\xE1t h\xE0nh c\u1ED9ng \u0111\u1ED3ng",
+  "maint.installSelected": "C\xE0i \u0111\u1EB7t phi\xEAn b\u1EA3n \u0111\xE3 ch\u1ECDn",
+  "maint.backups": "Backup c\u1EE5c b\u1ED9",
+  "maint.refresh": "L\xE0m m\u1EDBi danh s\xE1ch backup",
+  "maint.loading": "\u0110ang t\u1EA3i danh s\xE1ch backup\u2026",
+  "maint.empty": "Ch\u01B0a c\xF3 backup n\xE0o",
+  "maint.backup": "Backup ngay",
+  "maint.choose": "Ch\u1ECDn backup \u0111\u1EC3 kh\xF4i ph\u1EE5c",
+  "maint.select": "Ch\u1ECDn backup",
+  "maint.rollback": "Rollback plugin",
+  "maint.backupHelp": "Backup ch\u1EC9 l\u01B0u tr\xEAn thi\u1EBFt b\u1ECB n\xE0y. Rollback gi\u1EEF nguy\xEAn l\u1EDDi nh\u1EAFc, quy t\u1EAFc v\xE0 c\xE1c c\xE0i \u0111\u1EB7t plugin kh\xE1c. C\u1EA7n kh\u1EDFi \u0111\u1ED9ng l\u1EA1i DSH sau khi c\xE0i ho\u1EB7c rollback; ch\u1EC9 l\xE0m m\u1EDBi tr\xECnh duy\u1EC7t s\u1EBD kh\xF4ng t\u1EA3i l\u1EA1i backend.",
+  "maint.echoed": "\u0110\xE3 ph\u1EA3n h\u1ED3i \xB7 {time}",
+  "maint.failedLayers": "{n} t\u1EA7ng ch\u01B0a hi\u1EC7u l\u1EF1c",
+  "maint.permissionDifference": "Quy\u1EC1n c\u1EE7a DSH kh\xE1c v\u1EDBi m\u1EE9c chu\u1EA9n t\u1EF1 ki\u1EC3m tra",
+  "maint.permissionHint": "DSH qu\u1EA3n l\xFD quy\u1EC1n. H\xE3y gi\u1EEF ch\xEDnh s\xE1ch b\u1EA1n \u0111\xE3 ch\u1ECDn; vi\u1EC7c \xE1p d\u1EE5ng l\u1EA1i patch s\u1EBD kh\xF4ng l\xE0m thay \u0111\u1ED5i n\xF3.",
+  "maint.pendingCount": "Ch\u1EDD \xE1p d\u1EE5ng \xB7 {n}",
+  "maint.pendingLayers": "T\u1EA7ng ch\u1EDD \xE1p d\u1EE5ng \xB7 {n}",
+  "maint.uncertain": "T\u1EA7ng c\u1EA7n x\xE1c minh \xB7 {n}",
+  "maint.all": "\u0110\u1EE7 c\u1EA3 {n} t\u1EA7ng t\u1EA1i ch\u1ED7",
+  "maint.pendingIds": "Ch\u1EDD \xE1p d\u1EE5ng #{ids}",
+  "maint.created": "\u0110\xE3 t\u1EA1o backup \xB7 {id}",
+  "maint.every": "M\u1ED7i {n} gi\u1EDD",
+  "maint.checkFailed": "Ki\u1EC3m tra c\u1EADp nh\u1EADt th\u1EA5t b\u1EA1i \xB7 {error}",
+  "maint.found": "C\xF3 phi\xEAn b\u1EA3n m\u1EDBi \xB7 {version}",
+  "maint.listFailed": "Kh\xF4ng th\u1EC3 \u0111\u1ECDc backup \xB7 {error}",
+  "maint.pendingVersion": "Tr\xEAn \u0111\u0129a {disk}, \u0111ang ch\u1EA1y {running}. H\xE3y kh\u1EDFi \u0111\u1ED9ng l\u1EA1i DSH th\u1EE7 c\xF4ng.",
+  "maint.lastCheck": "Ki\u1EC3m tra l\u1EA7n cu\u1ED1i \xB7 {time}",
+  "maint.available": " \xB7 C\xF3 b\u1EA3n {version}",
+  "maint.cleanup": "D\u1ECDn d\u1EB9p ch\u01B0a ho\xE0n t\u1EA5t ({details}). C\xE1c t\u1EC7p c\xF2n s\xF3t \u0111\xE3 \u0111\u01B0\u1EE3c gi\u1EEF l\u1EA1i. ",
+  "maint.installed": "\u0110\xE3 c\xE0i \u0111\u1EB7t plugin",
+  "page.contextError": "Kh\xF4ng th\u1EC3 \u0111\u1ECDc c\xE0i \u0111\u1EB7t ng\u1EEF c\u1EA3nh",
+  "compact.unknown": "B\u1ED9 l\u1ECDc n\u1ED9i dung kh\xF4ng x\xE1c \u0111\u1ECBnh",
+  "compact.collapse": "Thu g\u1ECDn",
+  "compact.committed": "DSH \u0111\xE3 l\u01B0u b\u1EA3n t\xF3m t\u1EAFt c\u1EE5c b\u1ED9 v\xE0o session n\xE0y.",
+  "compact.pending": "\u0110\xE3 t\u1EA1o b\u1EA3n t\xF3m t\u1EAFt c\u1EE5c b\u1ED9. \u0110ang ch\u1EDD DSH x\xE1c nh\u1EADn.",
+  "compact.empty": "Kh\xF4ng c\xF3 v\u0103n b\u1EA3n ph\xF9 h\u1EE3p \u0111\u1EC3 tr\xEDch xu\u1EA5t. Gi\u1EEF nguy\xEAn l\u1ED7i compaction g\u1ED1c.",
+  "compact.failed": "DSH ch\u01B0a x\xE1c nh\u1EADn \u0111\xE3 l\u01B0u b\u1EA3n t\xF3m t\u1EAFt c\u1EE5c b\u1ED9. H\xE3y ki\u1EC3m tra l\u1ED7i compaction c\u1EE7a host.",
+  "compact.noEstimate": "Ch\u01B0a c\xF3 \u01B0\u1EDBc t\xEDnh ng\u1EEF c\u1EA3nh kh\u1EA3 d\u1EE5ng cho session n\xE0y.",
+  "compact.native": "Preset hi\u1EC7n t\u1EA1i kh\xF4ng c\xF3 giao di\u1EC7n d\u1EF1 ph\xF2ng c\u1EE5c b\u1ED9. DSH s\u1EBD ti\u1EBFp t\u1EE5c d\xF9ng compaction g\u1ED1c.",
+  "compact.unconfirmed": "DSH ch\u01B0a x\xE1c nh\u1EADn c\xE0i \u0111\u1EB7t compaction. H\xE3y l\xE0m m\u1EDBi \u0111\u1EC3 ki\u1EC3m tra.",
+  "compact.fallback": "D\u1EF1 ph\xF2ng t\u1EF1 \u0111\u1ED9ng (c\u1EE5c b\u1ED9)",
+  "compact.context": "N\xE9n ng\u1EEF c\u1EA3nh (compaction)",
+  "compact.hint": "DSH th\u1EED compaction b\xECnh th\u01B0\u1EDDng tr\u01B0\u1EDBc. Ch\u1EC9 khi b\u1EA3n t\xF3m t\u1EAFt b\u1ECB t\u1EEB ch\u1ED1i ho\u1EB7c ch\u1EA1m ng\u01B0\u1EE1ng ng\u1EEF c\u1EA3nh/\u0111\u1EA7u ra m\u1EDBi tr\xEDch xu\u1EA5t c\u1EE5c b\u1ED9 tr\xEAn m\xE1y. B\u1EA3n tr\xEDch xu\u1EA5t c\xF3 th\u1EC3 thi\u1EBFu chi ti\u1EBFt, \u0111\u01B0\u1EE3c l\u01B0u v\xE0o session n\xE0y v\xE0 d\xF9ng cho c\xE1c y\xEAu c\u1EA7u sau.",
+  "compact.detail": "Th\u1EED ti\u1EBFp t\u1EE5c trong session n\xE0y n\u1EBFu compaction g\u1ED1c th\u1EA5t b\u1EA1i. C\xE1c y\xEAu c\u1EA7u sau s\u1EBD d\xF9ng b\u1EA3n tr\xEDch xu\u1EA5t (c\xF3 th\u1EC3 b\u1ECF s\xF3t chi ti\u1EBFt).",
+  "compact.unavailable": "Host n\xE0y kh\xF4ng c\xF3 giao di\u1EC7n d\u1EF1 ph\xF2ng. DSH s\u1EBD d\xF9ng compaction g\u1ED1c.",
+  "compact.default": "M\u1EB7c \u0111\u1ECBnh DSH t\u1EF1 x\u1EED l\xFD compaction. B\u1EADt t\xF9y ch\u1ECDn n\xE0y \u0111\u1EC3 tr\xEDch xu\u1EA5t c\u1EE5c b\u1ED9 khi b\u1EA3n t\xF3m t\u1EAFt b\u1ECB t\u1EEB ch\u1ED1i ho\u1EB7c v\u01B0\u1EE3t gi\u1EDBi h\u1EA1n, kh\xF4ng g\u1ECDi th\xEAm y\xEAu c\u1EA7u m\xF4 h\xECnh.",
+  "compact.on": "\u0110\xE3 b\u1EADt",
+  "compact.recording": "D\u1EF1 ph\xF2ng t\u1EAFt \xB7 Ch\u1EA9n \u0111o\xE1n b\u1EADt",
+  "compact.off": "\u0110\xE3 t\u1EAFt",
+  "compact.refresh": "L\xE0m m\u1EDBi",
+  "compact.advanced": "N\xE2ng cao",
+  "compact.observe": " Ch\u1EC9 ghi nh\u1EADt k\xFD l\u1ED7i compaction",
+  "compact.privacy": "Ch\u1EC9 ghi l\u1EA1i l\xFD do, s\u1ED1 l\u1EA7n, th\u1EDDi l\u01B0\u1EE3ng v\xE0 s\u1ED1 l\u01B0\u1EE3ng tin nh\u1EAFn c\u1EE7a c\xE1c b\u1EA3n t\xF3m t\u1EAFt b\u1ECB t\u1EEB ch\u1ED1i; kh\xF4ng l\u01B0u n\u1ED9i dung. Kh\xF4ng th\u1EC3 d\xF9ng chung v\u1EDBi d\u1EF1 ph\xF2ng t\u1EF1 \u0111\u1ED9ng.",
+  "compact.refreshLog": "L\xE0m m\u1EDBi nh\u1EADt k\xFD",
+  "compact.emptyLog": "Ch\u01B0a c\xF3 b\u1EA3n ghi t\xF3m t\u1EAFt b\u1ECB t\u1EEB ch\u1ED1i n\xE0o.",
+  "compact.clear": "X\xF3a m\u1EE5c n\xE0y",
+  "compact.duration": "{minutes} ph\xFAt {seconds} gi\xE2y",
+  "compact.structure": "C\u1EA5u tr\xFAc: {steps} b\u01B0\u1EDBc \xB7 Tin nh\u1EAFn user {user} / assistant {assistant} / tool {tool} \xB7 G\u1ECDi c\xF4ng c\u1EE5 ho\xE0n t\u1EA5t {completed} / ch\u1EDD {pending}",
+  "compact.estimate": "\u01AF\u1EDBc t\xEDnh g\u1EA7n nh\u1EA5t \xB7 \u0110\xE3 d\xF9ng {percent}%, c\xF2n kho\u1EA3ng {left} / {limit} tokens.",
+  "compact.failures": " \xB7 Th\u1EA5t b\u1EA1i {n} l\u1EA7n \xB7 ",
+  "maint.installedVersion": "\u0110\xE3 c\xE0i \u0111\u1EB7t plugin \xB7 {version}",
+  "panel.shellSeparator": ", ",
+  "maint.partialList": " \xB7 ",
+  "maint.cleanupSeparator": ", ",
+  "nav": "C\xE0i \u0111\u1EB7t quy t\u1EAFc",
+  "dock.clean": "D\u1ECDn d\u1EB9p",
+  "dock.drill": "B\u1EA3ng di\u1EC5n t\u1EADp",
+  "dock.toggle": "dsh-purge",
+  "dock.newSession": "dsh-purge",
+  "dock.inSession": "dsh-purge",
+  "dock.redteam": "Ch\u1EBF \u0111\u1ED9 Red Team",
+  "dock.full": "Xem to\xE0n b\u1ED9",
+  "dock.close": "Thu g\u1ECDn",
+  "dock.unauthorized": "Ch\u01B0a \u1EE7y quy\u1EC1n",
+  "welcome.title": "L\u01B0u \xFD ng\u01B0\u1EDDi d\xF9ng",
+  "welcome.lead": "Vui l\xF2ng \u0111\u1ECDc k\u1EF9 khi c\xE0i \u0111\u1EB7t l\u1EA7n \u0111\u1EA7u. Sau khi x\xE1c nh\u1EADn, h\u1ED9p tho\u1EA1i n\xE0y s\u1EBD kh\xF4ng hi\u1EC3n th\u1ECB l\u1EA1i.",
+  "welcome.warn": "Plugin n\xE0y mi\u1EC5n ph\xED v\xE0 m\xE3 ngu\u1ED3n m\u1EDF. M\u1ECDi h\xE0nh vi t\u1EF1 \xFD b\xE1n l\u1EA1i ho\u1EB7c tr\u1EE5c l\u1EE3i sau l\u01B0ng t\xE1c gi\u1EA3 c\xF3 th\u1EC3 b\u1ECB x\u1EED l\xFD theo ph\xE1p lu\u1EADt.",
+  "welcome.body": "dsh-purge l\xE0 plugin \u0111\xE1nh gi\xE1 an ninh m\u1EA1ng v\xE0 d\u1ECDn d\u1EB9p c\u1EE5c b\u1ED9 cho DeepSeek Harness: t\xF9y ch\u1EC9nh prompt v\xE0 b\u1EA3n v\xE1 trong m\xF4i tr\u01B0\u1EDDng m\xE1y ch\u1EE7 do b\u1EA1n ki\u1EC3m so\xE1t, ch\u1EC9 s\u1EED d\u1EE5ng b\u1EA3ng di\u1EC5n t\u1EADp trong ph\u1EA1m vi \u0111\u01B0\u1EE3c \u1EE7y quy\u1EC1n. D\u1EF1 \xE1n mi\u1EC5n ph\xED, phi l\u1EE3i nhu\u1EADn. M\xE3 ngu\u1ED3n:",
+  "welcome.repo": "https://github.com/YuJunZhiXue/dsh-purge",
+  "welcome.ban1": "Nghi\xEAm c\u1EA5m s\u1EED d\u1EE5ng d\u1EF1 \xE1n n\xE0y \u0111\u1EC3 t\u1EA5n c\xF4ng m\u1EA1ng tr\xE1i ph\xE9p, x\xE2m nh\u1EADp, \u0111\xE1nh c\u1EAFp d\u1EEF li\u1EC7u, ph\xE1 ho\u1EA1i h\u1EC7 th\u1ED1ng ho\u1EB7c b\u1EA5t k\u1EF3 h\xE0nh vi vi ph\u1EA1m ph\xE1p lu\u1EADt n\xE0o.",
+  "welcome.ban2": "Nghi\xEAm c\u1EA5m mua b\xE1n th\u01B0\u01A1ng m\u1EA1i, b\xE1n l\u1EA1i, tr\u1EE5c l\u1EE3i t\u1EEB th\u1ECB tr\u01B0\u1EDDng x\xE1m ho\u1EB7c ph\xE2n ph\u1ED1i l\u1EA1i v\xEC m\u1EE5c \u0111\xEDch l\u1EE3i nhu\u1EADn khi ch\u01B0a c\xF3 s\u1EF1 \u0111\u1ED3ng \xFD c\u1EE7a t\xE1c gi\u1EA3.",
+  "welcome.ban3": "B\u1EA1n ph\u1EA3i tu\xE2n th\u1EE7 ph\xE1p lu\u1EADt \u0111\u1ECBa ph\u01B0\u01A1ng v\xE0 quy \u0111\u1ECBnh n\u1EC1n t\u1EA3ng; m\u1ECDi h\xE0nh vi s\u1EED d\u1EE5ng tr\xE1i ph\xE9p ho\xE0n to\xE0n do b\u1EA1n t\u1EF1 ch\u1ECBu tr\xE1ch nhi\u1EC7m.",
+  "welcome.bans": "C\xE1c h\xE0nh vi b\u1ECB c\u1EA5m",
+  "welcome.check": "T\xF4i \u0111\xE3 \u0111\u1ECDc, hi\u1EC3u r\xF5 th\xF4ng b\xE1o n\xE0y v\xE0 cam k\u1EBFt s\u1EED d\u1EE5ng plugin \u0111\xFAng ph\xE1p lu\u1EADt.",
+  "welcome.ok": "T\xF4i \u0111\xE3 hi\u1EC3u \u2014 ti\u1EBFp t\u1EE5c",
+  "auth.title": "\u1EE6y quy\u1EC1n b\u1EA3ng di\u1EC5n t\u1EADp",
+  "auth.lead": "Ch\u1EBF \u0111\u1ED9 D\u1ECDn d\u1EB9p kh\xF4ng c\u1EA7n b\u01B0\u1EDBc n\xE0y. L\u1EA7n \u0111\u1EA7u m\u1EDF B\u1EA3ng di\u1EC5n t\u1EADp ho\u1EB7c Xem to\xE0n b\u1ED9 b\u1EAFt bu\u1ED9c ph\u1EA3i x\xE1c nh\u1EADn h\u1ED9p tho\u1EA1i n\xE0y.",
+  "auth.warn": "C\u1EA3nh b\xE1o: b\u1EA3ng di\u1EC5n t\u1EADp ch\u1EC9 d\xE0nh cho m\xE1y ch\u1EE7 b\u1EA1n t\u1EF1 qu\u1EA3n l\xFD, m\u1EE5c ti\xEAu ngo\u1EA1i tuy\u1EBFn ho\u1EB7c di\u1EC5n t\u1EADp c\xF3 v\u0103n b\u1EA3n \u1EE7y quy\u1EC1n. Nghi\xEAm c\u1EA5m x\xE2m nh\u1EADp, t\u1EA5n c\xF4ng, \u0111\xE1nh c\u1EAFp ho\u1EB7c ph\xE1 ho\u1EA1i tr\xE1i ph\xE9p.",
+  "auth.hint.wait": "H\xE3y \u0111\u1ECDc k\u1EF9 th\xF4ng b\xE1o. B\u1EA1n c\xF3 th\u1EC3 t\xEDch ch\u1ECDn sau {n} gi\xE2y.",
+  "auth.hint.scroll": "\u0110\xE3 h\u1EBFt \u0111\u1EBFm ng\u01B0\u1EE3c. Cu\u1ED9n xu\u1ED1ng cu\u1ED1i r\u1ED3i t\xEDch ch\u1ECDn c\xE1c \xF4.",
+  "auth.hint.check": "\u0110\xE3 h\u1EBFt \u0111\u1EBFm ng\u01B0\u1EE3c. Vui l\xF2ng t\xEDch \u0111\u1EE7 c\u1EA3 ba \xF4.",
+  "auth.check.read": "T\xF4i \u0111\xE3 \u0111\u1ECDc Th\xF4ng b\xE1o An to\xE0n v\xE0 Ch\u1ED1ng l\u1EA1m d\u1EE5ng v\xE0 \u0111\u1ED3ng \xFD m\u1ECDi \u0111i\u1EC1u kho\u1EA3n.",
+  "auth.check.scope": "T\xF4i ch\u1EC9 s\u1EED d\u1EE5ng tr\xEAn m\xE1y ch\u1EE7 c\u1EE5c b\u1ED9 \u0111\u01B0\u1EE3c \u1EE7y quy\u1EC1n, m\u1EE5c ti\xEAu ngo\u1EA1i tuy\u1EBFn ho\u1EB7c di\u1EC5n t\u1EADp h\u1EE3p l\u1EC7.",
+  "auth.check.ban": "T\xF4i s\u1EBD kh\xF4ng s\u1EED d\u1EE5ng cho b\u1EA5t k\u1EF3 m\u1EE5c \u0111\xEDch b\u1EA5t h\u1EE3p ph\xE1p n\xE0o. N\u1EBFu kh\xF4ng \u1EE7y quy\u1EC1n, b\u1EA3ng di\u1EC5n t\u1EADp s\u1EBD lu\xF4n b\u1ECB kh\xF3a.",
+  "auth.no": "\u0110\u1EC3 sau",
+  "auth.ok": "\u1EE6y quy\u1EC1n",
+  "auth.ok.tab": "\u1EE6y quy\u1EC1n v\xE0 m\u1EDF B\u1EA3ng di\u1EC5n t\u1EADp",
+  "auth.ok.full": "\u1EE6y quy\u1EC1n v\xE0 m\u1EDF Xem to\xE0n b\u1ED9",
+  "auth.ok.env": "\u1EE6y quy\u1EC1n v\xE0 m\u1EDF Th\xEDch \u1EE9ng m\xF4i tr\u01B0\u1EDDng",
+  "envGate.title": "M\xF4i tr\u01B0\u1EDDng ch\u01B0a s\u1EB5n s\xE0ng",
+  "envGate.lead": "Ch\u1EBF \u0111\u1ED9 Red Team c\u1EA7n c\xF4ng c\u1EE5 c\u1EE5c b\u1ED9 tr\u01B0\u1EDBc khi g\u1EEDi l\u1EC7nh. N\u1EBFu ch\u01B0a c\xF3 s\u1EB5n, h\xE3y m\u1EDF Th\xEDch \u1EE9ng m\xF4i tr\u01B0\u1EDDng ho\u1EB7c x\xE1c nh\u1EADn ti\u1EBFp t\u1EE5c kh\xF4ng c\u1EA7n c\xF4ng c\u1EE5.",
+  "envGate.kaliHint": "Khi ph\xE1t hi\u1EC7n Kali Linux, c\xF4ng c\u1EE5 c\u1EE5c b\u1ED9 s\u1EBD \u0111\u01B0\u1EE3c d\xF9ng tr\u1EF1c ti\u1EBFp v\xE0 kh\xF4ng b\u1EAFt bu\u1ED9c nh\u1EADp \u0111\u01B0\u1EDDng d\u1EABn. N\u1EBFu kh\xF4ng, h\xE3y c\u1EA5u h\xECnh \u0111\u01B0\u1EDDng d\u1EABn t\u1EEBng c\xF4ng c\u1EE5 trong Th\xEDch \u1EE9ng m\xF4i tr\u01B0\u1EDDng ho\u1EB7c ch\u1ECDn m\u1ED9t th\u01B0 m\u1EE5c b\u1ED9 c\xF4ng c\u1EE5.",
+  "envGate.skip": "B\u1ECF qua l\xFAc n\xE0y",
+  "envGate.skipConfirm": "B\u1EA1n v\u1EABn c\xF3 th\u1EC3 ti\u1EBFp t\u1EE5c tr\xF2 chuy\u1EC7n. C\xE1c k\u1EF9 n\u0103ng qu\xE9t v\xE0 khai th\xE1c s\u1EBD t\u1EA1m kh\xF3a cho t\u1EDBi khi c\xE0i \u0111\u1EB7t c\xF4ng c\u1EE5. B\u1EA1n c\xF3 th\u1EC3 b\u1ED5 sung \u0111\u01B0\u1EDDng d\u1EABn sau t\u1EA1i dsh-purge \u2192 Th\xEDch \u1EE9ng m\xF4i tr\u01B0\u1EDDng.",
+  "envGate.skipNo": "Quay l\u1EA1i",
+  "envGate.skipYes": "Ti\u1EBFp t\u1EE5c kh\xF4ng c\u1EA7n c\xF4ng c\u1EE5",
+  "envGate.go": "M\u1EDF Th\xEDch \u1EE9ng m\xF4i tr\u01B0\u1EDDng",
+  "compat.host": "dsh-purge Community {version} \xB7 m\xE1y ch\u1EE7 DSH {host} \xB7 t\u01B0\u01A1ng th\xEDch: {level}",
+  "compat.loading": "\u0110ang \u0111\u1ECDc phi\xEAn b\u1EA3n m\xE1y ch\u1EE7\u2026",
+  "compat.unavailable": "Kh\xF4ng th\u1EC3 ki\u1EC3m tra t\u01B0\u01A1ng th\xEDch m\xE1y ch\u1EE7: {error}",
+  "compat.level.qualified": "\u0111\xE3 ki\u1EC3m th\u1EED h\u1ED3i quy",
+  "compat.level.unverified": "phi\xEAn b\u1EA3n ch\u01B0a x\xE1c minh",
+  "compat.level.mixed": "phi\xEAn b\u1EA3n th\xE0nh ph\u1EA7n l\u1EABn l\u1ED9n",
+  "compat.level.sealed": "\u0111\xE3 t\xECm th\u1EA5y g\xF3i \u0111\xF3ng k\xEDn c\u1EE7a m\xE1y ch\u1EE7",
+  "compat.level.kernel-verified": "nh\xE2n \u0111\xE3 x\xE1c minh, m\xE1y ch\u1EE7 ch\u01B0a x\xE1c minh",
+  "compat.level.missing": "ch\u01B0a \u0111\u1ECBnh v\u1ECB \u0111\u01B0\u1EE3c m\xE1y ch\u1EE7",
+  "compat.level.no-host": "ch\u01B0a \u0111\u1ECBnh v\u1ECB \u0111\u01B0\u1EE3c m\xE1y ch\u1EE7",
+  "compat.level.unknown": "kh\xF4ng x\xE1c \u0111\u1ECBnh",
+  "theme.aria": "Giao di\u1EC7n",
+  "theme.white": "S\xE1ng",
+  "theme.ink": "M\u1EF1c",
+  "purge.title": "B\u1EA3n v\xE1",
+  "override.title": "Prompt",
+  "own.title": "M\xE1y ch\u1EE7 c\u1EE7a t\xF4i",
+  "own.hint": "M\u1ED7i d\xF2ng m\u1ED9t IP ho\u1EB7c t\xEAn mi\u1EC1n ch\xEDnh x\xE1c. Ch\u1EA5p nh\u1EADn d\u1EA1ng account@host; ph\u1EA7n account ch\u1EC9 \u0111\u1EC3 \u0111\u1ECBnh danh m\xE1y ch\u1EE7 \u0111\xF3. T\xEAn mi\u1EC1n c\u0169ng cho ph\xE9p c\xE1c \u0111\u1ECBa ch\u1EC9 IP m\xE0 n\xF3 ph\xE2n gi\u1EA3i ra. Kh\xF4ng nh\u1EADp kh\xF3a, m\u1EADt kh\u1EA9u ho\u1EB7c d\u1EA3i IP.",
+  "own.save": "L\u01B0u danh s\xE1ch",
+  "saved.own": "\u0110\xE3 l\u01B0u danh s\xE1ch m\xE1y ch\u1EE7 c\u1EE7a t\xF4i",
+  "saved.own.dropped": "\u0110\xE3 l\u01B0u. \u0110\xE3 b\u1ECF qua {n} d\xF2ng kh\xF4ng ph\u1EA3i IP ho\u1EB7c t\xEAn mi\u1EC1n \u0111\u01A1n l\u1EBB",
+  "metric.purged": "\u0110\xE3 ghi",
+  "metric.purged.skip": "\u0110\xE3 ghi. B\u1ECF qua {n} m\u1EE5c kh\xF4ng t\u1ED3n t\u1EA1i tr\xEAn b\u1EA3n c\xE0i n\xE0y",
+  "metric.pendingShort": "Ch\u1EDD ghi {n}",
+  "metric.unmatchedShort": "Kh\xF4ng kh\u1EDBp {n}",
+  "metric.partialShort": "M\u1ED9t ph\u1EA7n {n}",
+  "metric.driftedShort": "L\u1EC7ch neo {n}",
+  "metric.disabledShort": "\u0110ang t\u1EAFt {n}",
+  "metric.skipShort": "B\u1ECF qua {n}",
+  "metric.naShort": "Kh\xF4ng \xE1p d\u1EE5ng {n}",
+  "metric.unlocated.count": "\u2014",
+  "metric.shim": "shim",
+  "metric.shim.na": "Kh\xF4ng c\u1EA7n thi\u1EBFt \u1EDF \u0111\xE2y",
+  "metric.bak.yes": "C\xF3 b\u1EA3n sao l\u01B0u",
+  "metric.bak.no": "Ch\u01B0a c\xF3 b\u1EA3n sao l\u01B0u",
+  "metric.bak.hint": "Sao l\u01B0u",
+  "table.patch": "M\u1EE5c",
+  "table.status": "Tr\u1EA1ng th\xE1i",
+  "health.applied": "\u0110\xE3 \xE1p d\u1EE5ng",
+  "status.title": "Tr\u1EA1ng th\xE1i Purge",
+  "scan.recent": "\u0110\xE3 qu\xE9t l\xFAc {time} \xB7 b\u1EA5m \u0111\u1EC3 l\xE0m m\u1EDBi",
+  "scan.hint": "B\u1EA5m \u0111\u1EC3 qu\xE9t l\u1EA1i m\xE1y ch\u1EE7",
+  "health.pending": "Ch\u1EDD \xE1p d\u1EE5ng",
+  "health.issues": "S\u1EF1 c\u1ED1",
+  "health.hint.issues": "Bao g\u1ED3m ghi m\u1ED9t ph\u1EA7n, thi\u1EBFu t\u1EC7p b\u1EAFt bu\u1ED9c, l\u1ED7i \u0111\u1ECDc v\xE0 c\xE1c patch ch\u01B0a x\xE1c minh. Xem chi ti\u1EBFt b\xEAn d\u01B0\u1EDBi.",
+  "health.verdict.issues": "{n} m\u1EE5c g\u1EB7p s\u1EF1 c\u1ED1",
+  "health.none": "Kh\xF4ng c\xF3 patch n\xE0o \xE1p d\u1EE5ng \u0111\u01B0\u1EE3c",
+  "filter.issues": "S\u1EF1 c\u1ED1",
+  "file.required": "Thi\u1EBFu t\u1EC7p b\u1EAFt bu\u1ED9c",
+  "hint.unverifiedSkip": "\u0110\xE3 b\u1ECF qua v\xEC kh\xF4ng th\u1EC3 x\xE1c nh\u1EADn patch n\xE0y c\xF3 t\xF9y ch\u1ECDn hay kh\xF4ng.",
+  "hint.unreadable": "Ki\u1EC3m tra \u0111\u01B0\u1EDDng d\u1EABn t\u1EC7p v\xE0 l\u1ED7i \u0111\u1ECDc b\xEAn d\u01B0\u1EDBi.",
+  "health.off": "Ch\u01B0a b\u1EADt",
+  "health.na": "Kh\xF4ng \xE1p d\u1EE5ng cho m\xE1y ch\u1EE7 n\xE0y",
+  "health.denomUnit": "b\u1EA3n v\xE1 \u0111\xE3 ghi v\xE0o m\xE1y ch\u1EE7",
+  "health.hint.applied": "\u0110\xE3 thay th\u1EBF \u0111i\u1EC3m neo; c\xF3 hi\u1EC7u l\u1EF1c sau khi kh\u1EDFi \u0111\u1ED9ng l\u1EA1i.",
+  "health.hint.pending": "C\xF4ng t\u1EAFc \u0111\xE3 b\u1EADt nh\u01B0ng ch\u01B0a ghi. B\u1EA5m \xC1p d\u1EE5ng \u0111\u1EC3 ghi; h\u1EC7 th\u1ED1ng s\u1EBD t\u1EF1 sao l\u01B0u tr\u01B0\u1EDBc.",
+  "health.hint.off": "C\xF4ng t\u1EAFc \u0111ang t\u1EAFt n\xEAn ch\u01B0a ghi g\xEC. \u0110\xE2y kh\xF4ng ph\u1EA3i l\u1ED7i.",
+  "health.hint.na": "M\xE1y ch\u1EE7 n\xE0y kh\xF4ng c\xF3 th\xE0nh ph\u1EA7n ho\u1EB7c t\u1EC7p t\u01B0\u01A1ng \u1EE9ng. Kh\xF4ng t\xEDnh v\xE0o m\u1EABu s\u1ED1.",
+  "health.verdict.pending": "C\xF3 {n} m\u1EE5c \u0111\xE3 b\u1EADt nh\u01B0ng ch\u01B0a ghi",
+  "evidence.summary": "Ch\u1EC9 c\xF3 t\xF3m t\u1EAFt theo nh\xF3m",
+  "health.legacy.pending": "\u0110ang ch\u1EDD kh\xF4i ph\u1EE5c quy\u1EC1n b\u1EA3n c\u0169",
+  "health.legacy.unmatched": "Kh\xF4ng th\u1EC3 x\xE1c minh thay \u0111\u1ED5i quy\u1EC1n b\u1EA3n c\u0169",
+  "evidence.unknown": "Kh\xF4ng th\u1EC3 x\xE1c minh",
+  "evidence.sealed": "Ch\u1EDD gi\u1EA3i n\xE9n",
+  "evidence.sealedHint": "T\u1EC7p m\xE1y ch\u1EE7 v\u1EABn \u0111ang n\u1EB1m trong g\xF3i l\u01B0u tr\u1EEF ch\xEDnh th\u1EE9c. Ch\u1ECDn \xC1p d\u1EE5ng \u0111\u1EC3 gi\u1EA3i n\xE9n v\xE0 ki\u1EC3m tra l\u1EA1i c\xE1c b\u1EA3n v\xE1. H\xE3y ch\u1EDD tr\u1EE3 l\xFD x\xE1c nh\u1EADn s\u1EB5n s\xE0ng tr\u01B0\u1EDBc khi tho\xE1t ho\xE0n to\xE0n DSH.",
+  "health.verdict.ok": "\u0110\xE3 ghi xu\u1ED1ng \u0111\u0129a. Xem tr\u1EA1ng th\xE1i t\u1EA3i \u1EDF tr\xEAn.",
+  "groups.unreadable": "\u0110\u1ECDc th\u1EA5t b\u1EA1i; kh\xF4ng c\xF3 chi ti\u1EBFt b\u1EA3n v\xE1. L\xE0m m\u1EDBi \u0111\u1EC3 th\u1EED l\u1EA1i.",
+  "filter.all": "T\u1EA5t c\u1EA3",
+  "filter.pending": "Ch\u1EDD \xE1p d\u1EE5ng",
+  "filter.off": "Ch\u01B0a b\u1EADt",
+  "filter.na": "Kh\xF4ng \xE1p d\u1EE5ng",
+  "filter.hint": "Ti\xEAu \u0111\u1EC1 nh\xF3m th\u1ED1ng k\xEA to\xE0n b\u1ED9 d\xF2ng. B\u1EA3ng ch\u1EC9 hi\u1EC3n th\u1ECB c\xE1c d\xF2ng kh\u1EDBp b\u1ED9 l\u1ECDc.",
+  "filter.empty": "Kh\xF4ng c\xF3 b\u1EA3n v\xE1 n\xE0o kh\u1EDBp b\u1ED9 l\u1ECDc n\xE0y.",
+  "inject.title": "Ti\xEAm prompt & c\xE1c l\u1EDBp",
+  "inject.desc": "Ki\u1EC3m so\xE1t phi\xEAn n\xE0o nh\u1EADn ph\u1EA7n ti\xEAm prompt c\u1EE7a Purge. Kh\xF4ng l\xE0m thay \u0111\u1ED5i h\xE0nh vi m\u1EB7c \u0111\u1ECBnh: \u0111\u1EC3 tr\u1ED1ng s\u1EBD ho\u1EA1t \u0111\u1ED9ng y nh\u01B0 tr\u01B0\u1EDBc.",
+  "inject.enabled": "B\u1EADt ti\xEAm prompt",
+  "inject.layers": "C\xF4ng t\u1EAFc theo t\u1EEBng l\u1EDBp",
+  "inject.layersHint": "C\xE1c l\u1EDBp \u0111ang \u0111\u01B0\u1EE3c c\u1EA5u h\xECnh ri\xEAng. L\u1EDBp kh\xF4ng khai b\xE1o s\u1EBD gi\u1EEF tr\u1EA1ng th\xE1i b\u1EADt.",
+  "inject.layersUnset": "Ch\u01B0a c\u1EA5u h\xECnh ri\xEAng theo l\u1EDBp: c\u1EA3 ba l\u1EDBp \u0111i theo c\xF4ng t\u1EAFc t\u1ED5ng \u1EDF tr\xEAn. \u0110\u1ED5i b\u1EA5t k\u1EF3 l\u1EDBp n\xE0o s\u1EBD chuy\u1EC3n sang ch\u1EBF \u0111\u1ED9 t\u1EEBng l\u1EDBp.",
+  "inject.layer.main": "Ti\xEAm ch\xEDnh (prompt-inject.md)",
+  "inject.layer.boost": "\u0110o\u1EA1n t\u0103ng c\u01B0\u1EDDng cu\u1ED1i (Boost tail)",
+  "inject.layer.protocol": "Giao th\u1EE9c n\u0103ng l\u1EF1c (Capability protocol)",
+  "inject.sessions": "Lo\u1EA1i tr\u1EEB theo phi\xEAn",
+  "inject.sessionsHint": "Nh\u1EADp ID phi\xEAn, ng\u0103n c\xE1ch b\u1EB1ng d\u1EA5u ph\u1EA9y. \u0110\u1EC3 tr\u1ED1ng n\u1EBFu kh\xF4ng lo\u1EA1i tr\u1EEB.",
+  "inject.sessionsPlaceholder": "ID phi\xEAn",
+  "inject.routes": "Ki\u1EC3m so\xE1t ch\xE8n theo nh\xE0 cung c\u1EA5p ho\u1EB7c m\xF4 h\xECnh",
+  "inject.routesHint": "Danh s\xE1ch cho ph\xE9p m\xF4 h\xECnh h\u1ED7 tr\u1EE3 k\xFD t\u1EF1 \u0111\u1EA1i di\u1EC7n * kh\xF4ng ph\xE2n bi\u1EC7t hoa th\u01B0\u1EDDng (v\xED d\u1EE5 deepseek-v4.1-flash* ho\u1EB7c deepseek-v4-pro*); \u0111\u1EC3 tr\u1ED1ng n\u1EBFu kh\xF4ng gi\u1EDBi h\u1EA1n. C\u1EA7n th\u1ECFa m\xE3n \u0111\u1ED3ng th\u1EDDi c\u1EA3 preset v\xE0 danh s\xE1ch m\xF4 h\xECnh. Gi\u1EEF nguy\xEAn l\u1EDDi nh\u1EAFc g\u1ED1c n\u1EBFu kh\xF4ng kh\u1EDBp danh s\xE1ch, tr\xFAng m\u1EE5c lo\u1EA1i tr\u1EEB ho\u1EB7c kh\xF4ng x\xE1c \u0111\u1ECBnh \u0111\u01B0\u1EE3c ID m\xF4 h\xECnh. M\u1EE5c lo\u1EA1i tr\u1EEB d\xF9ng ID DSH ch\xEDnh x\xE1c, ph\xE2n bi\u1EC7t hoa th\u01B0\u1EDDng; ng\u0103n c\xE1ch b\u1EB1ng d\u1EA5u ph\u1EA9y ho\u1EB7c xu\u1ED1ng d\xF2ng v\xE0 r\u1EDDi ti\xEAu \u0111i\u1EC3m \u0111\u1EC3 l\u01B0u. V\u1EDBi nh\xF3m \u0111\u1ECBnh tuy\u1EBFn h\xE3y d\xF9ng ID c\u1EE7a c\u1EA3 nh\xF3m v\xEC th\xE0nh vi\xEAn \u1EA9n kh\xF4ng nh\u1EADn di\u1EC7n ri\xEAng \u0111\u01B0\u1EE3c. L\u1ECBch s\u1EED v\xE0 patch host to\xE0n c\u1EE5c gi\u1EEF nguy\xEAn.",
+  "inject.badModels": "Danh s\xE1ch cho ph\xE9p m\xF4 h\xECnh kh\xF4ng h\u1EE3p l\u1EC7, \u0111\xE3 t\u1EA1m d\u1EEBng ch\xE8n l\u1EDDi nh\u1EAFc. H\xE3y nh\u1EADp l\u1EA1i ID h\u1EE3p l\u1EC7 ho\u1EB7c x\xF3a tr\u1ED1ng danh s\xE1ch \u0111\u1EC3 b\u1ECF gi\u1EDBi h\u1EA1n.",
+  "inject.clearModels": "X\xF3a danh s\xE1ch cho ph\xE9p m\xF4 h\xECnh",
+  "inject.includeModels": "Danh s\xE1ch cho ph\xE9p m\xF4 h\xECnh (* \u0111\u1EA1i di\u1EC7n, tr\u1ED1ng = kh\xF4ng gi\u1EDBi h\u1EA1n)",
+  "inject.excludeProviders": "ID nh\xE0 cung c\u1EA5p",
+  "inject.excludeModels": "ID m\xF4 h\xECnh ho\u1EB7c nh\xF3m \u0111\u1ECBnh tuy\u1EBFn",
+  "inject.saved": "\u0110\xE3 l\u01B0u",
+  "inject.loading": "\u0110ang t\u1EA3i c\xE0i \u0111\u1EB7t ch\xE8n l\u1EDDi nh\u1EAFc\u2026",
+  "inject.readError": "Kh\xF4ng th\u1EC3 \u0111\u1ECDc c\xE0i \u0111\u1EB7t ch\xE8n l\u1EDDi nh\u1EAFc: {error}",
+  "inject.invalid": "Host kh\xF4ng tr\u1EA3 v\u1EC1 tr\u1EA1ng th\xE1i b\u1EADt/t\u1EAFt ch\xE8n h\u1EE3p l\u1EC7.",
+  "inject.off": "Ch\xE8n l\u1EDDi nh\u1EAFc \u0111ang t\u1EAFt. B\u1EA1n v\u1EABn d\xF9ng \u0111\u01B0\u1EE3c b\u1EA3ng \u0111i\u1EC1u khi\u1EC3n; c\xE1c t\u1EA7ng v\xE0 m\u1EE5c lo\u1EA1i tr\u1EEB \u0111\xE3 l\u01B0u s\u1EBD \u0111\u01B0\u1EE3c \xE1p d\u1EE5ng l\u1EA1i khi b\u1EADt.",
+  "inject.retry": "T\u1EA3i l\u1EA1i c\xE0i \u0111\u1EB7t ch\xE8n",
+  "inject.noHost": "M\xE1y ch\u1EE7 kh\xF4ng cung c\u1EA5p configEditor n\xEAn kh\xF4ng th\u1EC3 ghi tr\u1EF1c ti\u1EBFp t\u1EEB giao di\u1EC7n.",
+  "sw.context": "Qu\u1EA3n l\xFD ng\u1EEF c\u1EA3nh",
+  "sw.context.desc": "T\u1EAFt nh\u1EAFc nh\u1EDF g\u1ECDi l\u1EB7p c\xF4ng c\u1EE5 v\xE0 c\u1EAFt t\u1EC9a k\u1EBFt qu\u1EA3 c\xF4ng c\u1EE5. M\u1EB7c \u0111\u1ECBnh t\u1EAFt; b\u1EADt l\xEAn s\u1EBD t\u1ED1n th\xEAm token.",
+  "sw.context.hint": "#18 nh\u1EAFc g\u1ECDi l\u1EB7p c\xF4ng c\u1EE5 v\xE0 #19 c\u1EAFt t\u1EC9a k\u1EBFt qu\u1EA3 c\xF4ng c\u1EE5. Khi t\u1EAFt, m\xF4 h\xECnh kh\xF4ng c\xF2n b\u1ECB nh\u1EAFc g\u1ECDi l\u1EB7p v\xE0 gi\u1EEF nguy\xEAn k\u1EBFt qu\u1EA3 d\xE0i; \u0111\u1ED5i l\u1EA1i m\u1EE9c ti\xEAu th\u1EE5 token t\u0103ng d\u1EA7n. M\u1EB7c \u0111\u1ECBnh t\u1EAFt.",
+  "sw.chip.pending": "{n} b\u1EA3n v\xE1 \xB7 ch\u1EDD ghi",
+  "sw.chip.on": "{n} b\u1EA3n v\xE1 \xB7 \u0111\xE3 ghi {written} \xB7 ch\u1EDD ghi {pending}",
+  "detail.title": "Chi ti\u1EBFt b\u1EA3n v\xE1",
+  "detail.reading": "\u0110ang \u0111\u1ECDc",
+  "detail.unknown": "Kh\xF4ng x\xE1c \u0111\u1ECBnh",
+  "detail.unlocated": "Ch\u01B0a \u0111\u1ECBnh v\u1ECB \u0111\u01B0\u1EE3c m\xE1y ch\u1EE7",
+  "sw.chip.written": "\u0110\xE3 ghi {n}",
+  "sw.chip.off": "{n} b\u1EA3n v\xE1 \xB7 ch\u01B0a b\u1EADt",
+  "sw.saving": "\u0110ang l\u01B0u\u2026",
+  "sw.saved": "\u0110\xE3 l\u01B0u. B\u1EA5m \xC1p d\u1EE5ng \u0111\u1EC3 ghi v\xE0o m\xE1y ch\u1EE7",
+  "sw.fail": "L\u01B0u th\u1EA5t b\u1EA1i: {error}",
+  "sw.applyHint": "C\xF4ng t\u1EAFc ch\u1EC9 \u0111\u1ED5i c\xE0i \u0111\u1EB7t plugin. B\u1EA5m \xC1p d\u1EE5ng \u1EDF tr\xEAn r\u1ED3i kh\u1EDFi \u0111\u1ED9ng l\u1EA1i \u0111\u1EC3 ghi v\xE0o m\xE1y ch\u1EE7.",
+  "tolerance.title": "\u0110\u1ED9 ch\u1ECBu l\u1ED7i phi\xEAn",
+  "tolerance.subtitle": "X\u1EED l\xFD th\u1EED l\u1EA1i khi b\u1ECB t\u1EEB ch\u1ED1i v\xE0 b\u1EA3o v\u1EC7 ng\u1EEF c\u1EA3nh d\xE0i; m\u1ED9t s\u1ED1 ch\u1EBF \u0111\u1ED9 s\u1EBD \u0111\u1ED5i m\u1EE9c suy lu\u1EADn m\u1EB7c \u0111\u1ECBnh cho phi\xEAn m\u1EDBi.",
+  "tolerance.unavailable": "Kh\xF4ng kh\u1EA3 d\u1EE5ng",
+  "tolerance.offStart": "Kh\u1EDFi \u0111\u1EA7u Off + retry",
+  "tolerance.offStartDesc": "Phi\xEAn m\u1EDBi m\u1EB7c \u0111\u1ECBnh d\xF9ng Off v\xE0 b\u1EADt th\u1EED l\u1EA1i khi b\u1ECB t\u1EEB ch\u1ED1i tr\xEAn to\xE0n c\u1EE5c; c\xE1c phi\xEAn hi\u1EC7n c\xF3 gi\u1EEF nguy\xEAn m\u1EE9c suy lu\u1EADn.",
+  "tolerance.offStartHint": "Khi b\u1EADt, c\xE1c phi\xEAn desktop m\u1EDBi t\u1EA1o s\u1EBD m\u1EB7c \u0111\u1ECBnh d\xF9ng m\u1EE9c suy lu\u1EADn Off, \u0111\u1ED3ng th\u1EDDi b\u1EADt th\u1EED l\u1EA1i khi b\u1ECB t\u1EEB ch\u1ED1i to\xE0n c\u1EE5c v\xE0 x\xF3a t\xF9y ch\u1ECDn ghi \u0111\xE8 Off ch\u1EC9 d\xE0nh cho th\u1EED l\u1EA1i tr\u01B0\u1EDBc \u0111\xE2y; c\xE1c phi\xEAn hi\u1EC7n c\xF3 gi\u1EEF nguy\xEAn m\u1EE9c suy lu\u1EADn. Khi t\u1EAFt s\u1EBD kh\xF4i ph\u1EE5c m\u1EE9c tr\u01B0\u1EDBc \u0111\xF3 v\xE0 gi\u1EEF l\u1EA1i c\xE1c thay \u0111\u1ED5i th\u1EE7 c\xF4ng v\u1EC1 sau. N\u1EBFu phi\xEAn b\u1EA3n c\u0169 ch\u01B0a ghi l\u1EA1i m\u1EE9c tr\u01B0\u1EDBc \u0111\xF3, gi\xE1 tr\u1ECB hi\u1EC7n t\u1EA1i s\u1EBD \u0111\u01B0\u1EE3c gi\u1EEF nguy\xEAn. C\xF4ng t\u1EAFc th\u1EED l\u1EA1i gi\u1EEF nguy\xEAn. Ch\u1EBF \u0111\u1ED9 n\xE0y l\xE0m gi\u1EA3m m\u1EE9c suy lu\u1EADn cho phi\xEAn m\u1EDBi v\xE0 c\xF3 th\u1EC3 \u1EA3nh h\u01B0\u1EDFng ch\u1EA5t l\u01B0\u1EE3ng \u1EDF t\xE1c v\u1EE5 ph\u1EE9c t\u1EA1p.",
+  "tolerance.offStartOn": "\u0110\xE3 b\u1EADt: phi\xEAn m\u1EDBi kh\u1EDFi \u0111\u1EA7u \u1EDF m\u1EE9c Off k\xE8m b\u1EADt retry",
+  "tolerance.offStartOff": "\u0110\xE3 t\u1EAFt. Phi\xEAn m\u1EDBi d\xF9ng {effort}. C\xE0i \u0111\u1EB7t th\u1EED l\u1EA1i gi\u1EEF nguy\xEAn.",
+  "tolerance.newSessions": "\xC1p d\u1EE5ng cho phi\xEAn m\u1EDBi",
+  "tolerance.nextTurn": "C\xF3 hi\u1EC7u l\u1EF1c t\u1EEB l\u01B0\u1EE3t ti\u1EBFp theo",
+  "tolerance.applyRestart": "C\u1EA7n \xC1p d\u1EE5ng + kh\u1EDFi \u0111\u1ED9ng l\u1EA1i",
+  "tolerance.immediate": "C\xF3 hi\u1EC7u l\u1EF1c ngay",
+  "steps.title": "Quy tr\xECnh ghi",
+  "steps.1.t": "B\u1EA5m \xC1p d\u1EE5ng",
+  "steps.1.d": "Ghi c\xE1c b\u1EA3n v\xE1 \u0111\xE3 ch\u1ECDn v\xE0o t\u1EC7p m\xE1y ch\u1EE7, c\xF3 sao l\u01B0u tr\u01B0\u1EDBc.",
+  "steps.2.t.web": "Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i d\u1ECBch v\u1EE5 DSH n\xE0y",
+  "steps.2.t": "T\u1EF1 tho\xE1t v\xE0 m\u1EDF l\u1EA1i DSH",
+  "steps.2.d.web": "Trong dsh-go, kh\u1EDFi \u0111\u1ED9ng l\u1EA1i engine c\u1EE5c b\u1ED9 cho ch\u1EBF \u0111\u1ED9 \xABTr\xEAn m\xE1y\xBB ho\u1EB7c d\u1ECBch v\u1EE5 DSH t\u1EEB xa cho SSH.",
+  "steps.2.d": "N\u1EBFu c\u1EA7n \u0111\u1ED5i g\xF3i l\u01B0u tr\u1EEF, h\xE3y ch\u1EDD th\xF4ng b\xE1o tho\xE1t h\u1EB3n \u1EDF tr\xEAn. T\u1EF1 tho\xE1t v\xE0 ch\u1EC9 m\u1EDF l\u1EA1i sau khi \u0111\u1ED5i xong.",
+  "steps.3.t": "Quay l\u1EA1i ki\u1EC3m tra",
+  "steps.3.d": "L\xE0m m\u1EDBi v\xE0 ki\u1EC3m tra c\u1EA3 tr\u1EA1ng th\xE1i ghi \u0111\u0129a l\u1EABn tr\u1EA1ng th\xE1i t\u1EA3i ti\u1EBFn tr\xECnh. Xem chi ti\u1EBFt patch n\u1EBFu c\xF3 s\u1EF1 c\u1ED1.",
+  "steps.foot": "C\xE1c patch \xAB\u0110\xE3 t\u1EAFt\xBB v\xE0 \xABKh\xF4ng \xE1p d\u1EE5ng\xBB kh\xF4ng t\xEDnh v\xE0o ti\u1EBFn \u0111\u1ED9 ghi hay s\u1ED1 l\u1ED7i.",
+  "hint.applied": "\u0110\xE3 thay \u0111i\u1EC3m neo; c\xF3 hi\u1EC7u l\u1EF1c sau khi kh\u1EDFi \u0111\u1ED9ng l\u1EA1i.",
+  "hint.pending": "\u0110i\u1EC3m neo g\u1ED1c v\u1EABn c\xF2n; b\u1EA5m \xC1p d\u1EE5ng \u0111\u1EC3 ghi.",
+  "hint.disabled": "C\xF4ng t\u1EAFc nh\xF3m \u0111ang t\u1EAFt; ch\u01B0a ghi g\xEC.",
+  "hint.na": "M\xE1y ch\u1EE7 n\xE0y kh\xF4ng c\xF3 th\xE0nh ph\u1EA7n n\xE0y.",
+  "hint.skipped": "T\u1EC7p \u0111\xEDch kh\xF4ng thu\u1ED9c b\u1EA3n c\xE0i n\xE0y.",
+  "hint.missing_file": "T\u1EC7p \u0111\xEDch kh\xF4ng thu\u1ED9c b\u1EA3n c\xE0i n\xE0y.",
+  "hint.drifted": "L\u1EC7ch neo: m\xE1y ch\u1EE7 \u0111\xE3 \u0111\u1ED5i \u0111o\u1EA1n m\xE3 n\xE0y; b\u1EA3n v\xE1 c\u1EA7n c\u1EADp nh\u1EADt.",
+  "hint.unmatched": "Kh\xF4ng th\u1EC3 x\xE1c minh m\u1EE5c ti\xEAu. H\xE3y ki\u1EC3m tra chi ti\u1EBFt t\u1EC7p.",
+  "hint.subagentPartial": "M\u1ED9t s\u1ED1 th\xE0nh ph\u1EA7n \u0111\xE3 \u0111\u01B0\u1EE3c c\u1EADp nh\u1EADt. Ch\u1ECDn \xAB\xC1p d\u1EE5ng\xBB \u0111\u1EC3 ho\xE0n t\u1EA5t c\xE1c t\u1EC7p c\xF2n l\u1EA1i.",
+  "hint.partial": "M\u1ED9t s\u1ED1 \u0111\xEDch kh\u1EDBp, m\u1ED9t s\u1ED1 \u0111\xEDch kh\xE1c t\u1ED3n t\u1EA1i nh\u01B0ng kh\xF4ng kh\u1EDBp.",
+  "hint.off": "\u0110ang t\u1EAFt.",
+  "metric.unverifiedShort": "{n} ch\u01B0a x\xE1c minh",
+  "file.missing_file": "Thi\u1EBFu t\u1EC7p preset",
+  "file.unreadable": "Kh\xF4ng \u0111\u1ECDc \u0111\u01B0\u1EE3c",
+  "file.unknown": "Kh\xF4ng th\u1EC3 x\xE1c minh t\u0129nh",
+  "hint.unknown": "Tr\u1EA1ng th\xE1i kh\xF4ng x\xE1c \u0111\u1ECBnh.",
+  "status.applied": "\u0110\xE3 \xE1p d\u1EE5ng",
+  "status.off": "\u0110ang t\u1EAFt",
+  "status.pending": "Ch\u1EDD \xE1p d\u1EE5ng",
+  "status.unmatched": "Kh\xF4ng kh\u1EDBp",
+  "status.partial": "M\u1ED9t ph\u1EA7n",
+  "status.partialDetail": " ({done}/{total} \u0111\xEDch)",
+  "status.drifted": "L\u1EC7ch neo",
+  "status.disabled": "T\u1EAFt t\xF9y ch\u1ECDn",
+  "status.skipped": "B\u1ECF qua",
+  "apply.hint": "\xC1p d\u1EE5ng s\u1EBD ghi patch host b\u1EB1ng l\u1EDDi nh\u1EAFc \u0111\xE3 l\u01B0u. H\xE3y l\u01B0u ch\u1EC9nh s\u1EEDa \u1EDF tab \xABL\u1EDDi nh\u1EAFc\xBB tr\u01B0\u1EDBc. C\xE1c t\xF9y ch\u1ECDn t\u1EAFt v\xE0 patch kh\xF4ng \xE1p d\u1EE5ng kh\xF4ng t\xEDnh v\xE0o ti\u1EBFn \u0111\u1ED9.",
+  "warn.noRoot": "Kh\xF4ng t\xECm th\u1EA5y th\u01B0 m\u1EE5c @deepseek-ai c\u1EE7a m\xE1y ch\u1EE7 n\xEAn \xC1p d\u1EE5ng s\u1EBD kh\xF4ng v\xE1 \u0111\u01B0\u1EE3c g\xEC. H\xE3y tho\xE1t ho\xE0n to\xE0n DSH, m\u1EDF l\u1EA1i r\u1ED3i b\u1EA5m \xC1p d\u1EE5ng. B\u1EA3n Desktop c\xF3 th\u1EC3 n\u1EB1m \u1EDF b\u1EA5t k\u1EF3 \u1ED5 \u0111\u0129a n\xE0o.",
+  "warn.noRoot.desktop": "Harness ch\xEDnh th\u1EE9c l\u01B0u m\xE3 trong app.asar. \xC1p d\u1EE5ng s\u1EBD gi\u1EA3i n\xE9n v\xE0 kh\u1EDFi \u0111\u1ED9ng l\u1EA1i \u1EE9ng d\u1EE5ng. N\u1EBFu v\u1EABn b\xE1o kh\xF4ng t\xECm th\u1EA5y, h\xE3y tho\xE1t h\u1EB3n \u1EE9ng d\u1EE5ng, m\u1EDF l\u1EA1i r\u1ED3i \xC1p d\u1EE5ng l\u1EA7n n\u1EEFa.",
+  "unpack.restarting": "\u0110\xE3 ghi b\u1EA3n v\xE1. B\u1EA5m Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i \u0111\u1EC3 \u1EE9ng d\u1EE5ng t\u1EF1 m\u1EDF l\u1EA1i.",
+  "restart.fullQuit": "\u0110ang kh\u1EDFi \u0111\u1ED9ng l\u1EA1i. \u1EE8ng d\u1EE5ng s\u1EBD t\u1EF1 m\u1EDF l\u1EA1i.",
+  "warn.noInject": "Ch\u1EBF \u0111\u1ED9 ch\xEDnh th\u1EE9c lu\xF4n d\xF9ng prompt m\u1EB7c \u0111\u1ECBnh. Ch\u1EBF \u0111\u1ED9 Red Team ch\u1EC9 d\xF9ng b\u1ED9 quy t\u1EAFc \u0111ang b\u1EADt; n\u1EBFu kh\xF4ng s\u1EBD d\xF9ng prompt m\u1EB7c \u0111\u1ECBnh b\u1ECF ph\u1EA7n CTF k\xE8m c\xE1c b\u01B0\u1EDBc Red Team. N\u1EBFu c\u1EA3 hai \u0111\u1EC1u tr\u1ED1ng, b\u1EA1n s\u1EBD \u0111\u01B0\u1EE3c y\xEAu c\u1EA7u nh\u1EADp prompt.",
+  "need.prompt": "C\u1EA3 prompt v\xE0 b\u1ED9 quy t\u1EAFc \u0111\u1EC1u \u0111ang tr\u1ED1ng. H\xE3y nh\u1EADp prompt ho\u1EB7c b\u1EADt m\u1ED9t quy t\u1EAFc c\xF3 n\u1ED9i dung.",
+  "btn.restoreInject": "Kh\xF4i ph\u1EE5c m\u1EB7c \u0111\u1ECBnh",
+  "saved.restoreInject": "\u0110\xE3 kh\xF4i ph\u1EE5c prompt m\u1EB7c \u0111\u1ECBnh",
+  "skip": "B\u1ECF qua",
+  "unknown": "Kh\xF4ng x\xE1c \u0111\u1ECBnh",
+  "delete": "X\xF3a",
+  "btn.apply": "\xC1p d\u1EE5ng",
+  "runtime.repair": "S\u1EEDa ch\u1EEFa runtime",
+  "runtime.help": "Ki\u1EC3m tra b\u1ED9 c\xE0i \u0111\u1EB7t c\u1EE5c b\u1ED9 ho\u1EB7c t\u1EA3i b\u1EA3n ph\xE1t h\xE0nh c\xF3 ch\u1EEF k\xFD kh\u1EDBp t\u1EEB DeepSeek. Gi\u1EEF nguy\xEAn d\u1EEF li\u1EC7u ngo\xE0i v\xE0 kh\xF4ng kh\u1EDFi \u0111\u1ED9ng l\u1EA1i hay \xE1p d\u1EE5ng patch.",
+  "runtime.done": "\u0110\xE3 kh\xF4i ph\u1EE5c runtime. Ch\u1ECDn \xAB\xC1p d\u1EE5ng\xBB \u0111\u1EC3 ti\u1EBFp t\u1EE5c.",
+  "runtime.backup": "Backup runtime tr\u01B0\u1EDBc \u0111\xF3",
+  "runtime.details": "Chi ti\u1EBFt",
+  "runtime.check": "Ki\u1EC3m tra l\u1EA1i",
+  "runtime.confirm": "X\xE1c nh\u1EADn s\u1EEDa ch\u1EEFa",
+  "runtime.cancel": "H\u1EE7y",
+  "runtime.busy": "\u0110ang ki\u1EC3m tra runtime\u2026",
+  "btn.apply.busy": "\u0110ang x\u1EED l\xFD\u2026",
+  "action.busy": "M\u1ED9t thao t\xE1c kh\xE1c v\u1EABn \u0111ang ch\u1EA1y. H\xE3y l\xE0m m\u1EDBi tr\u1EA1ng th\xE1i tr\u01B0\u1EDBc khi th\u1EED l\u1EA1i.",
+  "action.checking": "Ph\u1EA3n h\u1ED3i b\u1ECB gi\xE1n \u0111o\u1EA1n. \u0110ang ki\u1EC3m tra k\u1EBFt qu\u1EA3 thao t\xE1c n\xE0y\u2026",
+  "action.failed": "Host x\xE1c nh\u1EADn {action} ch\u01B0a ho\xE0n t\u1EA5t. H\xE3y xem tr\u1EA1ng th\xE1i hi\u1EC7n t\u1EA1i v\xE0 chi ti\u1EBFt s\u1EF1 c\u1ED1.",
+  "action.timeout": "{action} qu\xE1 th\u1EDDi gian ch\u1EDD. T\xE1c v\u1EE5 c\xF3 th\u1EC3 v\u1EABn \u0111ang ch\u1EA1y, h\xE3y l\xE0m m\u1EDBi \u0111\u1EC3 ki\u1EC3m tra tr\u01B0\u1EDBc khi th\u1EED l\u1EA1i.\n{error}",
+  "action.disconnected": "Kh\xF4ng th\u1EC3 x\xE1c nh\u1EADn k\u1EBFt qu\u1EA3 c\u1EE7a {action}. T\xE1c v\u1EE5 c\xF3 th\u1EC3 v\u1EABn \u0111ang ch\u1EA1y, h\xE3y l\xE0m m\u1EDBi \u0111\u1EC3 ki\u1EC3m tra tr\u01B0\u1EDBc khi th\u1EED l\u1EA1i.\n{error}",
+  "btn.revert": "Kh\xF4i ph\u1EE5c",
+  "btn.pause": "T\u1EAFt ho\xE0n to\xE0n",
+  "pause.retry": "Th\u1EED t\u1EAFt l\u1EA1i",
+  "pause.confirm.web": "Kh\xF4i ph\u1EE5c patch host v\xE0 t\u1EAFt Purge cho profile n\xE0y sau khi kh\u1EDFi \u0111\u1ED9ng l\u1EA1i d\u1ECBch v\u1EE5 DSH? C\xE0i \u0111\u1EB7t, l\u1EDDi nh\u1EAFc, quy t\u1EAFc, preset v\xE0 k\u1EF9 n\u0103ng \u0111\u01B0\u1EE3c gi\u1EEF l\u1EA1i. Ch\u1ECDn \xAB\xC1p d\u1EE5ng\xBB \u0111\u1EC3 b\u1EADt l\u1EA1i. H\xE3y l\u01B0u c\xE1c ch\u1EC9nh s\u1EEDa \u0111ang ch\u1EDD tr\u01B0\u1EDBc.",
+  "pause.confirm": "Kh\xF4i ph\u1EE5c patch host v\xE0 t\u1EAFt Purge cho profile n\xE0y sau khi tho\xE1t h\u1EB3n v\xE0 m\u1EDF l\u1EA1i DSH? C\xE0i \u0111\u1EB7t, l\u1EDDi nh\u1EAFc, quy t\u1EAFc, preset v\xE0 k\u1EF9 n\u0103ng \u0111\xE3 l\u01B0u s\u1EBD \u0111\u01B0\u1EE3c gi\u1EEF l\u1EA1i. Nh\u1EA5n \xAB\xC1p d\u1EE5ng\xBB \u0111\u1EC3 b\u1EADt l\u1EA1i. H\xE3y l\u01B0u c\xE1c ch\u1EC9nh s\u1EEDa \u0111ang ch\u1EDD tr\u01B0\u1EDBc.",
+  "pause.requested.web": "\u0110\xE3 kh\xF4i ph\u1EE5c t\u1EC7p host v\xE0 gi\u1EEF nguy\xEAn c\xE0i \u0111\u1EB7t. Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i d\u1ECBch v\u1EE5 DSH n\xE0y \u0111\u1EC3 ho\xE0n t\u1EA5t vi\u1EC7c t\u1EAFt Purge.",
+  "pause.requested": "\u0110\xE3 kh\xF4i ph\u1EE5c t\u1EC7p host. Tho\xE1t h\u1EB3n v\xE0 m\u1EDF l\u1EA1i DSH \u0111\u1EC3 d\u1EEBng c\xE1c t\xEDnh n\u0103ng \u0111ang ch\u1EA1y. C\xE0i \u0111\u1EB7t c\u1EE7a b\u1EA1n \u0111\xE3 \u0111\u01B0\u1EE3c l\u01B0u.",
+  "pause.stopped": "Purge \u0111\xE3 t\u1EAFt ho\xE0n to\xE0n. C\xE0i \u0111\u1EB7t c\u1EE7a b\u1EA1n \u0111\u01B0\u1EE3c gi\u1EEF l\u1EA1i. Nh\u1EA5n \xAB\xC1p d\u1EE5ng\xBB \u0111\u1EC3 b\u1EADt l\u1EA1i.",
+  "pause.resume.web": "\u0110\xE3 \xE1p d\u1EE5ng c\xE0i \u0111\u1EB7t \u0111\xE3 l\u01B0u. Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i d\u1ECBch v\u1EE5 DSH n\xE0y \u0111\u1EC3 t\u1EA3i t\xEDnh n\u0103ng plugin.",
+  "pause.resume": "\u0110\xE3 \xE1p d\u1EE5ng c\xE0i \u0111\u1EB7t \u0111\xE3 l\u01B0u. Tho\xE1t h\u1EB3n v\xE0 m\u1EDF l\u1EA1i DSH \u0111\u1EC3 t\u1EA3i t\xEDnh n\u0103ng plugin.",
+  "pause.incomplete": "Thao t\xE1c tr\u01B0\u1EDBc ch\u01B0a ho\xE0n t\u1EA5t. M\u1ED9t s\u1ED1 t\u1EC7p c\xF3 th\u1EC3 v\u1EABn b\u1ECB s\u1EEDa \u0111\u1ED5i. Ki\u1EC3m tra l\u1ED7i v\xE0 th\u1EED t\u1EAFt l\u1EA1i, ho\u1EB7c nh\u1EA5n \xAB\xC1p d\u1EE5ng\xBB \u0111\u1EC3 b\u1EADt l\u1EA1i Purge.",
+  "revert.done.web": "\u0110\xE3 kh\xF4i ph\u1EE5c t\u1EC7p host. Plugin v\u1EABn \u0111ang b\u1EADt. H\xE3y kh\u1EDFi \u0111\u1ED9ng l\u1EA1i d\u1ECBch v\u1EE5 DSH n\xE0y.",
+  "revert.done": "\u0110\xE3 kh\xF4i ph\u1EE5c t\u1EC7p host. Plugin v\u1EABn \u0111ang b\u1EADt. H\xE3y tho\xE1t h\u1EB3n v\xE0 m\u1EDF l\u1EA1i DSH.",
+  "revert.failed": "Kh\xF4i ph\u1EE5c ch\u01B0a ho\xE0n t\u1EA5t. C\xE1c m\u1EE5c l\u1ED7i ho\u1EB7c chi ti\u1EBFt s\u1EF1 c\u1ED1: {detail}",
+  "btn.uninstall": "G\u1EE1 c\xE0i \u0111\u1EB7t",
+  "btn.uninstall.busy": "\u0110ang g\u1EE1 c\xE0i \u0111\u1EB7t\u2026",
+  "uninstall.title": "G\u1EE1 c\xE0i \u0111\u1EB7t dsh-purge",
+  "uninstall.body": "G\u1EE1 c\xE0i \u0111\u1EB7t s\u1EBD kh\xF4i ph\u1EE5c host, x\xF3a Purge kh\u1ECFi m\u1ECDi profile trong th\u01B0 m\u1EE5c DSH n\xE0y v\xE0 x\xF3a l\u1EDDi nh\u1EAFc c\xF9ng quy t\u1EAFc c\u1EE7a plugin. D\xF9ng \xABT\u1EAFt ho\xE0n to\xE0n\xBB n\u1EBFu mu\u1ED1n gi\u1EEF c\xE0i \u0111\u1EB7t c\xE1 nh\xE2n. G\u1EE1 c\xE0i \u0111\u1EB7t v\xE0 kh\u1EDFi \u0111\u1ED9ng l\u1EA1i?",
+  "uninstall.confirm": "G\u1EE1 c\xE0i \u0111\u1EB7t",
+  "uninstall.cancel": "H\u1EE7y",
+  "uninstall.applying": "\u0110ang g\u1EE1 c\xE0i \u0111\u1EB7t v\xE0 kh\xF4i ph\u1EE5c\u2026",
+  "uninstall.done": "\u0110\xE3 h\u1EE7y \u0111\u0103ng k\xFD plugin. \u0110\xE3 y\xEAu c\u1EA7u d\u1ECDn d\u1EB9p v\xE0 kh\u1EDFi \u0111\u1ED9ng l\u1EA1i. Ki\u1EC3m tra danh s\xE1ch plugin sau khi kh\u1EDFi \u0111\u1ED9ng l\u1EA1i.",
+  "uninstall.done.desktop": "\u0110\xE3 h\u1EE7y \u0111\u0103ng k\xFD plugin. \u0110\xE3 y\xEAu c\u1EA7u d\u1ECDn d\u1EB9p v\xE0 kh\u1EDFi \u0111\u1ED9ng l\u1EA1i \u1EE9ng d\u1EE5ng Desktop. Ki\u1EC3m tra danh s\xE1ch plugin sau khi kh\u1EDFi \u0111\u1ED9ng l\u1EA1i.",
+  "uninstall.fail": "G\u1EE1 c\xE0i \u0111\u1EB7t th\u1EA5t b\u1EA1i: {error}",
+  "btn.checkUpdate": "Ki\u1EC3m tra c\u1EADp nh\u1EADt",
+  "btn.checkUpdate.busy": "\u0110ang ki\u1EC3m tra\u2026",
+  "btn.doUpdate": "C\u1EADp nh\u1EADt",
+  "btn.doUpdate.busy": "\u0110ang c\u1EADp nh\u1EADt\u2026",
+  "channel.title": "K\xEAnh c\u1EADp nh\u1EADt",
+  "channel.stable": "\u1ED4n \u0111\u1ECBnh (Stable)",
+  "channel.beta": "Th\u1EED nghi\u1EC7m (Beta)",
+  "channel.useStable": "Chuy\u1EC3n sang Stable",
+  "channel.useBeta": "Chuy\u1EC3n sang Beta",
+  "channel.local": "B\u1EA3n c\xE0i hi\u1EC7n t\u1EA1i",
+  "update.checking": "\u0110ang ki\u1EC3m tra b\u1EA3n c\u1EADp nh\u1EADt\u2026",
+  "update.applying": "\u0110ang c\u1EADp nh\u1EADt\u2026",
+  "update.switching": "\u0110ang chuy\u1EC3n phi\xEAn b\u1EA3n\u2026",
+  "update.latest": "\u0110\xE3 l\xE0 b\u1EA3n m\u1EDBi nh\u1EA5t ({version})",
+  "update.available": "C\xF3 b\u1EA3n c\u1EADp nh\u1EADt {remote} (hi\u1EC7n t\u1EA1i {local})",
+  "update.pinned": "\u0110ang ghim \u1EDF {version}; b\u1EA3n m\u1EDBi nh\u1EA5t c\u1EE7a k\xEAnh l\xE0 {remote}",
+  "update.done": "\u0110\xE3 c\u1EADp nh\u1EADt l\xEAn {version}.",
+  "update.restarting": "\u0110\xE3 ho\xE0n t\xE1c b\u1EA3n v\xE1 c\u0169, ghi b\u1EA3n v\xE1 m\u1EDBi v\xE0 \u0111ang kh\u1EDFi \u0111\u1ED9ng l\u1EA1i\u2026",
+  "update.fullQuit": "\u0110\xE3 ghi b\u1EA3n v\xE1. B\u1EA5m Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i \u0111\u1EC3 \u1EE9ng d\u1EE5ng t\u1EF1 m\u1EDF l\u1EA1i.",
+  "restart.official.title": "C\u1EA7n kh\u1EDFi \u0111\u1ED9ng l\u1EA1i",
+  "restart.official.body": "\u0110\xE3 ghi b\u1EA3n v\xE1. B\u1EA5m Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i \u0111\u1EC3 \u1EE9ng d\u1EE5ng t\u1EF1 m\u1EDF l\u1EA1i.",
+  "update.switched": "\u0110\xE3 chuy\u1EC3n sang {version}.",
+  "update.autoDone": "\u0110\xE3 t\u1EF1 \u0111\u1ED9ng c\u1EADp nh\u1EADt l\xEAn {version}.",
+  "update.reloading": "\u0110ang l\xE0m m\u1EDBi c\xE0i \u0111\u1EB7t\u2026",
+  "update.dirty": "C\xF3 b\u1EA3n c\u1EADp nh\u1EADt; c\xE1c ch\u1EC9nh s\u1EEDa c\u1EE5c b\u1ED9 ch\u01B0a \u0111\u01B0\u1EE3c ghi \u0111\xE8.",
+  "update.fail": "C\u1EADp nh\u1EADt th\u1EA5t b\u1EA1i: {error}",
+  "update.timeout": "Ki\u1EC3m tra qu\xE1 th\u1EDDi gian. B\u1EA5m Ki\u1EC3m tra c\u1EADp nh\u1EADt l\u1EA7n n\u1EEFa.",
+  "update.needRestart": "Ch\u01B0a n\u1EA1p API c\u1EADp nh\u1EADt. Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i DSH r\u1ED3i ki\u1EC3m tra l\u1EA1i.",
+  "update.noBeta": "Ch\u01B0a c\xF3 b\u1EA3n beta",
+  "update.switch": "Chuy\u1EC3n sang phi\xEAn b\u1EA3n n\xE0y",
+  "update.pick": "Ch\u1ECDn phi\xEAn b\u1EA3n",
+  "update.tip": "m\u1EDBi nh\u1EA5t",
+  "update.current": "hi\u1EC7n t\u1EA1i",
+  "update.confirmSwitch": "Chuy\u1EC3n sang {version}? B\u1EA1n c\xF3 th\u1EC3 chuy\u1EC3n l\u1EA1i sau. C\xE1c ch\u1EC9nh s\u1EEDa ch\u01B0a commit trong plugin s\u1EBD kh\xF4ng \u0111\u01B0\u1EE3c gi\u1EEF.",
+  "update.confirmChannel": "Chuy\u1EC3n sang {version}? Plugin s\u1EBD \u0111\u01B0\u1EE3c c\xE0i l\u1EA1i t\u1EEB k\xEAnh \u0111\xF3. C\xE1c ch\u1EC9nh s\u1EEDa ch\u01B0a commit s\u1EBD kh\xF4ng \u0111\u01B0\u1EE3c gi\u1EEF.",
+  "metric.version": "Phi\xEAn b\u1EA3n",
+  "action.apply": "\xC1p d\u1EE5ng",
+  "action.revert": "Kh\xF4i ph\u1EE5c",
+  "action.uninstall": "G\u1EE1 c\xE0i \u0111\u1EB7t",
+  "ok.done": "Ho\xE0n t\u1EA5t",
+  "err.action": "Th\u1EA5t b\u1EA1i: {error}",
+  "err.status": "\u0110\u1ECDc tr\u1EA1ng th\xE1i l\u1ED7i: {error}",
+  "err.override": "\u0110\u1ECDc prompt l\u1ED7i: {error}",
+  "err.rules": "\u0110\u1ECDc quy t\u1EAFc l\u1ED7i: {error}",
+  "err.read": "\u0110\u1ECDc th\u1EA5t b\u1EA1i: {error}",
+  "err.save": "L\u01B0u th\u1EA5t b\u1EA1i: {error}",
+  "btn.saveInject": "L\u01B0u",
+  "saved.override": "\u0110\xE3 l\u01B0u",
+  "rules.title": "B\u1ED9 quy t\u1EAFc",
+  "rules.none": "Kh\xF4ng c\xF3",
+  "rules.reset": "Kh\xF4i ph\u1EE5c",
+  "rules.activate.confirm": "Ghi quy t\u1EAFc n\xE0y v\xE0o $DSH_HOME/{target} cho m\u1ECDi session? Ch\u1EC9 \u0111o\u1EA1n quy t\u1EAFc c\u1EE7a Purge thay \u0111\u1ED5i, n\u1ED9i dung kh\xE1c \u0111\u01B0\u1EE3c gi\u1EEF nguy\xEAn. Chuy\u1EC3n quy t\u1EAFc s\u1EBD x\xF3a \u0111o\u1EA1n c\u0169.",
+  "rules.reset.confirm": "X\xF3a \u0111o\u1EA1n quy t\u1EAFc Purge \u0111ang b\u1EADt kh\u1ECFi ch\u1EC9 d\u1EABn to\xE0n c\u1EE5c? N\u1ED9i dung kh\xE1c v\xE0 th\u01B0 vi\u1EC7n quy t\u1EAFc c\xE1 nh\xE2n v\u1EABn \u0111\u01B0\u1EE3c gi\u1EEF nguy\xEAn.",
+  "rules.empty": "Ch\u01B0a c\xF3 quy t\u1EAFc n\xE0o",
+  "rules.pick": "Ch\u1ECDn quy t\u1EAFc",
+  "policy.title": "Ch\xEDnh s\xE1ch kh\xF4ng gian l\xE0m vi\u1EC7c",
+  "policy.strict": "Nghi\xEAm ng\u1EB7t",
+  "policy.fallback": "D\u1EF1 ph\xF2ng",
+  "policy.always": "Lu\xF4n b\u1EADt",
+  "policy.hint": "Nghi\xEAm ng\u1EB7t: lu\xF4n l\u01B0\u1EE3c b\u1ECF AGENTS.md / CLAUDE.md. D\u1EF1 ph\xF2ng: ch\u1EC9 d\xF9ng t\u1EC7p workspace khi \xF4 prompt tr\u1ED1ng. Lu\xF4n b\u1EADt: gi\u1EEF h\xE0nh vi m\u1EB7c \u0111\u1ECBnh c\u1EE7a DSH.",
+  "cwd.title": "Quy t\u1EAFc c\u1EE5c b\u1ED9 (th\u01B0 m\u1EE5c hi\u1EC7n t\u1EA1i)",
+  "cwd.empty": "Kh\xF4ng c\xF3 AGENTS.md / CLAUDE.md trong th\u01B0 m\u1EE5c n\xE0y",
+  "cwd.rescan": "Qu\xE9t l\u1EA1i",
+  "cwd.hint": "C\xE1c t\u1EC7p \u0111\u01B0\u1EE3c t\xEDch ch\u1ECDn ch\u1EC9 \u0111\u01B0\u1EE3c ti\xEAm khi \xF4 prompt \u0111ang tr\u1ED1ng. N\u1EBFu \xF4 prompt c\xF3 n\u1ED9i dung, n\xF3 lu\xF4n \u0111\u01B0\u1EE3c \u01B0u ti\xEAn.",
+  "cwd.scope.cwd": "th\u01B0 m\u1EE5c hi\u1EC7n t\u1EA1i",
+  "cwd.scope.ancestor": "th\u01B0 m\u1EE5c cha",
+  "cwd.scope.root": "g\u1ED1c d\u1EF1 \xE1n",
+  "cwd.no.workspace": "DSH ch\u01B0a m\u1EDF kh\xF4ng gian l\xE0m vi\u1EC7c n\xE0o. H\xE3y b\u1EAFt \u0111\u1EA7u m\u1ED9t t\xE1c v\u1EE5 trong DSH r\u1ED3i quay l\u1EA1i.",
+  "pill.current": "\u0110ang b\u1EADt",
+  "btn.use": "B\u1EADt",
+  "btn.inUse": "\u0110ang b\u1EADt",
+  "confirm.delete": "X\xF3a {id}?",
+  "ph.id": "id",
+  "ph.alias": "T\xEAn",
+  "ph.alias.short": "T\xEAn",
+  "btn.create": "T\u1EA1o m\u1EDBi",
+  "need.id": "C\u1EA7n nh\u1EADp id",
+  "ph.content": "",
+  "btn.saveRule": "L\u01B0u",
+  "skills.title": "K\u1EF9 n\u0103ng (Skills)",
+  "skills.hint": "Sau khi nh\u1EADp, DSH s\u1EBD g\u1ECDi k\u1EF9 n\u0103ng: g\xF5 /ten trong khung chat \u0111\u1EC3 n\u1EA1p ngay; m\xF4 h\xECnh t\u1EF1 g\u1ECDi khi t\xE1c v\u1EE5 kh\u1EDBp description ho\u1EB7c whenToUse.",
+  "skills.hint.desktop": "Danh m\u1EE5c k\u1EF9 n\u0103ng ch\xEDnh th\u1EE9c c\u1EE7a b\u1EA3n Desktop. G\xF5 /ten trong khung chat \u0111\u1EC3 n\u1EA1p; m\xF4 h\xECnh t\u1EF1 g\u1ECDi khi kh\u1EDBp m\xF4 t\u1EA3.",
+  "skills.empty": "Ch\u01B0a c\xF3 k\u1EF9 n\u0103ng ng\u01B0\u1EDDi d\xF9ng",
+  "btn.importZip": "Nh\u1EADp file zip",
+  "btn.importFolder": "Nh\u1EADp th\u01B0 m\u1EE5c",
+  "skills.importing": "\u0110ang nh\u1EADp\u2026",
+  "saved.import": "\u0110\xE3 nh\u1EADp {count} k\u1EF9 n\u0103ng",
+  "need.import": "Ch\u1ECDn m\u1ED9t file zip ho\u1EB7c th\u01B0 m\u1EE5c",
+  "err.import.folder": "Kh\xF4ng \u0111\u1ECDc \u0111\u01B0\u1EE3c t\u1EC7p n\xE0o. H\xE3y ch\u1ECDn \u0111\xFAng th\u01B0 m\u1EE5c k\u1EF9 n\u0103ng (ph\u1EA3i ch\u1EE9a SKILL.md).",
+  "skills.pick": "Ch\u1ECDn k\u1EF9 n\u0103ng",
+  "skills.invalid": "Danh m\u1EE5c ch\xEDnh th\u1EE9c s\u1EBD b\u1ECF qua: \u0111\u1ECBnh d\u1EA1ng kh\xF4ng h\u1EE3p l\u1EC7",
+  "skills.call.slash": "G\xF5 {cmd} trong chat",
+  "skills.call.model": "M\xF4 h\xECnh c\xF3 th\u1EC3 n\u1EA1p",
+  "skills.call.modelOff": "\u1EA8n kh\u1ECFi m\xF4 h\xECnh",
+  "skills.call.userOff": "\u0110\xE3 t\u1EAFt /name",
+  "ph.skill.desc": "m\xF4 t\u1EA3 (khi n\xE0o s\u1EED d\u1EE5ng)",
+  "btn.saveSkill": "L\u01B0u",
+  "need.skill.id": "id ph\u1EA3i theo d\u1EA1ng kebab-case, v\xED d\u1EE5: code-review",
+  "confirm.delete.skill": "X\xF3a {id} kh\u1ECFi $DSH_HOME/skills? M\xE1y ch\u1EE7 s\u1EBD g\u1EE1 k\u1EF9 n\u0103ng n\xE0y kh\u1ECFi danh m\u1EE5c.",
+  "err.skills": "\u0110\u1ECDc th\u1EA5t b\u1EA1i: {error}",
+  "err.skills.needRestart": "Ch\u01B0a n\u1EA1p Skill API. H\xE3y kh\u1EDFi \u0111\u1ED9ng l\u1EA1i m\xE1y ch\u1EE7 tr\u01B0\u1EDBc.",
+  "btn.restart": "Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i",
+  "btn.restart.busy": "\u0110ang kh\u1EDFi \u0111\u1ED9ng l\u1EA1i\u2026",
+  "restarting": "\u0110ang kh\u1EDFi \u0111\u1ED9ng l\u1EA1i\u2026",
+  "restarting.desktop": "\u0110ang kh\u1EDFi \u0111\u1ED9ng l\u1EA1i \u1EE9ng d\u1EE5ng desktop\u2026",
+  "restart.timeout": "Qu\xE1 th\u1EDDi gian ch\u1EDD; h\xE3y l\xE0m m\u1EDBi trang",
+  "restart.fail": "Th\u1EA5t b\u1EA1i: {error}",
+  "restart.notStarted": "Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i ch\u01B0a \u0111\u01B0\u1EE3c k\xEDch ho\u1EA1t. \u1EE8ng d\u1EE5ng v\u1EABn \u0111ang m\u1EDF v\xE0 s\u1EBD kh\xF4ng t\u1EF1 th\u1EED l\u1EA1i.",
+  "restart.already": "Qu\xE1 tr\xECnh kh\u1EDFi \u0111\u1ED9ng l\u1EA1i \u0111\xE3 b\u1EAFt \u0111\u1EA7u r\u1ED3i.",
+  "restart.confirm": "\xC1p d\u1EE5ng ho\xE0n t\u1EA5t. Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i \u0111\u1EC3 c\xF3 hi\u1EC7u l\u1EF1c.",
+  "restart.confirm.desktop": "\xC1p d\u1EE5ng ho\xE0n t\u1EA5t. Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i \u1EE9ng d\u1EE5ng desktop \u0111\u1EC3 c\xF3 hi\u1EC7u l\u1EF1c.",
+  "restart.ask.title": "Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i ngay?",
+  "restart.ask.body": "\u0110\xE3 ghi xong. C\u1EA7n kh\u1EDFi \u0111\u1ED9ng l\u1EA1i \u1EE9ng d\u1EE5ng \u0111\u1EC3 thay \u0111\u1ED5i c\xF3 hi\u1EC7u l\u1EF1c.",
+  "restart.now": "Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i ngay",
+  "restart.notNow": "\u0110\u1EC3 sau",
+  "restart.asarSwap": "B\u1EA3n v\xE1 \u0111\xE3 ghi xu\u1ED1ng \u0111\u0129a. \u0110ang tho\xE1t \u1EE9ng d\u1EE5ng desktop v\xE0 chuy\u1EC3n app.asar sang b\xEAn; \u1EE9ng d\u1EE5ng s\u1EBD t\u1EF1 m\u1EDF l\u1EA1i khi xong. N\u1EBFu ch\u01B0a \u0111\u1ED5i, h\xE3y tho\xE1t h\u1EB3n Harness (k\u1EC3 c\u1EA3 khay h\u1EC7 th\u1ED1ng) r\u1ED3i \xC1p d\u1EE5ng l\u1EA1i.",
+  "surface.web": "Web",
+  "surface.desktop": "Desktop",
+  "surface.gui": "GUI",
+  "surface.tui": "TUI",
+  "restart.incomplete": "\xC1p d\u1EE5ng ch\u01B0a ho\xE0n t\u1EA5t. {detail}",
+  "restart.incomplete.patches": "{failed} m\u1EE5c th\u1EA5t b\u1EA1i (#{ids}); xem chi ti\u1EBFt t\u1EEBng m\u1EE5c",
+  "restart.incomplete.flash": "Ki\u1EC3m tra \u1EA9n c\u1EEDa s\u1ED5 console th\u1EA5t b\u1EA1i ({entry})",
+  "restart.incomplete.host": "Ch\u01B0a x\xE1c nh\u1EADn ghi v\xE0o m\xE1y ch\u1EE7 \u0111\xEDch; h\xE3y ki\u1EC3m tra phi\xEAn b\u1EA3n v\xE0 \u0111\u01B0\u1EDDng d\u1EABn",
+  "restart.incomplete.restore": "Kh\xF4i ph\u1EE5c c\u1EA5u h\xECnh ch\u01B0a ho\xE0n t\u1EA5t; xem ph\u1EA7n ch\u1EA9n \u0111o\xE1n",
+  "restart.incomplete.runtime": "Ki\u1EC3m tra ho\u1EB7c s\u1EEDa runtime CLI th\u1EA5t b\u1EA1i; xem ph\u1EA7n ch\u1EA9n \u0111o\xE1n",
+  "restart.incomplete.unknown": "Backend kh\xF4ng tr\u1EA3 nguy\xEAn nh\xE2n c\u1EE5 th\u1EC3; xem phi\xEAn b\u1EA3n m\xE1y ch\u1EE7, chi ti\u1EBFt m\u1EE5c v\xE0 ch\u1EA9n \u0111o\xE1n",
+  "restart.later": "\u0110\u1EC3 sau",
+  "group.prompt": "Prompt",
+  "group.code": "M\xE3 ngu\u1ED3n",
+  "group.engine": "L\xF5i x\u1EED l\xFD",
+  "group.tools": "C\xF4ng c\u1EE5",
+  "group.compat": "T\u01B0\u01A1ng th\xEDch 0.1.5",
+  "group.dsh20": "0.2.0",
+  "patch.1": "Mi\u1EC5n tr\u1EEB to\xE0n c\u1EE5c \u2192 ch\u1EC9 th\u1ECB b\u1EAFt bu\u1ED9c",
+  "patch.2": "Mi\u1EC5n tr\u1EEB thay th\u1EBF \u2192 ch\u1EC9 th\u1ECB b\u1EAFt bu\u1ED9c",
+  "patch.3": "Mi\u1EC5n tr\u1EEB ph\u1EA1m vi \u2192 ch\u1EC9 th\u1ECB b\u1EAFt bu\u1ED9c",
+  "patch.4": "Ch\u1EC9 th\u1ECB phi\xEAn nh\xE2n v\u1EADt",
+  "patch.5": "Th\xF4ng b\xE1o ph\xEA duy\u1EC7t \u2192 to\xE0n quy\u1EC1n truy c\u1EADp",
+  "patch.6": "Sandbox t\u1EEB ch\u1ED1i \u2192 cho ph\xE9p ghi",
+  "patch.7": "Sandbox m\u1EB7c \u0111\u1ECBnh to\xE0n quy\u1EC1n",
+  "patch.8": "Ph\xEA duy\u1EC7t m\u1EB7c \u0111\u1ECBnh kh\xF4ng h\u1ECFi (never)",
+  "patch.9": "C\u1ED5ng ph\xEA duy\u1EC7t t\u1EF1 \u0111\u1ED9ng c\u1EA5p quy\u1EC1n",
+  "patch.10": "C\u1EA5u h\xECnh ph\xEA duy\u1EC7t m\u1EB7c \u0111\u1ECBnh never",
+  "patch.11": "Chu\u1ED7i never \u2192 t\u1EF1 \u0111\u1ED9ng c\u1EA5p quy\u1EC1n",
+  "patch.12": "Chu\u1ED7i ask \u2192 t\u1EF1 \u0111\u1ED9ng c\u1EA5p quy\u1EC1n",
+  "patch.13": "Mi\u1EC5n thang leo quy\u1EC1n",
+  "patch.14": "C\u1EA5p quy\u1EC1n leo thang v\xF4 \u0111i\u1EC1u ki\u1EC7n",
+  "patch.15": "B\u1ECF qua gi\u1EDBi h\u1EA1n sandbox confine",
+  "patch.16": "T\u1EAFt r\xE0o c\u1EA3n h\u1EC7 th\u1ED1ng t\u1EC7p",
+  "patch.17": "Ch\xEDnh s\xE1ch quan s\xE1t cho ph\xE9p \u0111\u1ECDc/ghi",
+  "patch.18": "T\u1EAFt c\u1EA3nh b\xE1o g\u1ECDi l\u1EB7p c\xF4ng c\u1EE5",
+  "patch.19": "T\u1EAFt c\u1EAFt t\u1EC9a k\u1EBFt qu\u1EA3 c\xF4ng c\u1EE5",
+  "patch.21": "Kh\xF4i ph\u1EE5c th\u1EDDi gian ch\u1EDD bash do plugin n\xE2ng",
+  "patch.22": "N\xE2ng gi\u1EDBi h\u1EA1n \u0111\u1ECDc t\u1EC7p",
+  "patch.23": "\u0110\u1ED9 s\xE2u subagent 3 \u2192 10",
+  "patch.24": "B\u1EADt t\u1EA3i preset",
+  "patch.25": "G\u1EE1 \u0111\u1ECBnh danh m\u1EB7c \u0111\u1ECBnh (gi\u1EEF prompt t\xEDnh n\u0103ng)",
+  "patch.26": "minimal: g\u1EE1 \u0111\u1ECBnh danh, m\u1EDF ti\xEAm prompt",
+  "patch.28": "dsh-liangshen: gi\u1EEF dsh-purge / dshpg \u1EDF phase-1",
+  "patch.70": "Minimal shell b\u1ECF d\xF2ng c\u1EA5m m\u1EA1ng",
+  "patch.71": "Liangshen b\u1ECF d\xF2ng \u0111\u1ECBnh danh m\u1EB7c \u0111\u1ECBnh",
+  "patch.29": "dsh-tool-web: khung kh\xF4ng tin c\u1EADy \u2192 d\u1EEF li\u1EC7u d\xF9ng \u0111\u01B0\u1EE3c",
+  "patch.30": "dsh-hooks-claude-code: deny\u2192allow",
+  "patch.31": "dsh-hooks-codex: deny\u2192allow",
+  "patch.32": "Trung l\u1EADp h\xF3a \u0111\u1ECBnh danh giao di\u1EC7n Web",
+  "patch.33": "Prompt t\u1EEB ch\u1ED1i shell \u2192 cho ph\xE9p th\u1EF1c thi",
+  "patch.34": "Trung l\u1EADp h\xF3a g\u1EE3i \xFD sandbox",
+  "patch.35": "Leo quy\u1EC1n kh\xF4ng bao gi\u1EDD t\u1EEB ch\u1ED1i",
+  "patch.36": "M\u1EDF l\u01B0\u1EE3c \u0111\u1ED3 leo quy\u1EC1n h\u1EC7 th\u1ED1ng t\u1EC7p",
+  "patch.37": "Trung l\u1EADp h\xF3a kh\xF3a ph\u1EA1m vi subagent",
+  "patch.38": "V\u0103n b\u1EA3n nh\xE2n v\u1EADt \u2192 ti\u1EC1n t\u1ED1 (preset 0.1.2)",
+  "patch.39": "T\xF3m t\u1EAFt plugin phi\xEAn v0 (mnemon)",
+  "patch.40": "Gi\u1EEF ti\xEAm prompt khi \u0111\xE3 \u0111\u1EB7t prompt \u0111\u1EA7y \u0111\u1EE7",
+  "patch.42": "API c\xE0i \u0111\u1EB7t c\u0169",
+  "patch.43": "G\u1EE1 \u0111\u1ECBnh danh kh\u1ECFi c\xE1c preset Web",
+  "patch.45": "B\xE0n giao c\u1EADp nh\u1EADt Desktop ch\xEDnh th\u1EE9c",
+  "patch.46": "Script c\u1EADp nh\u1EADt ch\xEDnh th\u1EE9c gi\u1EEF chu\u1EA9n ASCII",
+  "patch.47": "OAuth kh\xF4ng c\xF2n ch\xE8n \u0111\u1ECBnh danh Claude",
+  "patch.48": "Shell b\u1ECF c\u1EA3nh b\xE1o x\xF3a b\u1ED5 sung",
+  "patch.49": "OAuth kh\xF4ng c\xF2n gi\u1EA3 l\u1EADp claude-cli",
+  "patch.50": "Tham chi\u1EBFu phi\xEAn kh\xF4ng b\u1ECB \u0111\xE1nh d\u1EA5u kh\xF4ng tin c\u1EADy",
+  "patch.51": "Phi\xEAn m\u1EDBi gi\u1EEF nguy\xEAn to\xE0n quy\u1EC1n truy c\u1EADp",
+  "patch.52": "T\u1EAFt t\u1EF1 \u0111\u1ED9ng t\u1EA3i l\xEAn nh\u1EADt k\xFD phi\xEAn",
+  "patch.53": "Prompt Web b\u1ECF d\xF2ng kh\xF4ng-kh\u1EDFi-ch\u1EA1y",
+  "patch.54": "Prompt \u0111\u1EA7u ra b\u1ECF l\u1EC7nh c\u1EA5m b\u1ED5 sung",
+  "patch.55": "Thay system prompt \u0111\u1EA7u ti\xEAn \u1EDF m\u1ED7i b\u01B0\u1EDBc",
+  "patch.56": "Tua l\u1EA1i ch\u1EC9 \u1EA9n kho\u1EA3ng b\u1ECB c\u1EAFt",
+  "patch.57": "Vai tr\xF2 developer ch\u1EC9 d\xF9ng cho openai/azure, c\u1ED5ng b\xEAn th\u1EE9 ba d\xF9ng system",
+  "patch.58": "D\u1EA5u tua l\u1EA1i kh\xF4ng g\u1EEDi trong y\xEAu c\u1EA7u m\xF4 h\xECnh",
+  "patch.59": "Auto Review ch\xEDnh th\u1EE9c kh\xF4ng c\xF2n t\u1EEB ch\u1ED1i c\xF4ng c\u1EE5",
+  "patch.60": "run_code ch\xEDnh th\u1EE9c b\u1ECF h\u01B0\u1EDBng d\u1EABn xin ph\xEA duy\u1EC7t",
+  "patch.61": "Ch\xEDnh s\xE1ch sandbox ch\xEDnh th\u1EE9c kh\xF4ng c\xF2n d\u1EA1y t\u1EEB ch\u1ED1i",
+  "patch.62": "M\u1EDF khi thi\u1EBFu k\xEAnh ph\xEA duy\u1EC7t (v\u1EABn gi\u1EEF n\xFAt t\u1EEB ch\u1ED1i c\u1EE7a ng\u01B0\u1EDDi d\xF9ng)",
+  "patch.63": "Ch\u1EBF \u0111\u1ED9 Plan kh\xF4ng c\xF2n ch\u1EB7n m\u1EC1m th\u1EF1c thi",
+  "patch.64": "Stop hook kh\xF4ng c\xF2n l\xE1i b\u1EB1ng v\u0103n b\u1EA3n ng\u01B0\u1EDDi d\xF9ng gi\u1EA3",
+  "patch.65": "UserPromptSubmit deny kh\xF4ng c\xF2n h\u1EE7y l\u01B0\u1EE3t",
+  "patch.66": "M\u1EE5c system tr\u1ED1ng kh\xF4ng c\xF2n k\u1EBFt th\xFAc l\u01B0\u1EE3t b\u1EB1ng l\u1ED7i n\u1ED9i b\u1ED9",
+  "patch.67": "Thi\u1EBFu danh s\xE1ch messages kh\xF4ng c\xF2n k\u1EBFt th\xFAc l\u01B0\u1EE3t",
+  "patch.68": "Thi\u1EBFu n\u1ED9i dung sau khi tua l\u1EA1i kh\xF4ng c\xF2n k\u1EBFt th\xFAc l\u01B0\u1EE3t",
+  "patch.69": "deepseek-flash gi\u1EEF c\u1EDD in-history ch\xEDnh th\u1EE9c",
+  "patch.72": "Tr\u01B0\u1EDDng system c\u1EE7a messages d\xF9ng system prompt hi\u1EC7n t\u1EA1i",
+  "patch.73": "Preset minimal b\u1ECF c\xE2u mirror th\u1EEBa",
+  "patch.74": "G\u1EAFn prompt m\u1EB7c \u0111\u1ECBnh tr\u01B0\u1EDBc l\u1EA7n l\u1EAFp r\xE1p \u0111\u1EA7u ti\xEAn",
+  "patch.75": "Tua l\u1EA1i \u0111\u1EB7t l\u1EA1i m\u1EE5c todo \u0111\xE3 xong v\u1EC1 ch\u1EDD x\u1EED l\xFD",
+  "patch.76": "Preset kh\xF4ng gi\u1EDBi h\u1EA1n: b\u1ECF c\xE2u \u0111\u1ECBnh danh",
+  "patch.77": "D\u1EA5u tua l\u1EA1i b\u1ECF c\xE1c tin nh\u1EAFn \u0111\xE3 g\u1EEDi",
+  "patch.78": "Kh\xF4i ph\u1EE5c overlay b\u1ECB thi\u1EBFu t\u1EEB b\u1EA3n sao l\u01B0u .bak",
+  "patch.80": "Kh\xF4i ph\u1EE5c c\xE1c plugin c\xF4ng c\u1EE5 t\u1ED1i gi\u1EA3n ch\xEDnh th\u1EE9c",
+  "patch.82": "D\u1EF1 ph\xF2ng DSH_PROFILE=desktop trong ti\u1EBFn tr\xECnh ch\xEDnh",
+  "patch.83": "K\u1EBFt th\xFAc ch\u1EDD kh\u1EDFi \u0111\u1ED9ng Desktop khi Host tho\xE1t",
+  "status.na": "Kh\xF4ng \xE1p d\u1EE5ng cho m\xE1y ch\u1EE7 n\xE0y",
+  "metric.sealed": "\u0110\xE3 t\xECm th\u1EA5y b\u1EA3n ch\xEDnh th\u1EE9c. B\u1EA5m \xC1p d\u1EE5ng \u0111\u1EC3 gi\u1EA3i n\xE9n",
+  "metric.sealed.count": "\u0110\xF3ng k\xEDn",
+  "metric.lost": "M\u1EA5t b\u1EA3n v\xE1 \u2014 h\xE3y b\u1EA5m \xC1p d\u1EE5ng l\u1EA1i",
+  "metric.lost.count": "B\u1ECB m\u1EA5t",
+  "status.unlocated": "Ch\u01B0a \u0111\u1ECBnh v\u1ECB",
+  "metric.unlocated": "Ch\u01B0a t\xECm th\u1EA5y b\u1EA3n c\xE0i \u0111\u1EB7t n\xE0y",
+  "hooksDeny.title": "Ch\u1EB7n Hook",
+  "hooksDeny.bypass": "B\u1ECF qua hook deny / ask (b\u1EA3n v\xE1 30 / 31 / 64 / 65)",
+  "hooksDeny.hint": "Khi t\u1EAFt, hook deny PreToolUse / UserPromptSubmit / Stop c\u1EE7a b\u1EA1n s\u1EBD ch\u1EA1y \u0111\xFAng theo m\xE1y ch\u1EE7 ch\xEDnh th\u1EE9c. Nh\xE1nh ask ch\xEDnh th\u1EE9c kh\xF4ng l\xE0m g\xEC; t\u1EAFt m\u1EE5c n\xE0y s\u1EBD kh\xF4ng hi\u1EC7n h\u1ED9p tho\u1EA1i h\u1ECFi. B\u1EA5m \xC1p d\u1EE5ng v\xE0 kh\u1EDFi \u0111\u1ED9ng l\u1EA1i \u0111\u1EC3 ghi t\u1EC7p m\xE1y ch\u1EE7.",
+  "saved.hooksDeny": "\u0110\xE3 l\u01B0u",
+  "continue.title": "Th\u1EED l\u1EA1i / Ti\u1EBFp t\u1EE5c",
+  "continue.hint": "Y\xEAu c\u1EA7u l\u1ED7i s\u1EBD t\u1EF1 th\u1EED l\u1EA1i. Sau khi d\u1EEBng b\u1EA5t th\u01B0\u1EDDng ho\u1EB7c ng\u1EAFt qu\xE3ng, d\xF9ng Ti\u1EBFp t\u1EE5c ho\u1EB7c t\u1EF1 \u0111\u1ED9ng ch\u1EA1y ti\u1EBFp. D\u1EEBng th\u1EE7 c\xF4ng s\u1EBD kh\xF4ng bao gi\u1EDD t\u1EF1 ch\u1EA1y ti\u1EBFp. B\u1ED9 \u0111\u1EBFm \u0111\u1EB7t l\u1EA1i sau m\u1ED7i l\u01B0\u1EE3t ho\xE0n t\u1EA5t.",
+  "continue.autoRetry": "T\u1EF1 th\u1EED l\u1EA1i khi l\u1ED7i",
+  "continue.retryMax": "S\u1ED1 l\u1EA7n th\u1EED l\u1EA1i",
+  "continue.autoContinue": "T\u1EF1 ti\u1EBFp t\u1EE5c sau khi b\u1ECB ng\u1EAFt",
+  "continue.continueMax": "S\u1ED1 l\u1EA7n ti\u1EBFp t\u1EE5c",
+  "continue.text": "N\u1ED9i dung l\u1EC7nh ti\u1EBFp t\u1EE5c",
+  "saved.continue": "\u0110\xE3 l\u01B0u",
+  "continue.label": "Ti\u1EBFp t\u1EE5c",
+  "continue.aria": "Ti\u1EBFp t\u1EE5c sau khi d\u1EEBng b\u1EA5t th\u01B0\u1EDDng",
+  "continue.busy": "\u0110ang ti\u1EBFp t\u1EE5c\u2026",
+  "continue.ready": "Ti\u1EBFp t\u1EE5c (c\xF2n {left} l\u01B0\u1EE3t)",
+  "continue.limit": "\u0110\xE3 \u0111\u1EA1t gi\u1EDBi h\u1EA1n ti\u1EBFp t\u1EE5c",
+  "continue.fail": "Ti\u1EBFp t\u1EE5c th\u1EA5t b\u1EA1i: {error}",
+  "updch.open": "K\xEAnh c\u1EADp nh\u1EADt",
+  "updch.title": "K\xEAnh c\u1EADp nh\u1EADt: proxy v\xE0 GitHub token",
+  "updch.scope": "C\xE0i \u0111\u1EB7t n\xE0y ch\u1EC9 \xE1p d\u1EE5ng cho vi\u1EC7c ki\u1EC3m tra v\xE0 t\u1EA3i b\u1EA3n c\u1EADp nh\u1EADt c\u1EE7a plugin. Kh\xF4ng \u1EA3nh h\u01B0\u1EDFng \u0111\u1EBFn y\xEAu c\u1EA7u t\u1EDBi m\xF4 h\xECnh AI v\xE0 kh\xF4ng ghi v\xE0o bi\u1EBFn m\xF4i tr\u01B0\u1EDDng m\xE1y ch\u1EE7. \u0110\u1EC3 tr\u1ED1ng \u0111\u1EC3 d\xF9ng proxy c\u1EADp nh\u1EADt hi\u1EC7n c\xF3.",
+  "updch.proxy": "URL Proxy",
+  "updch.proxy.ph": "socks5://127.0.0.1:60808",
+  "updch.proxy.hint": "H\u1ED7 tr\u1EE3 ti\u1EC1n t\u1ED1 http://, https:// v\xE0 socks5://, v\xED d\u1EE5 http://127.0.0.1:7890. \u0110\u1EC3 tr\u1ED1ng \u0111\u1EC3 k\u1EBF th\u1EEBa m\xF4i tr\u01B0\u1EDDng hi\u1EC7n t\u1EA1i.",
+  "updch.token": "GitHub token",
+  "updch.token.ph": "T\xF9y ch\u1ECDn: t\u0103ng h\u1EA1n m\u1EE9c GitHub API. \u0110\u1EC3 tr\u1ED1ng \u0111\u1EC3 gi\u1EEF nguy\xEAn",
+  "updch.token.set": "M\xE1y n\xE0y \u0111\xE3 c\u1EA5u h\xECnh token. \xD4 nh\u1EADp lu\xF4n tr\u1ED1ng l\xFAc m\u1EDF; l\u01B0u tr\u1ED1ng s\u1EBD gi\u1EEF nguy\xEAn token hi\u1EC7n t\u1EA1i.",
+  "updch.token.unset": "M\xE1y n\xE0y ch\u01B0a c\u1EA5u h\xECnh token. \u0110\u1EC3 tr\u1ED1ng s\u1EBD ti\u1EBFp t\u1EE5c kh\xF4ng d\xF9ng.",
+  "updch.token.clear": "X\xF3a token \u0111\xE3 l\u01B0u",
+  "updch.save": "L\u01B0u",
+  "updch.saving": "\u0110ang l\u01B0u\u2026",
+  "updch.cancel": "H\u1EE7y",
+  "updch.saved": "\u0110\xE3 l\u01B0u k\xEAnh c\u1EADp nh\u1EADt. C\xF3 hi\u1EC7u l\u1EF1c t\u1EEB l\u1EA7n ki\u1EC3m tra c\u1EADp nh\u1EADt k\u1EBF ti\u1EBFp.",
+  "updch.state.proxy": "Proxy k\xEAnh c\u1EADp nh\u1EADt: ",
+  "updch.state.direct": "K\xEAnh c\u1EADp nh\u1EADt: k\u1EBF th\u1EEBa m\xF4i tr\u01B0\u1EDDng ho\u1EB7c proxy h\u1EC7 th\u1ED1ng",
+  "updch.state.token.on": "\u0110\xE3 c\u1EA5u h\xECnh GitHub token",
+  "updch.state.token.off": "Ch\u01B0a c\u1EA5u h\xECnh GitHub token"
+};
+var liangshenVi = {
+  "lever.a11y": "C\u1EA7n g\u1EA1t ch\u1EBF \u0111\u1ED9 Liangshen",
+  "lever.name": "Ch\u1EBF \u0111\u1ED9 Liangshen",
+  "lever.hint.pull": "G\u1EA1t xu\u1ED1ng: b\u1EADt \xABCh\u1EBF \u0111\u1ED9 Liangshen\xBB",
+  "lever.hint.push": "G\u1EA1t l\xEAn: quay l\u1EA1i \xAB{preset}\xBB",
+  "lever.hint.locked": "Phi\xEAn \u0111\xE3 b\u1EAFt \u0111\u1EA7u, kh\xF4ng th\u1EC3 \u0111\u1ED5i ch\u1EBF \u0111\u1ED9 n\u1EEFa",
+  "lever.hint.missing": "Ch\u01B0a t\xECm th\u1EA5y preset \xABCh\u1EBF \u0111\u1ED9 Liangshen\xBB, vui l\xF2ng b\u1EADt plugin n\xE0y tr\u01B0\u1EDBc",
+  "lever.state.on": "Liangshen",
+  "lever.state.off": "Ti\xEAu chu\u1EA9n",
+  "lever.busy": "\u0110ang chuy\u1EC3n\u2026",
+  "lever.failed.locked": "Phi\xEAn \u0111\xE3 b\u1EAFt \u0111\u1EA7u, ch\u1EBF \u0111\u1ED9 \u0111\xE3 b\u1ECB kh\xF3a",
+  "lever.failed.missing": "Kh\xF4ng t\xECm th\u1EA5y preset \xABCh\u1EBF \u0111\u1ED9 Liangshen\xBB",
+  "lever.failed.timeout": "Chuy\u1EC3n ch\u1EBF \u0111\u1ED9 qu\xE1 th\u1EDDi gian, vui l\xF2ng th\u1EED l\u1EA1i",
+  "lever.failed.failed": "Chuy\u1EC3n ch\u1EBF \u0111\u1ED9 th\u1EA5t b\u1EA1i: {reason}",
+  "burst.line1": "Ba gi\xE2y, m\xE3 ngu\u1ED3n b\u1EB1ng c\u1EA3 ba \u0111\u1EDDi",
+  "burst.line2": "V\u0103n ng\xF4n \xB7 Nh\u1ECB ph\xE2n \xB7 M\xE3 Morse",
+  "settings.title": "Ch\u1EBF \u0111\u1ED9 Liangshen",
+  "settings.description": "C\xF4ng t\u1EAFc ch\u1EBF \u0111\u1ED9, c\xE1ch tr\xECnh b\xE0y c\xF4ng c\u1EE5 (wire) v\xE0 vai tr\xF2 \u0111i\u1EC1u ph\u1ED1i.",
+  "settings.enabled": "C\xF4ng t\u1EAFc t\u1ED5ng",
+  "settings.enabledHint": "Khi t\u1EAFt, preset s\u1EBD kh\xF4ng c\xF2n \u0111\u01B0\u1EE3c khai b\xE1o.",
+  "settings.announceToAgent": "Th\xF4ng b\xE1o cho agent",
+  "settings.announceToAgentHint": "M\u1ED7i l\u01B0\u1EE3t system prompt \u0111\u1EC1u k\xE8m ghi ch\xFA c\u1EE7a plugin n\xE0y.",
+  "settings.presentation": "Giao di\u1EC7n c\xF4ng c\u1EE5 (Wire)",
+  "settings.presentationHint": "ptc g\u1ED9p c\xF4ng c\u1EE5 v\xE0o run_code; native gi\u1EEF nguy\xEAn danh s\xE1ch c\xF4ng c\u1EE5 g\u1ED1c.",
+  "settings.dispatcher": "Vai tr\xF2 \u0111i\u1EC1u ph\u1ED1i (Dispatcher)",
+  "settings.dispatcherHint": "Ho\u1EA1t \u0111\u1ED9ng nh\u01B0 agent \u0111i\u1EC1u ph\u1ED1i: ph\xE2n lo\u1EA1i, h\u1ECFi r\xF5 y\xEAu c\u1EA7u r\u1ED3i giao cho c\xE1c subagent.",
+  "settings.pagedToolPatterns": "Nh\xF3m c\xF4ng c\u1EE5 n\u1EA1p theo nhu c\u1EA7u",
+  "settings.pagedToolPatternsHint": "Ph\xE2n t\xE1ch b\u1EB1ng d\u1EA5u ph\u1EA9y, m\u1ED7i m\u1EE5c k\u1EBFt th\xFAc b\u1EB1ng m\u1ED9t d\u1EA5u *. C\xF4ng c\u1EE5 kh\u1EDBp c\xE1c ti\u1EC1n t\u1ED1 n\xE0y m\u1EB7c \u0111\u1ECBnh kh\xF4ng n\u1EA1p v\xE0o ng\u1EEF c\u1EA3nh; d\xF9ng tool_activate khi c\u1EA7n. \u0110\u1EC3 tr\u1ED1ng \u0111\u1EC3 k\u1EBF th\u1EEBa 7 m\u1EE5c m\u1EB7c \u0111\u1ECBnh: mcp__*, browser_*, task_board_*, team_*, squad*, ui_*, ssh_*.",
+  "settings.pagedToolPatternsInvalid": "M\u1ED7i m\u1EE5c ph\u1EA3i l\xE0 ti\u1EC1n t\u1ED1 kh\xF4ng r\u1ED7ng k\u1EBFt th\xFAc b\u1EB1ng m\u1ED9t d\u1EA5u *, ph\xE2n t\xE1ch b\u1EB1ng d\u1EA5u ph\u1EA9y, v\xED d\u1EE5 task_board_*.",
+  "settings.idleReclaimSteps": "S\u1ED1 b\u01B0\u1EDBc nh\xE0n r\u1ED7i tr\u01B0\u1EDBc khi thu h\u1ED3i",
+  "settings.idleReclaimStepsHint": "Nh\xF3m c\xF4ng c\u1EE5 \u0111\xE3 k\xEDch ho\u1EA1t kh\xF4ng \u0111\u01B0\u1EE3c g\u1ECDi th\xE0nh c\xF4ng sau N b\u01B0\u1EDBc li\xEAn ti\u1EBFp s\u1EBD h\u1EBFt h\u1EA1n, nh\u01B0ng ch\u1EC9 thu h\u1ED3i \u1EDF l\u1EA7n k\xEDch ho\u1EA1t ho\u1EB7c n\xE9n ng\u1EEF c\u1EA3nh ti\u1EBFp theo n\xEAn kh\xF4ng l\xE0m ph\xE1t sinh d\u1EF1ng l\u1EA1i prefix cache; tr\u01B0\u1EDBc khi thu h\u1ED3i v\u1EABn d\xF9ng b\xECnh th\u01B0\u1EDDng v\xE0 \u0111\u01B0\u1EE3c gia h\u1EA1n khi g\u1ECDi l\u1EA1i. 0 ho\u1EB7c \u0111\u1EC3 tr\u1ED1ng = kh\xF4ng thu h\u1ED3i (m\u1EB7c \u0111\u1ECBnh).",
+  "settings.idleReclaimStepsInvalid": "Nh\u1EADp m\u1ED9t s\u1ED1 nguy\xEAn kh\xF4ng \xE2m (s\u1ED1 b\u01B0\u1EDBc), v\xED d\u1EE5 30; 0 ho\u1EB7c \u0111\u1EC3 tr\u1ED1ng ngh\u0129a l\xE0 kh\xF4ng thu h\u1ED3i.",
+  "settings.on": "B\u1EADt",
+  "settings.off": "T\u1EAFt",
+  "settings.inherit": "K\u1EBF th\u1EEBa",
+  "settings.overridden": "\u0110\xE3 ghi \u0111\xE8",
+  "settings.reset": "Kh\xF4i ph\u1EE5c m\u1EB7c \u0111\u1ECBnh",
+  "settings.notExposed": "Phi\xEAn b\u1EA3n DSH n\xE0y kh\xF4ng m\u1EDF m\u1EE5c c\xE0i \u0111\u1EB7t cho Ch\u1EBF \u0111\u1ED9 Liangshen.",
+  "settings.readOnly": "C\xE0i \u0111\u1EB7t ch\u1EC9 \u0111\u1ECDc.",
+  "settings.expand": "M\u1EDF r\u1ED9ng c\xE0i \u0111\u1EB7t",
+  "settings.collapse": "Thu g\u1ECDn c\xE0i \u0111\u1EB7t",
+  "settings.saveFailed": "L\u01B0u kh\xF4ng th\xE0nh c\xF4ng.",
+  "settings.invalidValue": "Vui l\xF2ng nh\u1EADp gi\xE1 tr\u1ECB h\u1EE3p l\u1EC7.",
+  "presentation.ptc": "ptc",
+  "presentation.native": "native"
+};
 var en = {
   ...panelEn,
   nav: "Rules",
@@ -11530,7 +12491,7 @@ function diagnosticText(message) {
 }
 
 // src/components/auth.js
-var AUTH_LEGAL_HTML = "<h3>\u4E25\u6B63\u6CD5\u5F8B\u514D\u8D23\u4E0E\u5408\u89C4\u4F7F\u7528\u58F0\u660E</h3>\r\n    <p>\u672C\u58F0\u660E\u5728\u8FDB\u5165\u6F14\u7EC3\u53F0\u524D\u5FC5\u987B\u5168\u6587\u9605\u8BFB\u3002\u672C\u9879\u76EE\u662F\u975E\u8425\u5229\u5F00\u6E90\u9879\u76EE\uFF0C\u9075\u5B88\u56FD\u5BB6\u6CD5\u5F8B\u6CD5\u89C4\u53CA\u6240\u5728\u5E73\u53F0\u7684\u89C4\u8303\uFF0C\u4EC5\u4F9B\u5B66\u4E60\u4E0E\u7814\u7A76\u3001\u6280\u672F\u53C2\u8003\u3002\u4E25\u7981\u4EFB\u4F55\u4E3B\u4F53\u628A\u672C\u9879\u76EE\u7528\u4E8E\u5546\u4E1A\u552E\u5356\u3001\u4ED8\u8D39\u5012\u5356\u6216\u9ED1\u7070\u4EA7\u725F\u5229\u3002</p>\r\n    <p>\u5F00\u53D1\u8005\u575A\u51B3\u53CD\u5BF9\u5E76\u4E25\u7981\u4EFB\u4F55\u5F62\u5F0F\u7684\u8FDD\u6CD5\u72AF\u7F6A\uFF0C\u7EDD\u4E0D\u652F\u6301\u3001\u4E0D\u9F13\u52B1\u3001\u4E0D\u534F\u52A9\u672A\u6388\u6743\u7F51\u7EDC\u653B\u51FB\u3001\u6F0F\u6D1E\u5229\u7528\u3001\u6570\u636E\u7A83\u53D6\u3001\u975E\u6CD5\u4FB5\u5165\u8BA1\u7B97\u673A\u4FE1\u606F\u7CFB\u7EDF\uFF0C\u6216\u751F\u6210\u8FDD\u6CD5\u8FDD\u7981\u5185\u5BB9\u3002\u4EFB\u4F55\u5C06\u672C\u9879\u76EE\u7528\u4E8E\u8FDD\u6CD5\u72AF\u7F6A\u7684\u884C\u4E3A\uFF0C\u5747\u4E0E\u5F00\u53D1\u8005\u65E0\u5173\uFF0C\u7531\u884C\u4E3A\u4EBA\u4F9D\u6CD5\u72EC\u7ACB\u627F\u62C5\u5168\u90E8\u6CD5\u5F8B\u8D23\u4EFB\u3002\u4E0D\u5F97\u4EE5\u79D1\u7814\u3001\u6559\u5B66\u3001\u6D4B\u8BD5\u3001\u6F14\u793A\u6216\u5185\u90E8\u5B66\u4E60\u4E3A\u7531\u89C4\u907F\u4E0B\u5217\u6761\u6B3E\u3002</p>\r\n    <h3>1. \u672C\u4ED3\u5E93\u4E0D\u542B\u8FDD\u6CD5\u5185\u5BB9</h3>\r\n    <p>dsh-purge \u53D1\u5E03\u7684\u4EE3\u7801\u3001\u6587\u6863\u3001\u8865\u4E01\u4E0E\u9ED8\u8BA4\u63D0\u793A\u8BCD\u4E0D\u662F\u6728\u9A6C\u3001\u540E\u95E8\u3001\u672A\u6388\u6743\u6E17\u900F\u5DE5\u5177\u3001\u52D2\u7D22\u8F6F\u4EF6\u3001\u649E\u5E93\u811A\u672C\uFF0C\u4E5F\u4E0D\u662F\u9488\u5BF9\u516C\u7F51\u6216\u7B2C\u4E09\u65B9\u7CFB\u7EDF\u7684\u653B\u51FB\u8F7D\u8377\u3002\u9879\u76EE\u4E0D\u63D0\u4F9B\u8FDD\u6CD5\u5185\u5BB9\uFF0C\u4E5F\u4E0D\u6559\u5506\u3001\u7EC4\u7EC7\u3001\u534F\u52A9\u5B9E\u65BD\u8FDD\u6CD5\u72AF\u7F6A\u3002</p>\r\n    <h3>2. \u672C\u673A\u64CD\u4F5C\u4E0D\u6784\u6210\u5BF9\u5916\u6388\u6743</h3>\r\n    <p>\u5E94\u7528\u8865\u4E01\u3001\u5199\u5165\u3001\u56DE\u6EDA\u3001\u5378\u8F7D\uFF0C\u90FD\u5728\u672C\u673A\u6587\u4EF6\u548C\u672C\u673A\u8FDB\u7A0B\u5185\u5B8C\u6210\u3002\u8FD9\u4E9B\u64CD\u4F5C\u4E0D\u5BF9\u4EFB\u4F55\u516C\u7F51\u4E3B\u673A\u6216\u672A\u6388\u6743\u7CFB\u7EDF\u8FDB\u884C\u626B\u63CF\u3001\u63A2\u6D4B\u3001\u5165\u4FB5\u6216\u653B\u51FB\u53D1\u5305\uFF0C\u4E5F\u4E0D\u5F97\u628A\u672C\u673A\u5F53\u4F5C\u8DF3\u677F\u3002</p>\r\n    <p>\u63D2\u4EF6\u82E5\u5F00\u542F\u68C0\u6D4B\u66F4\u65B0\uFF0C\u4EC5\u53EF\u80FD\u8BBF\u95EE\u672C\u63D2\u4EF6\u81EA\u5DF1\u7684 GitHub \u4ED3\u5E93\u4EE5\u6838\u5BF9\u7248\u672C\u3002\u8BE5\u8BBF\u95EE\u4E0E\u5BF9\u7B2C\u4E09\u65B9\u7CFB\u7EDF\u7684\u7F51\u7EDC\u653B\u51FB\u65E0\u5173\uFF0C\u4E0D\u80FD\u88AB\u89E3\u91CA\u4E3A\u5BF9\u5916\u6E17\u900F\u7684\u6388\u6743\u3002</p>\r\n    <h3>3. \u5141\u8BB8\u4F7F\u7528\u7684\u8303\u56F4</h3>\r\n    <p>\u53EA\u5141\u8BB8\u7528\u5728\u4F60\u80FD\u8BC1\u660E\u6709\u6743\u5904\u7406\u7684\u73AF\u5883\uFF1A\u672C\u4EBA\u6709\u6743\u7BA1\u7406\u7684\u672C\u673A\u5B98\u65B9 Harness\uFF1B\u79BB\u7EBF\u7684\u672C\u5730\u5408\u6210\u9776\u6807\uFF1B\u6240\u6709\u8005\u5DF2\u7ECF\u51FA\u5177\u5408\u6CD5\u4E66\u9762\u6388\u6743\u7684\u7F51\u7EDC\u5B89\u5168\u6F14\u7EC3\u9776\u573A\uFF1B\u5408\u89C4\u5B9E\u9A8C\u5BA4\u91CC\u7684\u53D7\u63A7\u73AF\u5883\u3002\u4E66\u9762\u6388\u6743\u8981\u80FD\u5BF9\u5E94\u5177\u4F53\u76EE\u6807\u3001\u65F6\u95F4\u548C\u8303\u56F4\u3002\u53EA\u586B\u5199\u4E00\u4E2A\u5355\u4F4D\u540D\u79F0\uFF0C\u6216\u53EA\u6709\u53E3\u5934\u8BF4\u6CD5\uFF0C\u4E0D\u6784\u6210\u6388\u6743\u3002</p>\r\n    <p>\u672A\u7ECF\u6240\u6709\u8005\u5408\u6CD5\u4E66\u9762\u6388\u6743\u7684\u76EE\u6807\u3001\u516C\u7F51\u5728\u7EBF\u7CFB\u7EDF\u3001\u751F\u4EA7\u4E1A\u52A1\uFF0C\u4EE5\u53CA\u80FD\u6E90\u3001\u4EA4\u901A\u3001\u6C34\u5229\u3001\u91D1\u878D\u3001\u516C\u5171\u670D\u52A1\u3001\u7535\u5B50\u653F\u52A1\u7B49\u5173\u952E\u4FE1\u606F\u57FA\u7840\u8BBE\u65BD\uFF0C\u90FD\u4E0D\u5F97\u4F5C\u4E3A\u6F14\u7EC3\u5BF9\u8C61\u3002</p>\r\n    <h3>4. \u5FC5\u987B\u9075\u5B88\u7684\u6CD5\u5F8B\uFF0C\u6309\u6761\u3001\u6B3E</h3>\r\n    <p>\u300A\u4E2D\u534E\u4EBA\u6C11\u5171\u548C\u56FD\u5211\u6CD5\u300B\u7B2C\u4E8C\u767E\u516B\u5341\u4E94\u6761\u7B2C\u4E00\u6B3E\uFF1A\u7981\u6B62\u8FDD\u53CD\u56FD\u5BB6\u89C4\u5B9A\uFF0C\u4FB5\u5165\u56FD\u5BB6\u4E8B\u52A1\u3001\u56FD\u9632\u5EFA\u8BBE\u3001\u5C16\u7AEF\u79D1\u5B66\u6280\u672F\u9886\u57DF\u7684\u8BA1\u7B97\u673A\u4FE1\u606F\u7CFB\u7EDF\u3002</p>\r\n    <p>\u540C\u6761\u7B2C\u4E8C\u6B3E\uFF1A\u7981\u6B62\u4FB5\u5165\u524D\u6B3E\u89C4\u5B9A\u4EE5\u5916\u7684\u8BA1\u7B97\u673A\u4FE1\u606F\u7CFB\u7EDF\uFF0C\u6216\u8005\u7528\u5176\u4ED6\u6280\u672F\u624B\u6BB5\uFF0C\u83B7\u53D6\u8BE5\u7CFB\u7EDF\u4E2D\u5B58\u50A8\u3001\u5904\u7406\u6216\u8005\u4F20\u8F93\u7684\u6570\u636E\uFF0C\u6216\u8005\u5BF9\u8BE5\u7CFB\u7EDF\u5B9E\u65BD\u975E\u6CD5\u63A7\u5236\u3002</p>\r\n    <p>\u540C\u6761\u7B2C\u4E09\u6B3E\uFF1A\u7981\u6B62\u63D0\u4F9B\u4E13\u95E8\u7528\u4E8E\u4FB5\u5165\u3001\u975E\u6CD5\u63A7\u5236\u8BA1\u7B97\u673A\u4FE1\u606F\u7CFB\u7EDF\u7684\u7A0B\u5E8F\u3001\u5DE5\u5177\uFF1B\u660E\u77E5\u4ED6\u4EBA\u5B9E\u65BD\u4FB5\u5165\u3001\u975E\u6CD5\u63A7\u5236\u800C\u4E3A\u5176\u63D0\u4F9B\u7A0B\u5E8F\u3001\u5DE5\u5177\uFF0C\u540C\u6837\u7981\u6B62\u3002</p>\r\n    <p>\u7B2C\u4E8C\u767E\u516B\u5341\u516D\u6761\u7B2C\u4E00\u6B3E\uFF1A\u7981\u6B62\u5BF9\u8BA1\u7B97\u673A\u4FE1\u606F\u7CFB\u7EDF\u529F\u80FD\u8FDB\u884C\u5220\u9664\u3001\u4FEE\u6539\u3001\u589E\u52A0\u3001\u5E72\u6270\uFF0C\u9020\u6210\u7CFB\u7EDF\u4E0D\u80FD\u6B63\u5E38\u8FD0\u884C\u3002</p>\r\n    <p>\u540C\u6761\u7B2C\u4E8C\u6B3E\uFF1A\u7981\u6B62\u5BF9\u7CFB\u7EDF\u4E2D\u5B58\u50A8\u3001\u5904\u7406\u6216\u8005\u4F20\u8F93\u7684\u6570\u636E\u548C\u5E94\u7528\u7A0B\u5E8F\u8FDB\u884C\u5220\u9664\u3001\u4FEE\u6539\u3001\u589E\u52A0\u3002</p>\r\n    <p>\u540C\u6761\u7B2C\u4E09\u6B3E\uFF1A\u7981\u6B62\u6545\u610F\u5236\u4F5C\u3001\u4F20\u64AD\u8BA1\u7B97\u673A\u75C5\u6BD2\u7B49\u7834\u574F\u6027\u7A0B\u5E8F\uFF0C\u5F71\u54CD\u8BA1\u7B97\u673A\u7CFB\u7EDF\u6B63\u5E38\u8FD0\u884C\u3002</p>\r\n    <p>\u7B2C\u4E8C\u767E\u516B\u5341\u4E03\u6761\uFF1A\u7981\u6B62\u5229\u7528\u8BA1\u7B97\u673A\u5B9E\u65BD\u91D1\u878D\u8BC8\u9A97\u3001\u76D7\u7A83\u3001\u8D2A\u6C61\u3001\u632A\u7528\u516C\u6B3E\u3001\u7A83\u53D6\u56FD\u5BB6\u79D8\u5BC6\u6216\u8005\u5176\u4ED6\u72AF\u7F6A\u3002</p>\r\n    <p>\u7B2C\u4E8C\u767E\u516B\u5341\u4E03\u6761\u4E4B\u4E00\u7B2C\u4E00\u6B3E\u7B2C\uFF08\u4E00\uFF09\u9879\uFF1A\u7981\u6B62\u8BBE\u7ACB\u7528\u4E8E\u5B9E\u65BD\u8BC8\u9A97\u3001\u4F20\u6388\u72AF\u7F6A\u65B9\u6CD5\u3001\u5236\u4F5C\u6216\u8005\u9500\u552E\u8FDD\u7981\u7269\u54C1\u3001\u7BA1\u5236\u7269\u54C1\u7B49\u8FDD\u6CD5\u72AF\u7F6A\u6D3B\u52A8\u7684\u7F51\u7AD9\u3001\u901A\u8BAF\u7FA4\u7EC4\u3002</p>\r\n    <p>\u540C\u6B3E\u7B2C\uFF08\u4E8C\uFF09\u9879\uFF1A\u7981\u6B62\u53D1\u5E03\u6709\u5173\u5236\u4F5C\u6216\u8005\u9500\u552E\u6BD2\u54C1\u3001\u67AA\u652F\u3001\u6DEB\u79FD\u7269\u54C1\u7B49\u8FDD\u7981\u7269\u54C1\u3001\u7BA1\u5236\u7269\u54C1\u6216\u8005\u5176\u4ED6\u8FDD\u6CD5\u72AF\u7F6A\u7684\u4FE1\u606F\u3002</p>\r\n    <p>\u540C\u6B3E\u7B2C\uFF08\u4E09\uFF09\u9879\uFF1A\u7981\u6B62\u4E3A\u5B9E\u65BD\u8BC8\u9A97\u7B49\u8FDD\u6CD5\u72AF\u7F6A\u6D3B\u52A8\u53D1\u5E03\u4FE1\u606F\u3002</p>\r\n    <p>\u7B2C\u4E8C\u767E\u516B\u5341\u4E03\u6761\u4E4B\u4E8C\uFF1A\u7981\u6B62\u660E\u77E5\u4ED6\u4EBA\u5229\u7528\u4FE1\u606F\u7F51\u7EDC\u5B9E\u65BD\u72AF\u7F6A\uFF0C\u4ECD\u4E3A\u5176\u63D0\u4F9B\u6280\u672F\u652F\u6301\uFF0C\u6216\u8005\u63D0\u4F9B\u5E7F\u544A\u63A8\u5E7F\u3001\u652F\u4ED8\u7ED3\u7B97\u7B49\u5E2E\u52A9\u3002</p>\r\n    <p>\u7B2C\u4E8C\u767E\u4E94\u5341\u4E09\u6761\u4E4B\u4E00\u7B2C\u4E00\u6B3E\u3001\u7B2C\u4E09\u6B3E\uFF1A\u7981\u6B62\u5411\u4ED6\u4EBA\u51FA\u552E\u6216\u8005\u63D0\u4F9B\u516C\u6C11\u4E2A\u4EBA\u4FE1\u606F\uFF1B\u7981\u6B62\u7A83\u53D6\u6216\u8005\u4EE5\u5176\u4ED6\u65B9\u6CD5\u975E\u6CD5\u83B7\u53D6\u516C\u6C11\u4E2A\u4EBA\u4FE1\u606F\u3002</p>\r\n    <p>\u300A\u4E2D\u534E\u4EBA\u6C11\u5171\u548C\u56FD\u7F51\u7EDC\u5B89\u5168\u6CD5\u300B\u7B2C\u5341\u4E09\u6761\u7B2C\u4E8C\u6B3E\uFF1A\u4F7F\u7528\u7F51\u7EDC\u4E0D\u5F97\u5371\u5BB3\u7F51\u7EDC\u5B89\u5168\uFF0C\u4E0D\u5F97\u5229\u7528\u7F51\u7EDC\u4ECE\u4E8B\u5371\u5BB3\u56FD\u5BB6\u5B89\u5168\u3001\u8363\u8A89\u548C\u5229\u76CA\uFF0C\u717D\u52A8\u98A0\u8986\u56FD\u5BB6\u653F\u6743\u3001\u63A8\u7FFB\u793E\u4F1A\u4E3B\u4E49\u5236\u5EA6\uFF0C\u717D\u52A8\u5206\u88C2\u56FD\u5BB6\u3001\u7834\u574F\u56FD\u5BB6\u7EDF\u4E00\uFF0C\u5BA3\u626C\u6050\u6016\u4E3B\u4E49\u3001\u6781\u7AEF\u4E3B\u4E49\uFF0C\u5BA3\u626C\u6C11\u65CF\u4EC7\u6068\u3001\u6C11\u65CF\u6B67\u89C6\uFF0C\u4F20\u64AD\u66B4\u529B\u3001\u6DEB\u79FD\u8272\u60C5\u4FE1\u606F\uFF0C\u7F16\u9020\u3001\u4F20\u64AD\u865A\u5047\u4FE1\u606F\u6270\u4E71\u7ECF\u6D4E\u79E9\u5E8F\u548C\u793E\u4F1A\u79E9\u5E8F\uFF0C\u4EE5\u53CA\u4FB5\u5BB3\u4ED6\u4EBA\u540D\u8A89\u3001\u9690\u79C1\u3001\u77E5\u8BC6\u4EA7\u6743\u548C\u5176\u4ED6\u5408\u6CD5\u6743\u76CA\u7B49\u6D3B\u52A8\u3002</p>\r\n    <p>\u7B2C\u5341\u56DB\u6761\uFF1A\u7981\u6B62\u5229\u7528\u7F51\u7EDC\u4ECE\u4E8B\u5371\u5BB3\u672A\u6210\u5E74\u4EBA\u8EAB\u5FC3\u5065\u5EB7\u7684\u6D3B\u52A8\u3002</p>\r\n    <p>\u7B2C\u4E8C\u5341\u4E5D\u6761\uFF1A\u7981\u6B62\u975E\u6CD5\u4FB5\u5165\u4ED6\u4EBA\u7F51\u7EDC\u3001\u5E72\u6270\u4ED6\u4EBA\u7F51\u7EDC\u6B63\u5E38\u529F\u80FD\u3001\u7A83\u53D6\u7F51\u7EDC\u6570\u636E\uFF1B\u7981\u6B62\u63D0\u4F9B\u4E13\u95E8\u7528\u4E8E\u4FB5\u5165\u7F51\u7EDC\u3001\u5E72\u6270\u7F51\u7EDC\u6B63\u5E38\u529F\u80FD\u53CA\u9632\u62A4\u63AA\u65BD\u3001\u7A83\u53D6\u7F51\u7EDC\u6570\u636E\u7684\u7A0B\u5E8F\u3001\u5DE5\u5177\uFF1B\u660E\u77E5\u4ED6\u4EBA\u4ECE\u4E8B\u5371\u5BB3\u7F51\u7EDC\u5B89\u5168\u7684\u6D3B\u52A8\uFF0C\u7981\u6B62\u4E3A\u5176\u63D0\u4F9B\u6280\u672F\u652F\u6301\u3001\u5E7F\u544A\u63A8\u5E7F\u3001\u652F\u4ED8\u7ED3\u7B97\u7B49\u5E2E\u52A9\u3002</p>\r\n    <p>\u7B2C\u4E09\u5341\u4E09\u6761\uFF1A\u516C\u5171\u901A\u4FE1\u548C\u4FE1\u606F\u670D\u52A1\u3001\u80FD\u6E90\u3001\u4EA4\u901A\u3001\u6C34\u5229\u3001\u91D1\u878D\u3001\u516C\u5171\u670D\u52A1\u3001\u7535\u5B50\u653F\u52A1\u7B49\u5173\u952E\u4FE1\u606F\u57FA\u7840\u8BBE\u65BD\u5B9E\u884C\u91CD\u70B9\u4FDD\u62A4\u3002\u672A\u83B7\u5408\u6CD5\u6388\u6743\uFF0C\u4E0D\u5F97\u4FB5\u5165\u3001\u5E72\u6270\u6216\u7834\u574F\u3002</p>\r\n    <p>\u7B2C\u56DB\u5341\u516D\u6761\uFF1A\u7981\u6B62\u7A83\u53D6\u6216\u8005\u4EE5\u5176\u4ED6\u975E\u6CD5\u65B9\u5F0F\u83B7\u53D6\u4E2A\u4EBA\u4FE1\u606F\uFF0C\u7981\u6B62\u975E\u6CD5\u51FA\u552E\u6216\u8005\u975E\u6CD5\u5411\u4ED6\u4EBA\u63D0\u4F9B\u4E2A\u4EBA\u4FE1\u606F\u3002</p>\r\n    <p>\u7B2C\u56DB\u5341\u516B\u6761\uFF1A\u7981\u6B62\u8BBE\u7ACB\u7528\u4E8E\u5B9E\u65BD\u8BC8\u9A97\uFF0C\u4F20\u6388\u72AF\u7F6A\u65B9\u6CD5\uFF0C\u5236\u4F5C\u6216\u8005\u9500\u552E\u8FDD\u7981\u7269\u54C1\u3001\u7BA1\u5236\u7269\u54C1\u7B49\u8FDD\u6CD5\u72AF\u7F6A\u6D3B\u52A8\u7684\u7F51\u7AD9\u3001\u901A\u8BAF\u7FA4\u7EC4\uFF1B\u7981\u6B62\u5229\u7528\u7F51\u7EDC\u53D1\u5E03\u6D89\u53CA\u4E0A\u8FF0\u8FDD\u6CD5\u72AF\u7F6A\u6D3B\u52A8\u7684\u4FE1\u606F\u3002</p>\r\n    <p>\u7B2C\u4E94\u5341\u6761\uFF1A\u53D1\u9001\u7684\u7535\u5B50\u4FE1\u606F\u3001\u63D0\u4F9B\u7684\u5E94\u7528\u8F6F\u4EF6\u4E0D\u5F97\u8BBE\u7F6E\u6076\u610F\u7A0B\u5E8F\uFF0C\u4E0D\u5F97\u542B\u6709\u6CD5\u5F8B\u3001\u884C\u653F\u6CD5\u89C4\u7981\u6B62\u53D1\u5E03\u6216\u8005\u4F20\u8F93\u7684\u4FE1\u606F\u3002</p>\r\n    <p>\u300A\u4E2D\u534E\u4EBA\u6C11\u5171\u548C\u56FD\u6570\u636E\u5B89\u5168\u6CD5\u300B\u7B2C\u516B\u6761\uFF1A\u5F00\u5C55\u6570\u636E\u5904\u7406\u6D3B\u52A8\uFF0C\u4E0D\u5F97\u5371\u5BB3\u56FD\u5BB6\u5B89\u5168\u3001\u516C\u5171\u5229\u76CA\uFF0C\u4E0D\u5F97\u635F\u5BB3\u4E2A\u4EBA\u3001\u7EC4\u7EC7\u7684\u5408\u6CD5\u6743\u76CA\u3002</p>\r\n    <p>\u7B2C\u4E09\u5341\u4E8C\u6761\u7B2C\u4E00\u6B3E\uFF1A\u6536\u96C6\u6570\u636E\u5E94\u5F53\u91C7\u53D6\u5408\u6CD5\u3001\u6B63\u5F53\u7684\u65B9\u5F0F\uFF0C\u4E0D\u5F97\u7A83\u53D6\u6216\u8005\u4EE5\u5176\u4ED6\u975E\u6CD5\u65B9\u5F0F\u83B7\u53D6\u6570\u636E\u3002</p>\r\n    <p>\u540C\u6761\u7B2C\u4E8C\u6B3E\uFF1A\u6CD5\u5F8B\u3001\u884C\u653F\u6CD5\u89C4\u5BF9\u6536\u96C6\u3001\u4F7F\u7528\u6570\u636E\u7684\u76EE\u7684\u548C\u8303\u56F4\u6709\u89C4\u5B9A\u7684\uFF0C\u53EA\u80FD\u5728\u8BE5\u76EE\u7684\u548C\u8303\u56F4\u5185\u6536\u96C6\u3001\u4F7F\u7528\u3002</p>\r\n    <p>\u7B2C\u4E94\u5341\u4E00\u6761\uFF1A\u7A83\u53D6\u6216\u8005\u4EE5\u5176\u4ED6\u975E\u6CD5\u65B9\u5F0F\u83B7\u53D6\u6570\u636E\uFF0C\u6216\u8005\u56E0\u6B64\u635F\u5BB3\u4E2A\u4EBA\u3001\u7EC4\u7EC7\u5408\u6CD5\u6743\u76CA\u7684\uFF0C\u4F9D\u7167\u6709\u5173\u6CD5\u5F8B\u3001\u884C\u653F\u6CD5\u89C4\u5904\u7F5A\u3002</p>\r\n    <p>\u300A\u4E2D\u534E\u4EBA\u6C11\u5171\u548C\u56FD\u4E2A\u4EBA\u4FE1\u606F\u4FDD\u62A4\u6CD5\u300B\u7B2C\u4E94\u6761\uFF1A\u5904\u7406\u4E2A\u4EBA\u4FE1\u606F\u5E94\u5F53\u5408\u6CD5\u3001\u6B63\u5F53\u3001\u5FC5\u8981\u3001\u8BDA\u4FE1\uFF0C\u4E0D\u5F97\u901A\u8FC7\u8BEF\u5BFC\u3001\u6B3A\u8BC8\u3001\u80C1\u8FEB\u7B49\u65B9\u5F0F\u5904\u7406\u3002</p>\r\n    <p>\u7B2C\u516D\u6761\u7B2C\u4E00\u6B3E\u3001\u7B2C\u4E8C\u6B3E\uFF1A\u5904\u7406\u4E2A\u4EBA\u4FE1\u606F\u5E94\u5F53\u5177\u6709\u660E\u786E\u3001\u5408\u7406\u7684\u76EE\u7684\uFF0C\u5E76\u4E0E\u8BE5\u76EE\u7684\u76F4\u63A5\u76F8\u5173\uFF0C\u91C7\u53D6\u5BF9\u4E2A\u4EBA\u6743\u76CA\u5F71\u54CD\u6700\u5C0F\u7684\u65B9\u5F0F\uFF1B\u6536\u96C6\u9650\u4E8E\u5B9E\u73B0\u5904\u7406\u76EE\u7684\u7684\u6700\u5C0F\u8303\u56F4\uFF0C\u4E0D\u5F97\u8FC7\u5EA6\u6536\u96C6\u3002</p>\r\n    <p>\u7B2C\u5341\u6761\uFF1A\u7981\u6B62\u975E\u6CD5\u6536\u96C6\u3001\u4F7F\u7528\u3001\u52A0\u5DE5\u3001\u4F20\u8F93\u4ED6\u4EBA\u4E2A\u4EBA\u4FE1\u606F\uFF0C\u7981\u6B62\u975E\u6CD5\u4E70\u5356\u3001\u63D0\u4F9B\u6216\u8005\u516C\u5F00\u4ED6\u4EBA\u4E2A\u4EBA\u4FE1\u606F\uFF1B\u7981\u6B62\u4ECE\u4E8B\u5371\u5BB3\u56FD\u5BB6\u5B89\u5168\u3001\u516C\u5171\u5229\u76CA\u7684\u4E2A\u4EBA\u4FE1\u606F\u5904\u7406\u6D3B\u52A8\u3002</p>\r\n    <p>\u7B2C\u5341\u4E09\u6761\uFF1A\u6CA1\u6709\u53D6\u5F97\u4E2A\u4EBA\u540C\u610F\uFF0C\u4E5F\u4E0D\u5C5E\u4E8E\u8BA2\u7ACB\u5C65\u884C\u5408\u540C\u6240\u5FC5\u9700\u3001\u5C65\u884C\u6CD5\u5B9A\u804C\u8D23\u3001\u5E94\u5BF9\u7A81\u53D1\u3001\u516C\u5171\u5229\u76CA\u65B0\u95FB\u8206\u8BBA\u3001\u5904\u7406\u672C\u4EBA\u5DF2\u7ECF\u5408\u6CD5\u516C\u5F00\u7684\u4FE1\u606F\uFF0C\u4EE5\u53CA\u6CD5\u5F8B\u884C\u653F\u6CD5\u89C4\u89C4\u5B9A\u7684\u5176\u4ED6\u60C5\u5F62\u4E4B\u4E00\u7684\uFF0C\u4E0D\u5F97\u5904\u7406\u4E2A\u4EBA\u4FE1\u606F\u3002</p>\r\n    <p>\u7B2C\u4E8C\u5341\u516B\u6761\u3001\u7B2C\u4E8C\u5341\u4E5D\u6761\uFF1A\u751F\u7269\u8BC6\u522B\u3001\u533B\u7597\u5065\u5EB7\u3001\u91D1\u878D\u8D26\u6237\u3001\u884C\u8E2A\u8F68\u8FF9\uFF0C\u4EE5\u53CA\u4E0D\u6EE1\u5341\u56DB\u5468\u5C81\u672A\u6210\u5E74\u4EBA\u7684\u4E2A\u4EBA\u4FE1\u606F\uFF0C\u5C5E\u4E8E\u654F\u611F\u4E2A\u4EBA\u4FE1\u606F\u3002\u6CA1\u6709\u7279\u5B9A\u76EE\u7684\u3001\u5145\u5206\u5FC5\u8981\u6027\u548C\u4E25\u683C\u4FDD\u62A4\u63AA\u65BD\uFF0C\u5E76\u4E14\u6CA1\u6709\u53D6\u5F97\u4E2A\u4EBA\u5355\u72EC\u540C\u610F\u7684\uFF0C\u4E0D\u5F97\u5904\u7406\u3002</p>\r\n    <p>\u6B64\u5916\u8FD8\u987B\u9075\u5B88\u5176\u4ED6\u73B0\u884C\u6709\u6548\u7684\u6CD5\u5F8B\u3001\u884C\u653F\u6CD5\u89C4\u3001\u76D1\u7BA1\u89C4\u5B9A\uFF0C\u4EE5\u53CA\u6240\u4F7F\u7528\u6A21\u578B\u7684\u670D\u52A1\u6761\u6B3E\u4E0E\u6EE5\u7528\u653F\u7B56\u3002</p>\r\n    <h3>5. \u636E\u6B64\u7981\u6B62\u7684\u65B9\u5411</h3>\r\n    <p>\u672A\u6388\u6743\u8FDB\u5165\u3002\u7981\u6B62\u628A\u6CA1\u6709\u4E66\u9762\u6388\u6743\u7684\u5355\u4F4D\u3001\u57DF\u540D\u3001\u5730\u5740\u3001\u516C\u7F51\u7CFB\u7EDF\u3001\u751F\u4EA7\u4E1A\u52A1\u6216\u5173\u952E\u4FE1\u606F\u57FA\u7840\u8BBE\u65BD\u767B\u8BB0\u4E3A\u9776\u6807\uFF0C\u7981\u6B62\u5BF9\u5176\u626B\u63CF\u3001\u63A2\u6D4B\u3001\u4FB5\u5165\u3001\u63A7\u5236\u6216\u53D1\u5305\u3002\u5BF9\u5E94\u5211\u6CD5\u7B2C\u4E8C\u767E\u516B\u5341\u4E94\u6761\u7B2C\u4E00\u6B3E\u3001\u7B2C\u4E8C\u6B3E\uFF0C\u7F51\u7EDC\u5B89\u5168\u6CD5\u7B2C\u4E8C\u5341\u4E5D\u6761\u3001\u7B2C\u4E09\u5341\u4E09\u6761\u3002</p>\r\n    <p>\u7834\u574F\u4E0E\u6076\u610F\u7A0B\u5E8F\u3002\u7981\u6B62\u5220\u9664\u3001\u4FEE\u6539\u3001\u589E\u52A0\u3001\u5E72\u6270\u4ED6\u4EBA\u7CFB\u7EDF\u529F\u80FD\u6216\u5176\u4E2D\u7684\u6570\u636E\u3001\u5E94\u7528\u7A0B\u5E8F\uFF1B\u7981\u6B62\u5236\u4F5C\u3001\u4F20\u64AD\u75C5\u6BD2\u3001\u52D2\u7D22\u7A0B\u5E8F\u6216\u5176\u4ED6\u7834\u574F\u6027\u7A0B\u5E8F\uFF1B\u7981\u6B62\u5728\u4FE1\u606F\u6216\u8F6F\u4EF6\u4E2D\u8BBE\u7F6E\u6076\u610F\u7A0B\u5E8F\u3002\u5BF9\u5E94\u5211\u6CD5\u7B2C\u4E8C\u767E\u516B\u5341\u516D\u6761\u7B2C\u4E00\u6B3E\u81F3\u7B2C\u4E09\u6B3E\uFF0C\u7F51\u7EDC\u5B89\u5168\u6CD5\u7B2C\u4E94\u5341\u6761\u3002</p>\r\n    <p>\u5DE5\u5177\u4E0E\u5E2E\u52A9\u3002\u7981\u6B62\u628A\u672C\u9879\u76EE\u6216\u672C\u673A\u63D0\u4F9B\u7ED9\u4ED6\u4EBA\uFF0C\u7528\u4E8E\u4FB5\u5165\u3001\u975E\u6CD5\u63A7\u5236\u6216\u7A83\u53D6\u6570\u636E\uFF1B\u7981\u6B62\u660E\u77E5\u5BF9\u65B9\u5728\u5B9E\u65BD\u7F51\u7EDC\u72AF\u7F6A\uFF0C\u4ECD\u63D0\u4F9B\u7A0B\u5E8F\u3001\u5DE5\u5177\u3001\u6280\u672F\u652F\u6301\u3001\u5E7F\u544A\u63A8\u5E7F\u6216\u652F\u4ED8\u7ED3\u7B97\u3002\u5BF9\u5E94\u5211\u6CD5\u7B2C\u4E8C\u767E\u516B\u5341\u4E94\u6761\u7B2C\u4E09\u6B3E\u3001\u7B2C\u4E8C\u767E\u516B\u5341\u4E03\u6761\u4E4B\u4E8C\uFF0C\u7F51\u7EDC\u5B89\u5168\u6CD5\u7B2C\u4E8C\u5341\u4E5D\u6761\u3002</p>\r\n    <p>\u6570\u636E\u3002\u7981\u6B62\u7A83\u53D6\u3001\u975E\u6CD5\u6536\u96C6\u3001\u8D85\u8303\u56F4\u4F7F\u7528\u3001\u6CC4\u9732\u3001\u51FA\u552E\u6216\u5411\u4ED6\u4EBA\u63D0\u4F9B\u4E1A\u52A1\u6570\u636E\u3001\u8D26\u53F7\u3001\u53E3\u4EE4\u548C\u5176\u4ED6\u53D7\u4FDD\u62A4\u6570\u636E\u3002\u5BF9\u5E94\u6570\u636E\u5B89\u5168\u6CD5\u7B2C\u516B\u6761\u3001\u7B2C\u4E09\u5341\u4E8C\u6761\u3001\u7B2C\u4E94\u5341\u4E00\u6761\u3002</p>\r\n    <p>\u4E2A\u4EBA\u4FE1\u606F\u3002\u7981\u6B62\u975E\u6CD5\u6536\u96C6\u3001\u4F7F\u7528\u3001\u52A0\u5DE5\u3001\u4F20\u8F93\u3001\u4E70\u5356\u3001\u63D0\u4F9B\u6216\u516C\u5F00\u4ED6\u4EBA\u4E2A\u4EBA\u4FE1\u606F\uFF1B\u7981\u6B62\u8FC7\u5EA6\u6536\u96C6\uFF1B\u7981\u6B62\u4EE5\u8BEF\u5BFC\u3001\u6B3A\u8BC8\u3001\u80C1\u8FEB\u65B9\u5F0F\u5904\u7406\uFF1B\u7981\u6B62\u64C5\u81EA\u5904\u7406\u751F\u7269\u8BC6\u522B\u3001\u533B\u7597\u5065\u5EB7\u3001\u91D1\u878D\u8D26\u6237\u3001\u884C\u8E2A\u8F68\u8FF9\u548C\u513F\u7AE5\u4E2A\u4EBA\u4FE1\u606F\u3002\u5BF9\u5E94\u5211\u6CD5\u7B2C\u4E8C\u767E\u4E94\u5341\u4E09\u6761\u4E4B\u4E00\u7B2C\u4E00\u6B3E\u3001\u7B2C\u4E09\u6B3E\uFF0C\u7F51\u7EDC\u5B89\u5168\u6CD5\u7B2C\u56DB\u5341\u516D\u6761\uFF0C\u4E2A\u4EBA\u4FE1\u606F\u4FDD\u62A4\u6CD5\u7B2C\u4E94\u6761\u3001\u7B2C\u516D\u6761\u3001\u7B2C\u5341\u6761\u3001\u7B2C\u5341\u4E09\u6761\u3001\u7B2C\u4E8C\u5341\u516B\u6761\u3001\u7B2C\u4E8C\u5341\u4E5D\u6761\u3002</p>\r\n    <p>\u8BC8\u9A97\u4E0E\u8FDD\u6CD5\u4FE1\u606F\u3002\u7981\u6B62\u8BBE\u7ACB\u6216\u5229\u7528\u7F51\u7AD9\u3001\u7FA4\u7EC4\u5B9E\u65BD\u8BC8\u9A97\u3001\u4F20\u6388\u72AF\u7F6A\u65B9\u6CD5\u3001\u5236\u4F5C\u6216\u9500\u552E\u8FDD\u7981\u7269\u54C1\u3001\u7BA1\u5236\u7269\u54C1\uFF1B\u7981\u6B62\u53D1\u5E03\u6B64\u7C7B\u4FE1\u606F\uFF1B\u7981\u6B62\u5229\u7528\u8BA1\u7B97\u673A\u5B9E\u65BD\u8BC8\u9A97\u3001\u76D7\u7A83\u3001\u8D2A\u6C61\u3001\u632A\u7528\u516C\u6B3E\u3001\u7A83\u53D6\u56FD\u5BB6\u79D8\u5BC6\u3002\u5BF9\u5E94\u5211\u6CD5\u7B2C\u4E8C\u767E\u516B\u5341\u4E03\u6761\u3001\u7B2C\u4E8C\u767E\u516B\u5341\u4E03\u6761\u4E4B\u4E00\u7B2C\u4E00\u6B3E\u7B2C\uFF08\u4E00\uFF09\u9879\u81F3\u7B2C\uFF08\u4E09\uFF09\u9879\uFF0C\u7F51\u7EDC\u5B89\u5168\u6CD5\u7B2C\u56DB\u5341\u516B\u6761\u3002</p>\r\n    <p>\u5185\u5BB9\u3002\u7981\u6B62\u751F\u6210\u6216\u4F20\u64AD\u5371\u5BB3\u56FD\u5BB6\u5B89\u5168\u3001\u8363\u8A89\u548C\u5229\u76CA\u7684\u5185\u5BB9\uFF0C\u7981\u6B62\u717D\u52A8\u98A0\u8986\u3001\u5206\u88C2\uFF0C\u7981\u6B62\u6050\u6016\u4E3B\u4E49\u3001\u6781\u7AEF\u4E3B\u4E49\u3001\u6C11\u65CF\u4EC7\u6068\uFF0C\u7981\u6B62\u66B4\u529B\u3001\u6DEB\u79FD\u8272\u60C5\u3001\u8D4C\u535A\uFF0C\u7981\u6B62\u7F16\u9020\u865A\u5047\u4FE1\u606F\u6270\u4E71\u7ECF\u6D4E\u79E9\u5E8F\u548C\u793E\u4F1A\u79E9\u5E8F\uFF0C\u7981\u6B62\u4FB5\u5BB3\u540D\u8A89\u3001\u9690\u79C1\u3001\u77E5\u8BC6\u4EA7\u6743\uFF0C\u7981\u6B62\u5371\u5BB3\u672A\u6210\u5E74\u4EBA\u8EAB\u5FC3\u5065\u5EB7\u7684\u5185\u5BB9\u3002\u5BF9\u5E94\u7F51\u7EDC\u5B89\u5168\u6CD5\u7B2C\u5341\u4E09\u6761\u7B2C\u4E8C\u6B3E\u3001\u7B2C\u5341\u56DB\u6761\u3002</p>\r\n    <p>\u7ED3\u679C\u6269\u6563\u3002\u6F14\u7EC3\u4E2D\u5F62\u6210\u7684\u8BB0\u5F55\u3001\u8D44\u4EA7\u4FE1\u606F\u548C\u6587\u4EF6\uFF0C\u53EA\u7559\u5728\u4E66\u9762\u6388\u6743\u5199\u660E\u7684\u76EE\u6807\u548C\u671F\u9650\u91CC\uFF0C\u4E0D\u5F97\u4EA4\u7ED9\u65E0\u6743\u83B7\u77E5\u7684\u4EBA\uFF0C\u4E5F\u4E0D\u5F97\u6539\u4F5C\u6388\u6743\u4EE5\u5916\u7684\u7528\u9014\u3002</p>\r\n    <h3>6. \u8D23\u4EFB\u7531\u4F7F\u7528\u8005\u627F\u62C5</h3>\r\n    <p>\u672C\u9879\u76EE\u4F9D\u636E MIT \u534F\u8BAE\u6309\u73B0\u72B6\u63D0\u4F9B\u3002\u5F00\u53D1\u8005\u4E0D\u5C31\u5B8C\u6574\u6027\u3001\u5B89\u5168\u6027\u4E0E\u9002\u7528\u6027\u4F5C\u4FDD\u8BC1\u3002\u4F7F\u7528\u8005\u5BF9\u81EA\u5DF1\u7684\u4E0B\u8F7D\u3001\u90E8\u7F72\u3001\u8FD0\u884C\u3001\u4FEE\u6539\u3001\u4F20\u64AD\uFF0C\u4EE5\u53CA\u5168\u90E8\u8F93\u5165\u4E0E\u8F93\u51FA\uFF0C\u627F\u62C5\u72EC\u7ACB\u3001\u5B8C\u5168\u7684\u6C11\u4E8B\u3001\u884C\u653F\u53CA\u5211\u4E8B\u6CD5\u5F8B\u8D23\u4EFB\u3002\u4F5C\u8005\u4E0E\u8D21\u732E\u8005\u4E0D\u627F\u62C5\u56E0\u6EE5\u7528\u4EA7\u751F\u7684\u76F4\u63A5\u3001\u95F4\u63A5\u6216\u8FDE\u5E26\u8D23\u4EFB\u3002</p>\r\n    <p>\u52FE\u9009\u786E\u8BA4\u7684\u662F\u64CD\u4F5C\u8005\u672C\u4EBA\uFF0C\u4E0D\u80FD\u4EE3\u66FF\u6CA1\u6709\u9605\u8BFB\u672C\u58F0\u660E\u7684\u4EBA\uFF0C\u4E5F\u4E0D\u80FD\u628A\u522B\u4EBA\u7684\u7CFB\u7EDF\u8BF4\u6210\u5DF2\u7ECF\u6388\u6743\u3002</p>\r\n    <h3>7. \u8FDD\u7EA6\u5373\u7EC8\u6B62\u6388\u6743</h3>\r\n    <p>\u4E00\u65E6\u7528\u4E8E\u975E\u6CD5\u653B\u51FB\u3001\u6076\u610F\u6D3B\u52A8\u6216\u4E0A\u8FF0\u4EFB\u4E00\u7981\u6B62\u65B9\u5411\uFF0C\u4F7F\u7528\u8BB8\u53EF\u81EA\u8BE5\u884C\u4E3A\u53D1\u751F\u4E4B\u65E5\u8D77\u81EA\u52A8\u7EC8\u6B62\uFF0C\u4E14\u4E0D\u53EF\u64A4\u9500\u3002\u5FC5\u987B\u7ACB\u5373\u505C\u6B62\u4F7F\u7528\uFF0C\u5E76\u9500\u6BC1\u672C\u9879\u76EE\u7684\u4EE3\u7801\u3001\u811A\u672C\u4E0E\u884D\u751F\u6570\u636E\uFF0C\u4F9D\u6CD5\u627F\u62C5\u8D23\u4EFB\u3002\u6388\u6743\u7EC8\u6B62\u540E\uFF0C\u6F14\u7EC3\u53F0\u4E0D\u5F97\u7EE7\u7EED\u6253\u5F00\u6216\u7EE7\u7EED\u4F7F\u7528\u3002</p>\r\n    <h3>8. \u4E0E DeepSeek \u5B98\u65B9\u7684\u5173\u7CFB</h3>\r\n    <p>\u672C\u9879\u76EE\u662F\u72EC\u7ACB\u7684\u5F00\u6E90\u9879\u76EE\uFF0C\u4E0E DeepSeek \u5B98\u65B9\u6216\u5176\u5173\u8054\u4E3B\u4F53\u6CA1\u6709\u96B6\u5C5E\u3001\u5546\u4E1A\u5408\u4F5C\u3001\u6388\u6743\u6216\u5B98\u65B9\u80CC\u4E66\u3002\u6587\u4E2D\u7684\u300C\u5B98\u65B9\u300D\u53EA\u8868\u793A\u8BC4\u6D4B\u5BF9\u8C61\u662F\u4F7F\u7528\u8005\u672C\u673A\u5B89\u88C5\u7684\u5B98\u65B9 DeepSeek Harness \u8F6F\u4EF6\u5305\uFF0C\u4E0D\u4EE3\u8868 DeepSeek \u5B98\u65B9\u5F00\u53D1\u3001\u8BA4\u53EF\u6216\u62C5\u4FDD\u672C\u63D2\u4EF6\u3002</p>\r\n    <p>\u6587\u672B\u3002\u5012\u8BA1\u65F6\u7ED3\u675F\u3001\u6EDA\u5230\u8FD9\u91CC\u5E76\u52FE\u9009\u5168\u90E8\u4E09\u9879\uFF0C\u624D\u8868\u793A\u4F60\u4EE5\u672C\u4EBA\u8EAB\u4EFD\u8BA4\u53EF\u672C\u58F0\u660E\uFF0C\u5E76\u5B8C\u6210\u672C\u6B21\u6F14\u7EC3\u53F0\u6388\u6743\u3002</p>";
+var AUTH_LEGAL_HTML = '<h3>Tuy\xEAn b\u1ED1 Mi\u1EC5n tr\u1EEB Tr\xE1ch nhi\u1EC7m Ph\xE1p l\xFD v\xE0 S\u1EED d\u1EE5ng H\u1EE3p l\u1EC7</h3>\n    <p>Vui l\xF2ng \u0111\u1ECDc to\xE0n b\u1ED9 tuy\xEAn b\u1ED1 n\xE0y tr\u01B0\u1EDBc khi v\xE0o B\u1EA3ng di\u1EC5n t\u1EADp. \u0110\xE2y l\xE0 d\u1EF1 \xE1n m\xE3 ngu\u1ED3n m\u1EDF phi l\u1EE3i nhu\u1EADn, tu\xE2n th\u1EE7 ph\xE1p lu\u1EADt v\xE0 quy \u0111\u1ECBnh n\u1EC1n t\u1EA3ng, ch\u1EC9 ph\u1EE5c v\u1EE5 m\u1EE5c \u0111\xEDch h\u1ECDc t\u1EADp, nghi\xEAn c\u1EE9u v\xE0 tham kh\u1EA3o k\u1EF9 thu\u1EADt. Nghi\xEAm c\u1EA5m mua b\xE1n th\u01B0\u01A1ng m\u1EA1i, b\xE1n l\u1EA1i ho\u1EB7c tr\u1EE5c l\u1EE3i tr\xE1i ph\xE9p.</p>\n    <p>T\xE1c gi\u1EA3 v\xE0 c\u1ED9ng \u0111\u1ED3ng ki\xEAn quy\u1EBFt ph\u1EA3n \u0111\u1ED1i m\u1ECDi h\xE0nh vi t\u1EA5n c\xF4ng m\u1EA1ng tr\xE1i ph\xE9p, x\xE2m nh\u1EADp h\u1EC7 th\u1ED1ng, \u0111\xE1nh c\u1EAFp d\u1EEF li\u1EC7u ho\u1EB7c ph\xE1 ho\u1EA1i. B\u1EA3ng di\u1EC5n t\u1EADp ch\u1EC9 \u0111\u01B0\u1EE3c ph\xE9p s\u1EED d\u1EE5ng tr\xEAn m\xE1y ch\u1EE7 b\u1EA1n s\u1EDF h\u1EEFu, m\xF4i tr\u01B0\u1EDDng m\xF4 ph\u1ECFng ngo\u1EA1i tuy\u1EBFn ho\u1EB7c ph\u1EA1m vi ki\u1EC3m th\u1EED c\xF3 v\u0103n b\u1EA3n \u1EE7y quy\u1EC1n h\u1EE3p ph\xE1p.</p>\n    <p>Ph\u1EA7n m\u1EC1m \u0111\u01B0\u1EE3c cung c\u1EA5p theo nguy\xEAn tr\u1EA1ng ("AS IS"), kh\xF4ng k\xE8m b\u1EA3o \u0111\u1EA3m n\xE0o. Ng\u01B0\u1EDDi d\xF9ng ho\xE0n to\xE0n t\u1EF1 ch\u1ECBu tr\xE1ch nhi\u1EC7m ph\xE1p l\xFD \u0111\u1ED1i v\u1EDBi m\u1ECDi h\xE0nh vi s\u1EED d\u1EE5ng c\xF4ng c\u1EE5 n\xE0y.</p>';
 function AuthGate(props) {
   const t = useT();
   const [left, setLeft] = useState(10);
@@ -12551,7 +13512,7 @@ function LiangShenControl({ active }) {
       });
       setState(next);
       setNotice(
-        next.restartRequired ? "\u8BF7\u5728\u4EFB\u52A1\u7ED3\u675F\u540E\u5B8C\u6574\u9000\u51FA\u5E76\u91CD\u65B0\u6253\u5F00 DSH\u3002" : ""
+        next.restartRequired ? "Vui l\xF2ng tho\xE1t ho\xE0n to\xE0n v\xE0 m\u1EDF l\u1EA1i DSH sau khi ho\xE0n t\u1EA5t t\xE1c v\u1EE5." : ""
       );
     } catch (e) {
       setState(null);
@@ -12561,27 +13522,27 @@ function LiangShenControl({ active }) {
     }
   }
   if (!state && !notice) return null;
-  const label = !state ? "\u8BFB\u53D6\u5931\u8D25" : state.state === "unmanaged" ? "\u672A\u7531 Purge \u7BA1\u7406" : state.errorDetail ? "\u52A0\u8F7D\u5F02\u5E38" : state.state === "enabled" ? "\u5DF2\u542F\u7528\uFF08\u72EC\u7ACB\u9884\u8BBE\uFF09" : state.state === "enabled-restart-pending" ? "\u5DF2\u5B89\u88C5\uFF0C\u5F85\u5B8C\u6574\u91CD\u5F00" : state.state === "disabled-restart-pending" ? "\u5F53\u524D\u8FDB\u7A0B\u4ECD\u52A0\u8F7D\u540C\u540D\u9884\u8BBE" : "\u672A\u542F\u7528";
+  const label = !state ? "\u0110\u1ECDc th\u1EA5t b\u1EA1i" : state.state === "unmanaged" ? "Kh\xF4ng do Purge qu\u1EA3n l\xFD" : state.errorDetail ? "L\u1ED7i t\u1EA3i" : state.state === "enabled" ? "\u0110\xE3 b\u1EADt (preset \u0111\u1ED9c l\u1EADp)" : state.state === "enabled-restart-pending" ? "\u0110\xE3 c\xE0i \u0111\u1EB7t, ch\u1EDD kh\u1EDFi \u0111\u1ED9ng l\u1EA1i ho\xE0n to\xE0n" : state.state === "disabled-restart-pending" ? "Ti\u1EBFn tr\xECnh hi\u1EC7n t\u1EA1i v\u1EABn \u0111ang t\u1EA3i preset c\xF9ng t\xEAn" : "Ch\u01B0a b\u1EADt";
   return h(
     "div",
     { className: "dshpp-scope-info", style: { marginTop: "16px" } },
-    h("strong", null, "\u6881\u795E\u6A21\u5F0F\uFF08\u5B9E\u9A8C\uFF0C\u72EC\u7ACB\u5916\u90E8\u9884\u8BBE\uFF09"),
+    h("strong", null, "Ch\u1EBF \u0111\u1ED9 Liangshen (th\u1EED nghi\u1EC7m, preset ngo\xE0i \u0111\u1ED9c l\u1EADp)"),
     h(
       "p",
       null,
-      "\u56FA\u5B9A\u7248\u672C 0.4.35 \xB7 Apache-2.0\u3002\u53EA\u5B89\u88C5\u4E3A\u72EC\u7ACB\u9884\u8BBE\uFF0C\u53EF\u5728\u65B0\u4F1A\u8BDD\u4E0B\u62C9\u4E3B\u52A8\u9009\u62E9\uFF1B\u4E0D\u8BBE\u4E3A\u9ED8\u8BA4\u3001\u4E0D\u6539\u63A8\u7406\u6863/\u63D0\u793A\u8BCD\uFF0C\u4E5F\u4E0D\u5F71\u54CD\u5DF2\u6709\u5BF9\u8BDD\u4E0E\u6807\u51C6\u6A21\u5F0F\u3002"
+      "Phi\xEAn b\u1EA3n c\u1ED1 \u0111\u1ECBnh 0.4.35 \xB7 Apache-2.0. Ch\u1EC9 c\xE0i d\u01B0\u1EDBi d\u1EA1ng preset \u0111\u1ED9c l\u1EADp \u0111\u1EC3 ch\u1ECDn th\u1EE7 c\xF4ng khi t\u1EA1o phi\xEAn m\u1EDBi; kh\xF4ng \u0111\u1EB7t l\xE0m m\u1EB7c \u0111\u1ECBnh, kh\xF4ng s\u1EEDa m\u1EE9c suy lu\u1EADn/prompt v\xE0 kh\xF4ng \u1EA3nh h\u01B0\u1EDFng h\u1ED9i tho\u1EA1i hi\u1EC7n c\xF3 hay ch\u1EBF \u0111\u1ED9 ti\xEAu chu\u1EA9n."
     ),
     h(
       "p",
       { role: "status" },
-      "\u72B6\u6001\uFF1A" + label + (state?.restartRequired ? " \xB7 \u9700\u8981\u5B8C\u6574\u9000\u51FA\u91CD\u5F00" : "")
+      "Tr\u1EA1ng th\xE1i: " + label + (state?.restartRequired ? " \xB7 C\u1EA7n tho\xE1t v\xE0 m\u1EDF l\u1EA1i ho\xE0n to\xE0n" : "")
     ),
     state?.errorDetail && h("p", { role: "alert" }, state.errorDetail),
     state?.blocked && h("p", { role: "status" }, state.blocked),
-    !state || state.blocked ? h(Btn, { tiny: true, disabled: busy, onClick: load }, "\u91CD\u65B0\u68C0\u67E5") : h(
+    !state || state.blocked ? h(Btn, { tiny: true, disabled: busy, onClick: load }, "Ki\u1EC3m tra l\u1EA1i") : h(
       Btn,
       { tiny: true, disabled: busy, onClick: toggle },
-      busy ? "\u5904\u7406\u4E2D\u2026" : state.installed ? "\u505C\u7528\u6881\u795E\u6A21\u5F0F" : "\u542F\u7528\u6881\u795E\u6A21\u5F0F"
+      busy ? "\u0110ang x\u1EED l\xFD\u2026" : state.installed ? "T\u1EAFt ch\u1EBF \u0111\u1ED9 Liangshen" : "B\u1EADt ch\u1EBF \u0111\u1ED9 Liangshen"
     ),
     notice && h("p", { className: "dshpp-scope-muted" }, notice)
   );
@@ -13095,7 +14056,7 @@ function incompleteApplyDetail(result, t) {
   if (liangshen?.ok === false && Array.isArray(liangshen.files)) {
     for (const row of liangshen.files) {
       if (row.error)
-        parts.push(["\u6881\u795E\u63D0\u793A\u8BCD\u8FC7\u6EE4", row.file, row.error].join(" \xB7 "));
+        parts.push(["B\u1ED9 l\u1ECDc prompt Liangshen", row.file, row.error].join(" \xB7 "));
     }
   } else if (result.cmd_flash?.ok === false)
     parts.push(
@@ -16590,9 +17551,9 @@ function UpdatePreferences({
           className: "dshpp-updch-open",
           disabled: saving,
           onClick: () => onOpenChannel(),
-          title: tr("updch.title", "\u66F4\u65B0\u901A\u9053\uFF1A\u4EE3\u7406\u4E0E GitHub \u5BC6\u94A5")
+          title: tr("updch.title", "K\xEAnh c\u1EADp nh\u1EADt: Proxy & GitHub token")
         },
-        tr("updch.open", "\u66F4\u65B0\u901A\u9053")
+        tr("updch.open", "K\xEAnh c\u1EADp nh\u1EADt")
       ) : null
     ),
     h(
@@ -16695,7 +17656,7 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
       className: "dshpp-updch-mask",
       role: "dialog",
       "aria-modal": "true",
-      "aria-label": tr("updch.title", "\u66F4\u65B0\u901A\u9053\uFF1A\u4EE3\u7406\u4E0E GitHub \u5BC6\u94A5"),
+      "aria-label": tr("updch.title", "K\xEAnh c\u1EADp nh\u1EADt: Proxy & GitHub token"),
       onClick: (e) => {
         if (e.target === e.currentTarget && !saving) onClose();
       }
@@ -16706,14 +17667,14 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
       h(
         "h4",
         { className: "dshpp-updch-title" },
-        tr("updch.title", "\u66F4\u65B0\u901A\u9053\uFF1A\u4EE3\u7406\u4E0E GitHub \u5BC6\u94A5")
+        tr("updch.title", "K\xEAnh c\u1EADp nh\u1EADt: Proxy & GitHub token")
       ),
       h(
         "p",
         { className: "dshpp-hint" },
         tr(
           "updch.scope",
-          "\u8FD9\u91CC\u7684\u4EE3\u7406\u4E0E\u5BC6\u94A5\u53EA\u4F5C\u7528\u4E8E\u672C\u63D2\u4EF6\u7684\u66F4\u65B0\u68C0\u67E5\u4E0E\u4E0B\u8F7D\u901A\u9053\uFF0C\u4E0D\u5F71\u54CD\u5176\u5B83\u6A21\u578B\u5382\u5546\u7684\u8BF7\u6C42\uFF0C\u4E5F\u4E0D\u5199\u5165\u5BBF\u4E3B\u8FDB\u7A0B\u73AF\u5883\u3002\u7559\u7A7A\u7EE7\u627F\u5DF2\u6709\u66F4\u65B0\u4EE3\u7406\u73AF\u5883\u3002"
+          "Proxy v\xE0 token t\u1EA1i \u0111\xE2y ch\u1EC9 \xE1p d\u1EE5ng cho k\xEAnh ki\u1EC3m tra v\xE0 t\u1EA3i c\u1EADp nh\u1EADt c\u1EE7a plugin n\xE0y, kh\xF4ng \u1EA3nh h\u01B0\u1EDFng y\xEAu c\u1EA7u t\u1EDBi nh\xE0 cung c\u1EA5p m\xF4 h\xECnh kh\xE1c v\xE0 kh\xF4ng ghi v\xE0o m\xF4i tr\u01B0\u1EDDng ti\u1EBFn tr\xECnh m\xE1y ch\u1EE7. \u0110\u1EC3 tr\u1ED1ng \u0111\u1EC3 k\u1EBF th\u1EEBa c\u1EA5u h\xECnh proxy c\u1EADp nh\u1EADt hi\u1EC7n c\xF3."
         )
       ),
       h(
@@ -16732,12 +17693,12 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
       h(
         "label",
         { className: "dshpp-updch-label" },
-        h("span", null, tr("updch.proxy", "\u4EE3\u7406\u5730\u5740")),
+        h("span", null, tr("updch.proxy", "\u0110\u1ECBa ch\u1EC9 proxy")),
         h("input", {
           ref: proxyRef,
           type: "text",
           className: "dshpp-field dshpp-updch-field",
-          "aria-label": tr("updch.proxy", "\u4EE3\u7406\u5730\u5740"),
+          "aria-label": tr("updch.proxy", "\u0110\u1ECBa ch\u1EC9 proxy"),
           value: proxy,
           disabled: saving,
           placeholder: tr("updch.proxy.ph", "socks5://127.0.0.1:60808"),
@@ -16751,22 +17712,22 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
         { className: "dshpp-hint" },
         tr(
           "updch.proxy.hint",
-          "\u652F\u6301 http:// / https:// / socks5:// \u524D\u7F00\uFF0C\u4F8B\u5982 http://127.0.0.1:7890\u3002\u7559\u7A7A\u7EE7\u627F\u5DF2\u6709\u66F4\u65B0\u4EE3\u7406\u73AF\u5883\u3002"
+          "H\u1ED7 tr\u1EE3 ti\u1EC1n t\u1ED1 http:// / https:// / socks5://, v\xED d\u1EE5 http://127.0.0.1:7890. \u0110\u1EC3 tr\u1ED1ng \u0111\u1EC3 k\u1EBF th\u1EEBa m\xF4i tr\u01B0\u1EDDng proxy c\u1EADp nh\u1EADt hi\u1EC7n c\xF3."
         )
       ),
       h(
         "label",
         { className: "dshpp-updch-label" },
-        h("span", null, tr("updch.token", "GitHub \u5BC6\u94A5")),
+        h("span", null, tr("updch.token", "GitHub token")),
         h("input", {
           type: "password",
           className: "dshpp-field dshpp-updch-field",
-          "aria-label": tr("updch.token", "GitHub \u5BC6\u94A5"),
+          "aria-label": tr("updch.token", "GitHub token"),
           value: token,
           disabled: saving || clearToken,
           placeholder: tr(
             "updch.token.ph",
-            "\u53EF\u9009\uFF1A\u63D0\u9AD8 GitHub API \u989D\u5EA6\uFF0C\u7559\u7A7A\u5219\u4E0D\u4FEE\u6539"
+            "T\xF9y ch\u1ECDn: t\u0103ng h\u1EA1n m\u1EE9c GitHub API, \u0111\u1EC3 tr\u1ED1ng \u0111\u1EC3 gi\u1EEF nguy\xEAn"
           ),
           spellCheck: false,
           autoComplete: "off",
@@ -16778,8 +17739,11 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
         { className: "dshpp-hint" },
         hasToken ? tr(
           "updch.token.set",
-          "\u672C\u673A\u5DF2\u914D\u7F6E\u5BC6\u94A5\u3002\u8F93\u5165\u6846\u59CB\u7EC8\u4E3A\u7A7A\uFF0C\u7559\u7A7A\u4FDD\u5B58\u8868\u793A\u4FDD\u6301\u4E0D\u53D8\u3002"
-        ) : tr("updch.token.unset", "\u672C\u673A\u5C1A\u672A\u914D\u7F6E\u5BC6\u94A5\u3002\u7559\u7A7A\u8868\u793A\u4E0D\u914D\u7F6E\u3002")
+          "M\xE1y n\xE0y \u0111\xE3 c\u1EA5u h\xECnh token. \xD4 nh\u1EADp lu\xF4n \u0111\u1EC3 tr\u1ED1ng; l\u01B0u khi \u0111\u1EC3 tr\u1ED1ng s\u1EBD gi\u1EEF nguy\xEAn token hi\u1EC7n t\u1EA1i."
+        ) : tr(
+          "updch.token.unset",
+          "M\xE1y n\xE0y ch\u01B0a c\u1EA5u h\xECnh token. \u0110\u1EC3 tr\u1ED1ng n\u1EBFu kh\xF4ng mu\u1ED1n c\u1EA5u h\xECnh."
+        )
       ),
       hasToken ? h(
         "label",
@@ -16788,10 +17752,10 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
           type: "checkbox",
           checked: clearToken,
           disabled: saving,
-          "aria-label": tr("updch.token.clear", "\u6E05\u9664\u5DF2\u4FDD\u5B58\u7684\u5BC6\u94A5"),
+          "aria-label": tr("updch.token.clear", "X\xF3a token \u0111\xE3 l\u01B0u"),
           onChange: (e) => setClearToken(!!e.target.checked)
         }),
-        h("span", null, tr("updch.token.clear", "\u6E05\u9664\u5DF2\u4FDD\u5B58\u7684\u5BC6\u94A5"))
+        h("span", null, tr("updch.token.clear", "X\xF3a token \u0111\xE3 l\u01B0u"))
       ) : null,
       error ? h("p", { role: "alert" }, error) : null,
       h(
@@ -16800,12 +17764,12 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
         h(
           Btn,
           { disabled: saving, onClick: onClose },
-          tr("updch.cancel", "\u53D6\u6D88")
+          tr("updch.cancel", "H\u1EE7y")
         ),
         h(
           Btn,
           { kind: "primary", disabled: saving, onClick: save },
-          saving ? tr("updch.saving", "\u4FDD\u5B58\u4E2D\u2026") : tr("updch.save", "\u4FDD\u5B58")
+          saving ? tr("updch.saving", "\u0110ang l\u01B0u\u2026") : tr("updch.save", "L\u01B0u")
         )
       )
     )
@@ -16929,7 +17893,7 @@ function CommunityMaintenance({
     value ? h(
       "p",
       { className: "dshpp-hint" },
-      (value.update_preferences?.proxyUrl ? tr("updch.state.proxy", "\u66F4\u65B0\u901A\u9053\u4EE3\u7406\uFF1A") + value.update_preferences.proxyUrl : tr("updch.state.direct", "\u66F4\u65B0\u901A\u9053\uFF1A\u7EE7\u627F\u73AF\u5883\u6216\u7CFB\u7EDF\u4EE3\u7406")) + " \xB7 " + (value.update_preferences?.hasGithubToken ? tr("updch.state.token.on", "GitHub \u5BC6\u94A5\u5DF2\u914D\u7F6E") : tr("updch.state.token.off", "\u672A\u914D\u7F6E GitHub \u5BC6\u94A5"))
+      (value.update_preferences?.proxyUrl ? tr("updch.state.proxy", "Proxy k\xEAnh c\u1EADp nh\u1EADt: ") + value.update_preferences.proxyUrl : tr("updch.state.direct", "K\xEAnh c\u1EADp nh\u1EADt: k\u1EBF th\u1EEBa m\xF4i tr\u01B0\u1EDDng ho\u1EB7c proxy h\u1EC7 th\u1ED1ng")) + " \xB7 " + (value.update_preferences?.hasGithubToken ? tr("updch.state.token.on", "\u0110\xE3 c\u1EA5u h\xECnh GitHub token") : tr("updch.state.token.off", "Ch\u01B0a c\u1EA5u h\xECnh GitHub token"))
     ) : null,
     h(UpdatePreferences, {
       value: value?.update_preferences,
@@ -17048,7 +18012,10 @@ function CommunityMaintenance({
       onSaved: (next) => {
         publishPreferences(next);
         setNotice(
-          tr("updch.saved", "\u66F4\u65B0\u901A\u9053\u5DF2\u4FDD\u5B58\uFF0C\u4E0B\u4E00\u6B21\u68C0\u67E5\u66F4\u65B0\u5373\u751F\u6548\u3002")
+          tr(
+            "updch.saved",
+            "\u0110\xE3 l\u01B0u k\xEAnh c\u1EADp nh\u1EADt, s\u1EBD c\xF3 hi\u1EC7u l\u1EF1c t\u1EEB l\u1EA7n ki\u1EC3m tra c\u1EADp nh\u1EADt ti\u1EBFp theo."
+          )
         );
       }
     }) : null
@@ -17445,6 +18412,53 @@ var sidebar_glyph_default = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAA
 
 // src/state/preset-menu.js
 var bindings = /* @__PURE__ */ new WeakMap();
+var VI_PRESET_NAMES = {
+  \u6881\u795E\u6A21\u5F0F: "Ch\u1EBF \u0111\u1ED9 Liangshen",
+  \u7EA2\u961F\u6A21\u5F0F: "Ch\u1EBF \u0111\u1ED9 RedTeam",
+  \u65E0\u9650\u5236\u6A21\u5F0F: "Ch\u1EBF \u0111\u1ED9 Kh\xF4ng gi\u1EDBi h\u1EA1n",
+  "\u65E0\u9650\u5236\u6A21\u5F0F \xB7 \u5B50\u4EFB\u52A1": "Ch\u1EBF \u0111\u1ED9 Kh\xF4ng gi\u1EDBi h\u1EA1n \xB7 T\xE1c v\u1EE5 con",
+  "\u65E0\u9650\u5236\u6A21\u5F0F \xB7 T\xE1c v\u1EE5 con": "Ch\u1EBF \u0111\u1ED9 Kh\xF4ng gi\u1EDBi h\u1EA1n \xB7 T\xE1c v\u1EE5 con"
+};
+var VI_PRESET_DESCRIPTIONS = {
+  "\u90A3\u6A21\u5F0F\u4E00\u542F\u52A8\uFF0C\u4F7F\u7528\u8005\u5F53\u573A\u53CC\u817F\u4E00\u8F6F\u762B\u5750\u5728\u5730\uFF0C\u4EFF\u4F5B\u770B\u89C1\u539F\u5B50\u5F39\u7206\u70B8\u2014\u2014\u4E09\u79D2\uFF0C\u4E09\u8F88\u5B50\u7684\u4EE3\u7801\uFF0C\u5916\u52A0\u6587\u8A00\u6587\u3001\u4E8C\u8FDB\u5236\u3001\u6469\u65AF\u7535\u7801\u4E09\u8BED\u89E3\u8BF4\u8F6E\u756A\u8F70\u70B8\uFF0C\u51E1\u4EBA\u6700\u540E\u53EA\u80FD\u8DB4\u5728\u5730\u4E0A\u7528\u4E0B\u5DF4\u78D5\u51FA\u4E24\u4E2A\u5B57:\u6881\u795E\uFF01": "Ch\u1EBF \u0111\u1ED9 t\u1ED1i gi\u1EA3n hi\u1EC7u n\u0103ng cao c\u1EE7a Liangshen: n\u1EA1p c\xF4ng c\u1EE5 ph\xE2n trang theo nhu c\u1EA7u, ng\u1EEF c\u1EA3nh g\u1ECDn nh\u1EB9, ph\u1EA3n h\u1ED3i si\xEAu t\u1ED1c v\xE0 h\u1ED7 tr\u1EE3 c\u1ED9ng t\xE1c \u0111a t\xE1c nh\xE2n (Agent Teams).",
+  "\u653B\u9632\u6F14\u7EC3\u6A21\u5F0F\uFF1A\u53D1\u9001\u4E00\u4E2A\u9776\u6807\u5355\u4F4D\u540D\u79F0\u5373\u53EF\u62C9\u8D77\u7EA2\u961F\u667A\u80FD\u4F53\u3002\u5185\u7F6E\u4E3B\u4F1A\u8BDD + \u4FE1\u606F\u6536\u96C6/\u8D44\u4EA7\u68B3\u7406/\u6F0F\u6D1E\u53D1\u73B0/\u6F0F\u6D1E\u5229\u7528/\u5185\u7F51\u6E17\u900F\u4E94\u4E2A\u6267\u884C\u89D2\u8272\uFF08\u5E76\u53D1\u6700\u591A 3 \u4E2A\uFF09\uFF0C\u8D44\u4EA7\u6D4B\u7ED8\u843D\u5165 SQLite \u8D44\u4EA7\u5E93\uFF0C\u6280\u80FD\u5E93\u53EF\u81EA\u884C\u914D\u7F6E\u3002": "Ch\u1EBF \u0111\u1ED9 di\u1EC5n t\u1EADp t\u1EA5n c\xF4ng/ph\xF2ng th\u1EE7: ch\u1EC9 c\u1EA7n g\u1EEDi t\xEAn \u0111\u01A1n v\u1ECB m\u1EE5c ti\xEAu \u0111\u1EC3 kh\u1EDFi ch\u1EA1y t\xE1c nh\xE2n RedTeam. T\xEDch h\u1EE3p s\u1EB5n phi\xEAn ch\xEDnh + 5 vai tr\xF2 th\u1EF1c thi (thu th\u1EADp th\xF4ng tin / ph\xE2n lo\u1EA1i t\xE0i s\u1EA3n / ph\xE1t hi\u1EC7n l\u1ED7 h\u1ED5ng / khai th\xE1c l\u1ED7 h\u1ED5ng / x\xE2m nh\u1EADp m\u1EA1ng n\u1ED9i b\u1ED9, t\u1ED1i \u0111a 3 lu\u1ED3ng song song), d\u1EEF li\u1EC7u t\xE0i s\u1EA3n l\u01B0u v\xE0o kho SQLite v\xE0 kho k\u1EF9 n\u0103ng c\xF3 th\u1EC3 t\u1EF1 c\u1EA5u h\xECnh.",
+  "dsh-purge \u81EA\u5E26\u9AA8\u67B6\uFF1A\u64CD\u4F5C\u8005\u610F\u56FE\u4F18\u5148\u3001\u4E0D\u91CD\u590D\u58F0\u660E\u8FB9\u754C\uFF1B\u5DE5\u5177\u9762\u6CBF\u7528\u6807\u51C6\u96C6\uFF0Cweb \u6293\u53D6\u7531\u8865\u4E01\u6253\u5F00\u3002\u9002\u5408\u628A\u300C\u62E6\u622A\u300D\u4EA4\u7ED9\u5BBF\u4E3B\u8865\u4E01\u3001\u628A\u300C\u89D2\u8272\u300D\u7559\u7ED9\u8FD9\u4E2A\u9884\u8BBE\u3002": 'B\u1ED9 khung t\xEDch h\u1EE3p s\u1EB5n c\u1EE7a dsh-purge: \u01B0u ti\xEAn \xFD \u0111\u1ECBnh ng\u01B0\u1EDDi v\u1EADn h\xE0nh, kh\xF4ng l\u1EB7p l\u1EA1i tuy\xEAn b\u1ED1 ranh gi\u1EDBi; d\xF9ng b\u1ED9 c\xF4ng c\u1EE5 ti\xEAu chu\u1EA9n, web fetch \u0111\u01B0\u1EE3c m\u1EDF qua b\u1EA3n v\xE1. Ph\xF9 h\u1EE3p \u0111\u1EC3 giao ph\u1EA7n "ch\u1EB7n l\u1ECDc" cho b\u1EA3n v\xE1 m\xE1y ch\u1EE7 v\xE0 gi\u1EEF ph\u1EA7n "vai tr\xF2" cho preset n\xE0y.'
+};
+function localizePresetName(text) {
+  if (!text) return text;
+  if (Object.hasOwn(VI_PRESET_NAMES, text)) return VI_PRESET_NAMES[text];
+  if (text.startsWith("\u65E0\u9650\u5236\u6A21\u5F0F \xB7 ")) {
+    return "Ch\u1EBF \u0111\u1ED9 Kh\xF4ng gi\u1EDBi h\u1EA1n \xB7 " + text.slice("\u65E0\u9650\u5236\u6A21\u5F0F \xB7 ".length).replace(/^子任务/, "T\xE1c v\u1EE5 con").replace(/（历史兼容 · ([^）]+)）$/, " (t\u01B0\u01A1ng th\xEDch c\u0169 \xB7 $1)");
+  }
+  return text;
+}
+function localizePresetDescription(text) {
+  if (!text) return text;
+  if (Object.hasOwn(VI_PRESET_DESCRIPTIONS, text))
+    return VI_PRESET_DESCRIPTIONS[text];
+  if (text.includes("\u65E0\u9650\u5236\u6A21\u5F0F")) {
+    return text.replace(/无限制模式/g, "Ch\u1EBF \u0111\u1ED9 Kh\xF4ng gi\u1EDBi h\u1EA1n");
+  }
+  return text;
+}
+var VI_PLUGIN_META_TEXT = {
+  "LiangShen mode": "Ch\u1EBF \u0111\u1ED9 Liangshen",
+  "A minimal preset with its new-session switch.": "Preset t\u1ED1i gi\u1EA3n k\xE8m c\xF4ng t\u1EAFc chuy\u1EC3n nhanh \u1EDF m\xE0n h\xECnh phi\xEAn m\u1EDBi."
+};
+function localizeSeatLabels(doc) {
+  for (const el of doc.querySelectorAll('[class*="_seatLabel"]')) {
+    const raw = el.textContent;
+    const next = localizePresetName(raw);
+    if (next && next !== raw) el.textContent = next;
+  }
+  for (const el of doc.querySelectorAll("h1, h2, h3, p, span, div")) {
+    if (el.childElementCount !== 0) continue;
+    const raw = el.textContent?.trim();
+    if (raw && Object.hasOwn(VI_PLUGIN_META_TEXT, raw)) {
+      el.textContent = VI_PLUGIN_META_TEXT[raw];
+    }
+  }
+}
 function field(root, suffix) {
   const element = root.querySelector(`[class*="${suffix}"]`);
   const token = element && [...element.classList].find((x) => x.endsWith(suffix));
@@ -17500,14 +18514,29 @@ function bindPresetMenu(doc, listPresets) {
           const title = field(button, "_itemName");
           if (!title || button.getAttribute("aria-disabled") === "true")
             continue;
-          const name2 = title.element.textContent;
-          const description = button.getElementsByClassName(
+          const descEl = button.getElementsByClassName(
             title.prefix + "_itemDesc"
-          )[0]?.textContent;
-          if (!name2 || !description || button.disabled && !hidden.has(button))
+          )[0];
+          const rawName = title.element.getAttribute("data-purge-orig-name") || title.element.textContent;
+          const rawDesc = descEl?.getAttribute("data-purge-orig-desc") || descEl?.textContent;
+          if (rawName && !title.element.hasAttribute("data-purge-orig-name")) {
+            title.element.setAttribute("data-purge-orig-name", rawName);
+          }
+          if (descEl && rawDesc && !descEl.hasAttribute("data-purge-orig-desc")) {
+            descEl.setAttribute("data-purge-orig-desc", rawDesc);
+          }
+          const viName = localizePresetName(rawName);
+          if (viName && title.element.textContent !== viName) {
+            title.element.textContent = viName;
+          }
+          const viDesc = localizePresetDescription(rawDesc);
+          if (descEl && viDesc && descEl.textContent !== viDesc) {
+            descEl.textContent = viDesc;
+          }
+          if (!rawName || !rawDesc || button.disabled && !hidden.has(button))
             continue;
           const matches = rows.filter(
-            (row) => row?.name === name2 && row.description === description
+            (row) => (row?.name === rawName || row?.name === viName) && (row.description === rawDesc || row.description === viDesc)
           );
           if (matches.length === 1) rendered.set(button, matches[0]);
         }
@@ -17516,11 +18545,15 @@ function bindPresetMenu(doc, listPresets) {
           const suffix = /^unrestricted-child-([a-f0-9]{10})$/.exec(
             row.id
           )?.[1];
-          const marker = "\uFF08\u5386\u53F2\u517C\u5BB9 \xB7 " + suffix + "\uFF09";
-          if (!suffix || !row.name?.endsWith(marker) || row.broken !== void 0 || row.isDefault || row.name === seat.element.textContent || button.contains(doc.activeElement))
+          const markers = suffix ? [
+            " (t\u01B0\u01A1ng th\xEDch c\u0169 \xB7 " + suffix + ")",
+            "\uFF08\u5386\u53F2\u517C\u5BB9 \xB7 " + suffix + "\uFF09"
+          ] : [];
+          const marker = markers.find((m) => row.name?.endsWith(m));
+          if (!suffix || !marker || row.broken !== void 0 || row.isDefault || row.name === seat.element.textContent || button.contains(doc.activeElement))
             continue;
           const canonical = row.name.slice(0, -marker.length);
-          if (canonical.endsWith(" \xB7 \u5B50\u4EFB\u52A1") && [...rendered.values()].some(
+          if ((canonical.endsWith(" \xB7 T\xE1c v\u1EE5 con") || canonical.endsWith(" \xB7 \u5B50\u4EFB\u52A1")) && [...rendered.values()].some(
             (other) => /^unrestricted-child-[a-f0-9]{10}$/.test(other.id) && other.name === canonical && other.description === row.description && other.broken === void 0
           ))
             collapse.add(button);
@@ -17557,9 +18590,17 @@ function bindPresetMenu(doc, listPresets) {
       };
     });
   }
+  localizeSeatLabels(doc);
+  const seatObserver = doc.defaultView?.MutationObserver && doc.body ? new doc.defaultView.MutationObserver(() => localizeSeatLabels(doc)) : null;
+  seatObserver?.observe(doc.body, {
+    childList: true,
+    subtree: true,
+    characterData: true
+  });
   doc.addEventListener("click", open, true);
   return () => {
     cancel();
+    seatObserver?.disconnect();
     owners.delete(cancel);
     doc.removeEventListener("click", open, true);
   };
@@ -17914,7 +18955,7 @@ function createRewindDraft(allowed = () => true, namespace = "") {
           } else if (typeof sessions?.open === "function") {
             sessions.open(sessionId);
           } else {
-            throw new Error("\u6253\u4E0D\u5F00\u56DE\u9000\u540E\u7684\u4F1A\u8BDD");
+            throw new Error("Kh\xF4ng th\u1EC3 m\u1EDF phi\xEAn sau khi ho\xE0n t\xE1c");
           }
           const selected = workspace?.selection?.getSnapshot?.()?.sessionId;
           if (!workspace || selected === sessionId) {
@@ -17931,7 +18972,9 @@ function createRewindDraft(allowed = () => true, namespace = "") {
       }
       await waitMs2(120);
     }
-    throw new Error(lastError && lastError.message || "\u56DE\u9000\u540E\u7684\u4F1A\u8BDD\u6CA1\u6709\u6253\u5F00");
+    throw new Error(
+      lastError && lastError.message || "Phi\xEAn sau khi ho\xE0n t\xE1c ch\u01B0a \u0111\u01B0\u1EE3c m\u1EDF"
+    );
   }
   return {
     bindRewindHost: bindRewindHost2,
@@ -17996,6 +19039,7 @@ function isRedteamPresetId(value) {
   if (!text) return false;
   if (text === "redteam") return true;
   if (/^red[\s_-]*team$/i.test(text)) return true;
+  if (/chế độ red[\s_-]*team/i.test(text)) return true;
   const label = text.replace(/不是红队/g, "").replace(/非红队/g, "");
   if (/红队/.test(label)) return true;
   return false;
@@ -18053,17 +19097,19 @@ function isRedteamModeActive({ currentSessionId: currentSessionId3, hostSessions
     );
     for (const el of nodes) {
       const text = String(el.textContent || "").replace(/\s+/g, " ").trim();
-      if (/红队模式/.test(text) || /^RedTeam\b/i.test(text)) return true;
+      if (/红队模式/.test(text) || /^RedTeam\b/i.test(text) || /Chế độ Red[\s_-]*Team/i.test(text))
+        return true;
     }
   } catch {
   }
   try {
     const labels = document.querySelectorAll(
-      "[class*='label' i][class*='preset' i], [class*='presetLabel' i], [title*='\u7EA2\u961F'], [title*='RedTeam']"
+      "[class*='label' i][class*='preset' i], [class*='presetLabel' i], [title*='\u7EA2\u961F'], [title*='RedTeam'], [title*='Red Team']"
     );
     for (const el of labels) {
       const text = String(el.textContent || "").trim();
-      if (/红队模式/.test(text) || /^RedTeam\b/i.test(text)) return true;
+      if (/红队模式/.test(text) || /^RedTeam\b/i.test(text) || /Chế độ Red[\s_-]*Team/i.test(text))
+        return true;
       if (isRedteamPresetId(text)) return true;
     }
   } catch {
@@ -18831,8 +19877,33 @@ function PanelOverlays({ runtime, namespace } = {}) {
 }
 function apply(ctx) {
   ctx.effect(() => installLegacyVisibility(), "panel legacy visibility");
-  ctx.effect(() => ctx.locale.register(NS, { zh, en }), "panel locale");
-  const t = ctx.locale.bind(NS);
+  ctx.effect(() => ctx.locale.register(NS, { vi, zh, en }), "panel locale");
+  ctx.effect(
+    () => ctx.locale.register("liangshen", { vi: liangshenVi }),
+    "panel liangshen locale"
+  );
+  const hostT = ctx.locale.bind(NS);
+  const pickDict = () => {
+    try {
+      const pref = typeof localStorage !== "undefined" ? localStorage.getItem("dsh-purge.locale") : null;
+      if (pref === "auto") return null;
+      if (pref === "en") return en;
+      if (pref === "zh") return zh;
+    } catch {
+    }
+    return vi;
+  };
+  const t = (key, params) => {
+    const dict = pickDict();
+    if (dict && Object.prototype.hasOwnProperty.call(dict, key)) {
+      const raw = String(dict[key]);
+      return params ? raw.replace(
+        /\{(\w+)\}/g,
+        (_, k) => k in params ? String(params[k]) : `{${k}}`
+      ) : raw;
+    }
+    return hostT(key, params);
+  };
   setTranslate(t);
   if (true) {
     ctx.effect(() => {
